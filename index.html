@@ -21,6 +21,9 @@
       --amber: #f59e0b;
     }
     * { box-sizing: border-box; }
+    button, input, select, summary, label, [role="button"] {
+      touch-action: manipulation;
+    }
     html, body {
       margin: 0;
       padding: 0;
@@ -751,8 +754,163 @@
     @media (max-width: 980px) {
       .add-voirie-grid { grid-template-columns: repeat(2, 1fr); }
     }
+    /* === V4.2 ADD-ON: ETIQUETTES PERSONNALISABLES, OPACITE TRACES & ZONES TEXTE === */
+    .voirie-map-label {
+      user-select: none;
+      transform-origin: center center;
+      transition: box-shadow 0.14s ease;
+    }
+    .voirie-map-label.is-interactive {
+      cursor: grab;
+      pointer-events: auto;
+    }
+    .voirie-map-label.is-interactive:hover {
+      box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.75), 0 3px 10px rgba(0, 0, 0, 0.65);
+    }
+    .voirie-map-label.is-interactive:active { cursor: grabbing; }
+    .voirie-map-label.is-selected-lbl {
+      box-shadow: 0 0 0 2px #fde047, 0 3px 12px rgba(0, 0, 0, 0.72);
+    }
+    .mini-details {
+      margin-top: 6px;
+      margin-bottom: 6px;
+      background: rgba(15, 23, 42, 0.52);
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      border-radius: 8px;
+      padding: 6px 8px;
+    }
+    .mini-details > summary {
+      cursor: pointer;
+      font-size: 11px;
+      font-weight: 700;
+      color: #cbd5e1;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .mini-details > summary::-webkit-details-marker { display: none; }
+    .mini-details > summary::after {
+      content: '▾';
+      color: var(--accent);
+      font-size: 11px;
+      transition: transform 0.15s ease;
+    }
+    .mini-details[open] > summary::after { transform: rotate(180deg); }
+    .mini-details-body {
+      margin-top: 7px;
+      padding-top: 6px;
+      border-top: 1px solid rgba(148, 163, 184, 0.16);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .style-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      align-items: center;
+    }
+    .color-chip-row {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .color-input-mini {
+      width: 28px;
+      height: 24px;
+      padding: 1px;
+      border-radius: 5px;
+      border: 1px solid var(--border);
+      background: rgba(15, 23, 42, 0.85);
+      cursor: pointer;
+    }
+    .btn-xs {
+      padding: 3px 6px !important;
+      font-size: 10px !important;
+      border-radius: 5px !important;
+    }
+    #labelEditorPopover {
+      position: fixed;
+      right: 14px;
+      bottom: 58px;
+      z-index: 1150;
+      width: 286px;
+      background: var(--bg-panel);
+      border: 1px solid rgba(56, 189, 248, 0.55);
+      border-radius: 12px;
+      padding: 10px 11px;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.65);
+      backdrop-filter: blur(10px);
+      display: none;
+      color: var(--text-main);
+      font-size: 11px;
+    }
+    #labelEditorPopover.open { display: block; }
+    .popover-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 7px;
+      padding-bottom: 5px;
+      border-bottom: 1px solid var(--border);
+    }
+    .popover-title {
+      font-weight: 800;
+      font-size: 12px;
+      color: var(--accent);
+    }
+    .free-note-box {
+      padding: 4px 8px;
+      border-radius: 6px;
+      white-space: pre-wrap;
+      width: max-content;
+      max-width: 280px;
+      line-height: 1.32;
+      transform: translate(-50%, -50%);
+      transform-origin: center center;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
+      user-select: none;
+      cursor: grab;
+      pointer-events: auto;
+    }
+    .free-note-box:active { cursor: grabbing; }
+    .free-note-box.is-selected-note {
+      box-shadow: 0 0 0 2px #fde047, 0 4px 14px rgba(0, 0, 0, 0.65);
+    }
+    .free-note-box.no-bg {
+      box-shadow: none;
+      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.85), 0 0 6px rgba(0, 0, 0, 0.65);
+    }
+    #freeNoteEditor {
+      display: none;
+      margin-top: 7px;
+      padding: 8px 9px;
+      border-radius: 8px;
+      background: rgba(139, 92, 246, 0.12);
+      border: 1px solid rgba(167, 139, 250, 0.48);
+      font-size: 11px;
+    }
+    #freeNoteEditor.visible { display: block; }
+    .free-note-textarea {
+      width: 100%;
+      min-height: 54px;
+      resize: vertical;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      border-radius: 6px;
+      padding: 6px 7px;
+      font-size: 11.5px;
+      font-family: inherit;
+      outline: none;
+    }
+    .free-note-textarea:focus { border-color: var(--accent); }
+    @media (max-width: 640px) {
+      #labelEditorPopover { left: 10px; right: 10px; width: auto; bottom: 68px; }
+    }
     @media print {
-      #sidebar, #openPanelBtn, #toast, .leaflet-control-zoom { display: none !important; }
+      #sidebar, #openPanelBtn, #toast, #labelEditorPopover, .leaflet-control-zoom { display: none !important; }
       #coordBar { bottom: 6px; box-shadow: none; }
     }
   </style>
@@ -837,30 +995,9 @@
         </div>
       </div>
 
-      <!-- 4. Recalage fin en direct -->
+      <!-- 4. Outils SIG & Légendes -->
       <div class="section">
-        <div class="section-title">
-          <span>4. Recalage fin synchronisé (ΔE / ΔN)</span>
-          <button type="button" class="btn" id="resetShiftBtn" style="padding: 2px 7px; font-size: 10px;">0,0 m</button>
-        </div>
-        <div class="row">
-          <span style="font-size: 11px;">Décalage Est / Ouest (ΔE)</span>
-          <span class="val-badge" id="shiftEVal">0,0 m</span>
-        </div>
-        <input type="range" id="shiftESlider" min="-15" max="15" step="0.5" value="0" aria-label="Décalage Est-Ouest en mètres" />
-        <div class="row">
-          <span style="font-size: 11px;">Décalage Nord / Sud (ΔN)</span>
-          <span class="val-badge" id="shiftNVal">0,0 m</span>
-        </div>
-        <input type="range" id="shiftNSlider" min="-15" max="15" step="0.5" value="0" aria-label="Décalage Nord-Sud en mètres" />
-        <div class="row" style="margin-top: 5px;">
-          <button type="button" class="btn" id="copyShiftBtn" style="width: 100%;">Copier le décalage (ΔE, ΔN)</button>
-        </div>
-      </div>
-
-      <!-- 5. Outils SIG & Légendes -->
-      <div class="section">
-        <div class="section-title"><span>5. Outils SIG, Zoom &amp; Légendes</span></div>
+        <div class="section-title"><span>4. Outils SIG, Zoom &amp; Légendes</span></div>
         <div class="btn-group-3" style="margin-bottom: 5px;">
           <button type="button" class="btn" id="zoomASBtn">Zoom AS</button>
           <button type="button" class="btn" id="zoomRNBtn">Zoom RN</button>
@@ -884,10 +1021,10 @@
       </div>
 
 
-      <!-- 6. Atelier Voiries & Calculs (83 axes officiels AS & RN) -->
+      <!-- 5. Atelier Voiries & Calculs (83 axes officiels AS & RN) -->
       <div class="section">
         <div class="section-title">
-          <span>6. Atelier Voiries &amp; Calculs</span>
+          <span>5. Atelier Voiries &amp; Calculs</span>
           <span class="val-badge" id="voiriesCountBadge">0 / 83</span>
         </div>
         <div class="row">
@@ -908,6 +1045,64 @@
             Étiquettes indice seul <span class="pa-tag">(ex : AS61, EA05)</span>
           </label>
         </div>
+        <div class="pa-subcard" style="margin-top:4px; margin-bottom:6px;">
+          <div class="row">
+            <span style="font-size:11px; font-weight:600; color:#e2e8f0;">Opacité tracés voiries</span>
+            <div style="display:flex; align-items:center; gap:5px;">
+              <span class="val-badge" id="voirieOpacityVal">Défaut</span>
+              <button type="button" class="btn btn-xs" id="resetVoirieOpacityBtn" title="Revenir à l'opacité par défaut des tracés">Défaut</button>
+            </div>
+          </div>
+          <input type="range" id="voirieOpacitySlider" min="0" max="100" step="1" value="24" aria-label="Opacité des tracés de voiries" />
+        </div>
+        <details class="mini-details" id="labelStyleDetails">
+          <summary>Style &amp; déplacement des étiquettes</summary>
+          <div class="mini-details-body">
+            <div class="row">
+              <span style="font-size:10.5px; color:#cbd5e1;">Taille police :</span>
+              <span class="val-badge" id="labelFontSizeVal">10 px</span>
+            </div>
+            <input type="range" id="labelFontSizeSlider" min="8" max="24" step="1" value="10" aria-label="Taille de police des étiquettes de voirie" />
+            <div class="row">
+              <span style="font-size:10.5px; color:#cbd5e1;">Rotation globale :</span>
+              <div style="display:flex; align-items:center; gap:5px;">
+                <span class="val-badge" id="labelAngleVal">0°</span>
+                <button type="button" class="btn btn-xs" id="labelAngleResetBtn" title="Remettre la rotation globale à 0°">0°</button>
+              </div>
+            </div>
+            <input type="range" id="labelAngleSlider" min="-180" max="180" step="1" value="0" aria-label="Angle de rotation global des étiquettes de voirie" />
+            <div class="row">
+              <span style="font-size:10.5px; color:#cbd5e1;">Police :</span>
+              <select id="labelFontFamilySelect" class="voirie-select" style="width:155px; margin:0; padding:3px 6px; font-size:10.5px;">
+                <option value="default">Inter / Système (défaut)</option>
+                <option value="Arial, Helvetica, sans-serif">Arial</option>
+                <option value="Georgia, 'Times New Roman', serif">Serif / Georgia</option>
+                <option value="'Courier New', monospace">Monospace</option>
+                <option value="'Arial Narrow', 'Roboto Condensed', sans-serif">Condensée</option>
+              </select>
+            </div>
+            <div class="style-grid-2">
+              <div class="color-chip-row">
+                <span style="font-size:10px; color:#cbd5e1;">Texte :</span>
+                <input type="color" id="labelTextColorInput" class="color-input-mini" value="#f8fafc" title="Couleur globale du texte" />
+                <button type="button" class="btn btn-xs" id="labelTextColorAutoBtn" title="Couleur automatique par observation">Auto</button>
+              </div>
+              <div class="color-chip-row">
+                <span style="font-size:10px; color:#cbd5e1;">Fond :</span>
+                <input type="color" id="labelBgColorInput" class="color-input-mini" value="#0f172a" title="Couleur globale du fond" />
+                <button type="button" class="btn btn-xs" id="labelBgColorAutoBtn" title="Fond sombre par défaut">Auto</button>
+              </div>
+            </div>
+            <div class="row">
+              <label class="inline-label" style="font-size:10.5px;">
+                <input type="checkbox" id="labelBgTransparentChk" />
+                Fond transparent
+              </label>
+              <button type="button" class="btn btn-xs btn-danger-sm" id="resetAllLabelsBtn" title="Réinitialiser toutes les positions, textes et styles d'étiquettes">Réinit. tout</button>
+            </div>
+            <div class="measure-hint" style="margin-top:0;">Glissez une étiquette sur la carte pour la déplacer · Cliquez dessus pour modifier son texte, sa taille ou ses couleurs.</div>
+          </div>
+        </details>
         <select id="voirieSelect" class="voirie-select" aria-label="Sélectionner une voie officielle"></select>
         <div class="btn-group-2">
           <button type="button" class="btn btn-emerald" id="startVoirieDrawBtn">Tracer / Éditer</button>
@@ -946,8 +1141,76 @@
       </div>
 
 
+      <!-- 6. Annotations & Zones Texte Libres -->
+      <div class="section">
+        <div class="section-title">
+          <span>6. Zones Texte &amp; Annotations</span>
+          <span class="val-badge" id="freeNotesCountBadge">0</span>
+        </div>
+        <div class="row">
+          <label class="inline-label">
+            <input type="checkbox" id="toggleFreeNotesLayer" checked />
+            Afficher zones texte sur la carte
+          </label>
+        </div>
+        <div class="btn-group-3" style="margin-top:4px;">
+          <button type="button" class="btn v2-btn-purple" id="addFreeNoteBtn" title="Cliquer sur la carte pour placer une zone texte libre">+ Zone texte</button>
+          <button type="button" class="btn" id="undoFreeNoteBtn" disabled title="Annuler la dernière action sur les zones texte (Ctrl+Z)">Annuler</button>
+          <button type="button" class="btn btn-danger-sm" id="clearAllFreeNotesBtn" title="Effacer toutes les zones texte">Effacer tout</button>
+        </div>
+        <div id="freeNoteEditor">
+          <div class="row" style="margin-bottom:5px;">
+            <strong style="color:#ddd6fe;" id="freeNoteEditorTitle">Édition zone texte</strong>
+            <button type="button" class="btn btn-xs" id="closeFreeNoteEditorBtn">Terminer</button>
+          </div>
+          <textarea id="freeNoteTextInput" class="free-note-textarea" placeholder="Écrivez votre texte libre ici (Entrée pour nouvelle ligne)..."></textarea>
+          <div class="style-grid-2" style="margin-top:6px;">
+            <div class="color-chip-row">
+              <span style="font-size:10px; color:#cbd5e1;">Taille :</span>
+              <input type="number" id="freeNoteFontSizeInput" class="voirie-cell-num-input" style="width:52px;" min="8" max="42" step="1" value="13" />
+              <span style="font-size:10px; color:#94a3b8;">px</span>
+            </div>
+            <select id="freeNoteFontFamilySelect" class="voirie-select" style="margin:0; padding:3px 5px; font-size:10px;">
+              <option value="default">Inter / Système</option>
+              <option value="Arial, Helvetica, sans-serif">Arial</option>
+              <option value="Georgia, 'Times New Roman', serif">Serif</option>
+              <option value="'Courier New', monospace">Monospace</option>
+            </select>
+          </div>
+          <div class="style-grid-2" style="margin-top:6px;">
+            <div class="color-chip-row">
+              <span style="font-size:10px; color:#cbd5e1;">Texte :</span>
+              <input type="color" id="freeNoteColorInput" class="color-input-mini" value="#ffffff" />
+              <button type="button" class="btn btn-xs" id="freeNoteBoldBtn" title="Gras"><strong>G</strong></button>
+            </div>
+            <div class="color-chip-row">
+              <span style="font-size:10px; color:#cbd5e1;">Fond :</span>
+              <input type="color" id="freeNoteBgInput" class="color-input-mini" value="#0f172a" />
+              <label class="inline-label" style="font-size:9.5px; gap:3px;">
+                <input type="checkbox" id="freeNoteTransparentChk" /> Transp.
+              </label>
+            </div>
+          </div>
+          <div style="display:flex; flex-direction:column; gap:3px; margin-top:6px;">
+            <div class="row">
+              <span style="font-size:10px; color:#cbd5e1;">Rotation :</span>
+              <div style="display:flex; align-items:center; gap:4px;">
+                <span class="val-badge" id="freeNoteAngleVal">0°</span>
+                <button type="button" class="btn btn-xs" id="freeNoteAngleResetBtn" title="Remettre la rotation à 0°">0°</button>
+              </div>
+            </div>
+            <input type="range" id="freeNoteAngleSlider" min="-180" max="180" step="1" value="0" aria-label="Rotation de la zone texte en degrés" />
+          </div>
+          <div class="btn-group-2" style="margin-top:6px;">
+            <button type="button" class="btn btn-xs" id="undoFreeNoteInsideBtn">Annuler modif</button>
+            <button type="button" class="btn btn-xs btn-danger-sm" id="deleteFreeNoteBtn">Effacer cette zone</button>
+          </div>
+          <div class="measure-hint">Glissez la zone texte sur la carte pour la déplacer · Clic droit : effacer · Ctrl+Z : annuler.</div>
+        </div>
+      </div>
+
       <div class="meta-note">
-        Calage polynomial Lambert Zone 1 (EPSG:26191 → WGS84) : 75 croix AS (RMSE 0,53 m) &amp; 53 croix RN (RMSE 0,25 m). Clic sur la carte pour copier X, Y, Lat, Lon.
+        Calage polynomial Lambert Zone 1 (EPSG:26191 → WGS84) : 75 croix AS (RMSE 0,53 m) &amp; 53 croix RN (RMSE 0,25 m).
       </div>
     </div>
   </aside>
@@ -958,6 +1221,65 @@
   </div>
 
   <div id="toast"></div>
+
+  <!-- Floating Individual Label Editor Popover -->
+  <div id="labelEditorPopover" role="dialog" aria-label="Modifier l'étiquette de voirie">
+    <div class="popover-head">
+      <span class="popover-title" id="lblEditTitle">Étiquette AS01</span>
+      <button type="button" class="icon-btn" id="lblEditCloseBtn" style="width:24px; height:24px; font-size:13px;" title="Fermer">✕</button>
+    </div>
+    <div style="display:flex; flex-direction:column; gap:6px;">
+      <div>
+        <div style="font-size:10px; color:#94a3b8; margin-bottom:2px;">Texte personnalisé (vide = automatique) :</div>
+        <input type="text" id="lblEditTextInput" class="voirie-input" maxlength="80" placeholder="Laisser vide pour le texte auto" />
+      </div>
+      <div class="style-grid-2">
+        <div class="color-chip-row">
+          <span style="font-size:10px; color:#cbd5e1;">Taille :</span>
+          <input type="number" id="lblEditSizeInput" class="voirie-cell-num-input" style="width:52px;" min="7" max="32" step="1" placeholder="Auto" />
+          <span style="font-size:10px; color:#94a3b8;">px</span>
+        </div>
+        <select id="lblEditFontSelect" class="voirie-select" style="margin:0; padding:3px 5px; font-size:10px;">
+          <option value="">Police globale</option>
+          <option value="default">Inter / Système</option>
+          <option value="Arial, Helvetica, sans-serif">Arial</option>
+          <option value="Georgia, 'Times New Roman', serif">Serif</option>
+          <option value="'Courier New', monospace">Monospace</option>
+          <option value="'Arial Narrow', 'Roboto Condensed', sans-serif">Condensée</option>
+        </select>
+      </div>
+      <div class="style-grid-2">
+        <div class="color-chip-row">
+          <span style="font-size:10px; color:#cbd5e1;">Texte :</span>
+          <input type="color" id="lblEditTextColor" class="color-input-mini" value="#f8fafc" />
+          <button type="button" class="btn btn-xs" id="lblEditTextColorAutoBtn">Auto</button>
+        </div>
+        <div class="color-chip-row">
+          <span style="font-size:10px; color:#cbd5e1;">Fond :</span>
+          <input type="color" id="lblEditBgColor" class="color-input-mini" value="#0f172a" />
+          <button type="button" class="btn btn-xs" id="lblEditBgColorAutoBtn">Auto</button>
+        </div>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:3px; padding:5px 6px; background:rgba(15,23,42,0.55); border:1px solid rgba(148,163,184,0.18); border-radius:7px;">
+        <div class="row">
+          <span style="font-size:10px; color:#cbd5e1;">Rotation (angle) :</span>
+          <div style="display:flex; align-items:center; gap:4px;">
+            <input type="number" id="lblEditAngleNum" class="voirie-cell-num-input" style="width:52px;" min="-180" max="180" step="1" value="0" aria-label="Angle de rotation en degrés" />
+            <span style="font-size:10px; color:#94a3b8;">°</span>
+            <button type="button" class="btn btn-xs" id="lblEditAngleResetBtn" title="Remettre l'angle à 0°">0°</button>
+          </div>
+        </div>
+        <input type="range" id="lblEditAngleSlider" min="-180" max="180" step="1" value="0" aria-label="Curseur de rotation de l'étiquette" />
+      </div>
+      <div class="row">
+        <label class="inline-label" style="font-size:10.5px;">
+          <input type="checkbox" id="lblEditTransparentChk" />
+          Fond transparent
+        </label>
+        <button type="button" class="btn btn-xs btn-danger-sm" id="lblEditResetBtn" title="Remettre position, angle, texte et style par défaut">Réinitialiser</button>
+      </div>
+    </div>
+  </div>
 
   <!-- Legend Modal with Tabs for Both PAs -->
   <div id="legendModal" role="dialog" aria-modal="true" aria-label="Légendes officielles des Plans d'Aménagement">
@@ -999,17 +1321,17 @@
         <div class="voirie-kpi">
           <div class="voirie-kpi-lbl">Axes Tracés (SIG)</div>
           <div class="voirie-kpi-val" id="kpiDrawnAxes">0 / 83</div>
-          <div class="voirie-kpi-sub" id="kpiDrawnPct">0,0 % complété</div>
+          <div class="voirie-kpi-sub" id="kpiDrawnPct">0,00 % complété</div>
         </div>
         <div class="voirie-kpi">
           <div class="voirie-kpi-lbl">Linéaire Tracé</div>
-          <div class="voirie-kpi-val" id="kpiTotalLen">0,0 ml</div>
-          <div class="voirie-kpi-sub" id="kpiTotalKm">0,000 km</div>
+          <div class="voirie-kpi-val" id="kpiTotalLen">0,00 ml</div>
+          <div class="voirie-kpi-sub" id="kpiTotalKm">0,00 km</div>
         </div>
         <div class="voirie-kpi">
           <div class="voirie-kpi-lbl">Surface Tracée</div>
-          <div class="voirie-kpi-val" id="kpiTotalSurf">0,0 m²</div>
-          <div class="voirie-kpi-sub" id="kpiTotalHa">0,0000 ha</div>
+          <div class="voirie-kpi-val" id="kpiTotalSurf">0,00 m²</div>
+          <div class="voirie-kpi-sub" id="kpiTotalHa">0,00 ha</div>
         </div>
         <div class="voirie-kpi">
           <div class="voirie-kpi-lbl">Emprise Moyenne</div>
@@ -1042,6 +1364,7 @@
           </div>
           <div class="voirie-actions">
             <button type="button" class="btn btn-emerald" id="toggleAddVoirieBtn" title="Ajouter manuellement une nouvelle voie dans le tableau et la tracer sur la carte">+ Ajouter une ligne</button>
+            <button type="button" class="btn v2-btn-amber" id="restoreDeletedVoiriesBtn" style="display:none;" title="Restaurer toutes les voies supprimées (base et personnalisées) avec leurs tracés, linéaires et repères">Restaurer (0)</button>
             <button type="button" class="btn active" id="exportVoiriesXlsxBtn" title="Exporter un classeur structuré à 2 feuilles (Voies Aïn Sebaâ + Voies Roches Noires)">Exporter Tableau (.xlsx)</button>
             <button type="button" class="btn" id="exportVoiriesGeoJsonBtn">GeoJSON</button>
             <button type="button" class="btn v2-btn-amber" id="exportVoiriesKmlBtn" title="Exporter axes + emprises + repères pour Google Earth Pro">KML (Earth)</button>
@@ -1126,7 +1449,7 @@
             <li><strong>Projection :</strong> Merchich / Nord Maroc Lambert Zone 1 (Clarke 1880 IGN, <code>dX=31, dY=146, dZ=47</code>, facteur d'échelle local <code>k = 0,999639</code>).</li>
             <li><strong>Linéaire exact (ml) :</strong> <code>L = Σ √((Xᵢ₊₁ − Xᵢ)² + (Yᵢ₊₁ − Yᵢ)²) / k</code>.</li>
             <li><strong>Surface d'emprise (m²) :</strong> <code>S = L × Emprise_calcul</code> (en hectares : <code>S / 10 000</code>), calculée exclusivement sur le linéaire du tracé SIG.</li>
-            <li><strong>Polygone d'emprise à l'échelle réelle :</strong> décalage perpendiculaire gauche/droite de <code>± (Emprise / 2) × k</code> en Lambert Z1 (biseau borné aux angles aigus) puis reprojection WGS84 synchronisée avec le recalage fin <code>ΔE / ΔN</code>.</li>
+            <li><strong>Polygone d'emprise à l'échelle réelle :</strong> décalage perpendiculaire gauche/droite de <code>± (Emprise / 2) × k</code> en Lambert Z1 (biseau borné aux angles aigus) puis reprojection WGS84.</li>
             <li><strong>5 emprises variables :</strong> <code>AS58</code> (20–22 m → 21 m), <code>AS62</code> (25–30 m → 27,5 m), <code>AS63</code> (30–38 m → 34 m), <code>EA03</code> (25–30–45 m → 33,33 m), <code>EA12</code> (20–30 m → 25 m) — éditables directement dans le tableau.</li>
           </ul>
         </div>
@@ -1294,7 +1617,6 @@
     tabLegendRN.addEventListener('click', () => showLegendTab('rn'));
     document.getElementById('closeLegendBtn').addEventListener('click', () => legendModal.classList.remove('open'));
     legendModal.addEventListener('click', (e) => { if (e.target === legendModal) legendModal.classList.remove('open'); });
-    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && legendModal.classList.contains('open')) legendModal.classList.remove('open'); });
 
     const centerLat = (COMBINED_BOUNDS.south + COMBINED_BOUNDS.north) / 2;
     const centerLon = (COMBINED_BOUNDS.west + COMBINED_BOUNDS.east) / 2;
@@ -1316,7 +1638,11 @@
     const OFFICIAL_VOIRIES = [{"num": 1, "pa": "as", "indice": "AS01", "empriseText": "32", "empriseNum": 32.0, "isVariable": false, "observation": "A CREER", "situation": ""}, {"num": 2, "pa": "as", "indice": "AS03", "empriseText": "30", "empriseNum": 30.0, "isVariable": false, "observation": "A CREER", "situation": ""}, {"num": 3, "pa": "as", "indice": "AS04", "empriseText": "12", "empriseNum": 12.0, "isVariable": false, "observation": "A PROLONGER", "situation": ""}, {"num": 4, "pa": "as", "indice": "AS05", "empriseText": "20", "empriseNum": 20.0, "isVariable": false, "observation": "A PROLONGER", "situation": "Rue Abdelouahed El Merrakouchi"}, {"num": 5, "pa": "as", "indice": "AS06", "empriseText": "20", "empriseNum": 20.0, "isVariable": false, "observation": "A CREER", "situation": ""}, {"num": 6, "pa": "as", "indice": "AS07", "empriseText": "20", "empriseNum": 20.0, "isVariable": false, "observation": "A CREER", "situation": ""}, {"num": 7, "pa": "as", "indice": "AS08", "empriseText": "20", "empriseNum": 20.0, "isVariable": false, "observation": "A CREER", "situation": ""}, {"num": 8, "pa": "as", "indice": "AS09", "empriseText": "30", "empriseNum": 30.0, "isVariable": false, "observation": "A PROLONGER", "situation": ""}, {"num": 9, "pa": "as", "indice": "AS10", "empriseText": "23", "empriseNum": 23.0, "isVariable": false, "observation": "A CREER", "situation": ""}, {"num": 10, "pa": "as", "indice": "AS11", "empriseText": "20", "empriseNum": 20.0, "isVariable": false, "observation": "A CREER", "situation": ""}, {"num": 11, "pa": "as", "indice": "AS12", "empriseText": "20", "empriseNum": 20.0, "isVariable": false, "observation": "A CREER", "situation": ""}, {"num": 12, "pa": "as", "indice": "AS13", "empriseText": "30", "empriseNum": 30.0, "isVariable": false, "observation": "A PROLONGER", "situation": ""}, {"num": 13, "pa": "as", "indice": "AS14", "empriseText": "20", "empriseNum": 20.0, "isVariable": false, "observation": "A ELARGIR", "situation": "Allée des phoenix"}, {"num": 14, "pa": "as", "indice": "AS15", "empriseText": "50", "empriseNum": 50.0, "isVariable": false, "observation": "A ELARGIR", "situation": "Route de Zenata"}, {"num": 15, "pa": "as", "indice": "AS16", "empriseText": "20", "empriseNum": 20.0, "isVariable": false, "observation": "A PROLONGER", "situation": ""}, {"num": 16, "pa": "as", "indice": "AS17", "empriseText": "20", "empriseNum": 20.0, "isVariable": false, "observation": "A CREER", "situation": ""}, {"num": 17, "pa": "as", "indice": "AS18", "empriseText": "20", "empriseNum": 20.0, "isVariable": false, "observation": "A CREER", "situation": ""}, {"num": 18, "pa": "as", "indice": "AS19", "empriseText": "20", "empriseNum": 20.0, "isVariable": false, "observation": "A CREER", "situation": ""}, {"num": 19, "pa": "as", "indice": "AS20", "empriseText": "20", "empriseNum": 20.0, "isVariable": false, "observation": "A PROLONGER", "situation": ""}, {"num": 20, "pa": "as", "indice": "AS21", "empriseText": "12", "empriseNum": 12.0, "isVariable": false, "observation": "A PROLONGER", "situation": "Rue Germaine 2"}, {"num": 21, "pa": "as", "indice": "AS22", "empriseText": "16", "empriseNum": 16.0, "isVariable": false, "observation": "A PROLONGER", "situation": ""}, {"num": 22, "pa": "as", "indice": "AS23", "empriseText": "30", "empriseNum": 30.0, "isVariable": false, "observation": "A CREER", "situation": ""}, {"num": 23, "pa": "as", "indice": "AS24", "empriseText": "30", "empriseNum": 30.0, "isVariable": false, "observation": "A ELARGIR", "situation": "Route Al Ouahda"}, {"num": 24, "pa": "as", "indice": "AS25", "empriseText": "30", "empriseNum": 30.0, "isVariable": false, "observation": "A CREER", "situation": ""}, {"num": 25, "pa": "as", "indice": "AS26", "empriseText": "20", "empriseNum": 20.0, "isVariable": false, "observation": "A ELARGIR", "situation": ""}, {"num": 26, "pa": "as", "indice": "AS27", "empriseText": "15", "empriseNum": 15.0, "isVariable": false, "observation": "A PROLONGER", "situation": ""}, {"num": 27, "pa": "as", "indice": "AS28", "empriseText": "30", "empriseNum": 30.0, "isVariable": false, "observation": "A ELARGIR", "situation": ""}, {"num": 28, "pa": "as", "indice": "AS30", "empriseText": "12", "empriseNum": 12.0, "isVariable": false, "observation": "A PROLONGER", "situation": "Allée des Lantanas et Allée des Cactus"}, {"num": 29, "pa": "as", "indice": "AS31", "empriseText": "20", "empriseNum": 20.0, "isVariable": false, "observation": "A PROLONGER", "situation": "Allée des Treilles"}, {"num": 30, "pa": "as", "indice": "AS32", "empriseText": "20", "empriseNum": 20.0, "isVariable": false, "observation": "A PROLONGER", "situation": "Bd de la Gare"}, {"num": 31, "pa": "as", "indice": "AS33", "empriseText": "20", "empriseNum": 20.0, "isVariable": false, "observation": "A CREER", "situation": ""}, {"num": 32, "pa": "as", "indice": "AS34", "empriseText": "20", "empriseNum": 20.0, "isVariable": false, "observation": "A ELARGIR", "situation": "Partie 1 Allée des Citronniers"}, {"num": 33, "pa": "as", "indice": "AS35", "empriseText": "20", "empriseNum": 20.0, "isVariable": false, "observation": "A CREER", "situation": ""}, {"num": 34, "pa": "as", "indice": "AS36", "empriseText": "20", "empriseNum": 20.0, "isVariable": false, "observation": "A PROLONGER", "situation": ""}, {"num": 35, "pa": "as", "indice": "AS37", "empriseText": "10", "empriseNum": 10.0, "isVariable": false, "observation": "A CREER", "situation": ""}, {"num": 36, "pa": "as", "indice": "AS38", "empriseText": "20", "empriseNum": 20.0, "isVariable": false, "observation": "A ELARGIR", "situation": "Partie 2 Allée des Citronniers"}, {"num": 37, "pa": "as", "indice": "AS39", "empriseText": "50", "empriseNum": 50.0, "isVariable": false, "observation": "A ELARGIR", "situation": "Route de Rabat"}, {"num": 38, "pa": "as", "indice": "AS40", "empriseText": "20", "empriseNum": 20.0, "isVariable": false, "observation": "A CREER", "situation": ""}, {"num": 39, "pa": "as", "indice": "AS41", "empriseText": "20", "empriseNum": 20.0, "isVariable": false, "observation": "A PROLONGER", "situation": ""}, {"num": 40, "pa": "as", "indice": "AS42", "empriseText": "20", "empriseNum": 20.0, "isVariable": false, "observation": "A CREER", "situation": ""}, {"num": 41, "pa": "as", "indice": "AS43", "empriseText": "40", "empriseNum": 40.0, "isVariable": false, "observation": "A CREER", "situation": ""}, {"num": 42, "pa": "as", "indice": "AS44", "empriseText": "20", "empriseNum": 20.0, "isVariable": false, "observation": "A PROLONGER", "situation": ""}, {"num": 43, "pa": "as", "indice": "AS45", "empriseText": "12", "empriseNum": 12.0, "isVariable": false, "observation": "A PROLONGER", "situation": ""}, {"num": 44, "pa": "as", "indice": "AS46", "empriseText": "20", "empriseNum": 20.0, "isVariable": false, "observation": "A CREER", "situation": ""}, {"num": 45, "pa": "as", "indice": "AS47", "empriseText": "30", "empriseNum": 30.0, "isVariable": false, "observation": "A PROLONGER", "situation": "Rte des chaux et ciments"}, {"num": 46, "pa": "as", "indice": "AS48", "empriseText": "12", "empriseNum": 12.0, "isVariable": false, "observation": "A CREER", "situation": ""}, {"num": 47, "pa": "as", "indice": "AS49", "empriseText": "30", "empriseNum": 30.0, "isVariable": false, "observation": "A CREER", "situation": ""}, {"num": 48, "pa": "as", "indice": "AS50", "empriseText": "20", "empriseNum": 20.0, "isVariable": false, "observation": "A CREER", "situation": ""}, {"num": 49, "pa": "as", "indice": "AS51", "empriseText": "20", "empriseNum": 20.0, "isVariable": false, "observation": "A PROLONGER", "situation": ""}, {"num": 50, "pa": "as", "indice": "AS52", "empriseText": "20", "empriseNum": 20.0, "isVariable": false, "observation": "A PROLONGER", "situation": ""}, {"num": 51, "pa": "as", "indice": "AS53", "empriseText": "30", "empriseNum": 30.0, "isVariable": false, "observation": "A CREER", "situation": ""}, {"num": 52, "pa": "as", "indice": "AS54", "empriseText": "30", "empriseNum": 30.0, "isVariable": false, "observation": "A CREER", "situation": "Rue Mohamed Al Marniski"}, {"num": 53, "pa": "as", "indice": "AS55", "empriseText": "30", "empriseNum": 30.0, "isVariable": false, "observation": "A CREER", "situation": ""}, {"num": 54, "pa": "as", "indice": "AS56", "empriseText": "15", "empriseNum": 15.0, "isVariable": false, "observation": "A PROLONGER", "situation": "Rue de Orchidées"}, {"num": 55, "pa": "as", "indice": "AS57", "empriseText": "20", "empriseNum": 20.0, "isVariable": false, "observation": "A ELARGIR", "situation": "Chemin des pivoines"}, {"num": 56, "pa": "as", "indice": "AS58", "empriseText": "VARIABLE 20 - 22", "empriseNum": 21.0, "isVariable": true, "observation": "A CREER", "situation": ""}, {"num": 57, "pa": "as", "indice": "AS59", "empriseText": "15", "empriseNum": 15.0, "isVariable": false, "observation": "A PROLONGER", "situation": "Chemin de Dahlias"}, {"num": 58, "pa": "as", "indice": "AS60", "empriseText": "30", "empriseNum": 30.0, "isVariable": false, "observation": "A ELARGIR", "situation": "Route des chaux"}, {"num": 59, "pa": "as", "indice": "AS61", "empriseText": "30", "empriseNum": 30.0, "isVariable": false, "observation": "A CREER", "situation": ""}, {"num": 60, "pa": "as", "indice": "AS62", "empriseText": "VARIABLE 25 - 30", "empriseNum": 27.5, "isVariable": true, "observation": "A ELARGIR", "situation": "Rte des chaux et ciments"}, {"num": 61, "pa": "as", "indice": "AS63", "empriseText": "VARIABLE 30 - 38", "empriseNum": 34.0, "isVariable": true, "observation": "A ELARGIR", "situation": "Bd de Makro"}, {"num": 62, "pa": "as", "indice": "AS64", "empriseText": "12", "empriseNum": 12.0, "isVariable": false, "observation": "A CREER", "situation": "Allée des Cactus"}, {"num": 63, "pa": "as", "indice": "AS66", "empriseText": "20", "empriseNum": 20.0, "isVariable": false, "observation": "A CREER", "situation": ""}, {"num": 64, "pa": "as", "indice": "AS68", "empriseText": "20", "empriseNum": 20.0, "isVariable": false, "observation": "A CREER", "situation": ""}, {"num": 65, "pa": "as", "indice": "AS69", "empriseText": "20", "empriseNum": 20.0, "isVariable": false, "observation": "A CREER", "situation": ""}, {"num": 66, "pa": "as", "indice": "AS71", "empriseText": "30", "empriseNum": 30.0, "isVariable": false, "observation": "A PROLONGER", "situation": ""}, {"num": 67, "pa": "as", "indice": "AS73", "empriseText": "20", "empriseNum": 20.0, "isVariable": false, "observation": "A CREER", "situation": ""}, {"num": 1, "pa": "rn", "indice": "EA01", "empriseText": "20", "empriseNum": 20.0, "isVariable": false, "observation": "A ELARGIR", "situation": "Rue de l'Ocean"}, {"num": 2, "pa": "rn", "indice": "EA02", "empriseText": "40", "empriseNum": 40.0, "isVariable": false, "observation": "A PROLONGER", "situation": "Rue de Laon"}, {"num": 3, "pa": "rn", "indice": "EA03", "empriseText": "VARIABLE 25-30-45", "empriseNum": 33.33, "isVariable": true, "observation": "A ELARGIR", "situation": "Rue Amir Abdelkader"}, {"num": 4, "pa": "rn", "indice": "EA04", "empriseText": "20", "empriseNum": 20.0, "isVariable": false, "observation": "A CREER", "situation": ""}, {"num": 5, "pa": "rn", "indice": "EA05", "empriseText": "20", "empriseNum": 20.0, "isVariable": false, "observation": "A ELARGIR", "situation": "Rue Blondin"}, {"num": 6, "pa": "rn", "indice": "EA06", "empriseText": "20", "empriseNum": 20.0, "isVariable": false, "observation": "A ELARGIR", "situation": "Rue Ricard"}, {"num": 7, "pa": "rn", "indice": "EA07", "empriseText": "20", "empriseNum": 20.0, "isVariable": false, "observation": "A CREER", "situation": ""}, {"num": 8, "pa": "rn", "indice": "EA08", "empriseText": "20", "empriseNum": 20.0, "isVariable": false, "observation": "A CREER", "situation": ""}, {"num": 9, "pa": "rn", "indice": "EA09", "empriseText": "20", "empriseNum": 20.0, "isVariable": false, "observation": "A PROLONGER", "situation": "Rue Abou Bkar Ouahrani"}, {"num": 10, "pa": "rn", "indice": "EA10", "empriseText": "20", "empriseNum": 20.0, "isVariable": false, "observation": "A CREER", "situation": ""}, {"num": 11, "pa": "rn", "indice": "EA11", "empriseText": "20", "empriseNum": 20.0, "isVariable": false, "observation": "A PROLONGER", "situation": "Rue Aimé Feraud"}, {"num": 12, "pa": "rn", "indice": "EA12", "empriseText": "VARIABLE 20 - 30", "empriseNum": 25.0, "isVariable": true, "observation": "A CREER", "situation": ""}, {"num": 13, "pa": "rn", "indice": "EA13", "empriseText": "20", "empriseNum": 20.0, "isVariable": false, "observation": "A CREER", "situation": ""}, {"num": 14, "pa": "rn", "indice": "EA14", "empriseText": "10", "empriseNum": 10.0, "isVariable": false, "observation": "A PROLONGER", "situation": ""}, {"num": 15, "pa": "rn", "indice": "EA15", "empriseText": "12", "empriseNum": 12.0, "isVariable": false, "observation": "A PROLONGER", "situation": ""}, {"num": 16, "pa": "rn", "indice": "EA16", "empriseText": "16", "empriseNum": 16.0, "isVariable": false, "observation": "A CREER", "situation": ""}];
     const VOIRIE_STORAGE_KEY = 'pa_as_rn_2026_voiries_v1';
     const VOIRIE_CUSTOM_STORAGE_KEY = 'pa_as_rn_2026_custom_voiries_v1';
+    const VOIRIE_DELETED_STORAGE_KEY = 'pa_as_rn_2026_deleted_voiries_v1';
+    const VOIRIE_DELETED_ARCHIVE_STORAGE_KEY = 'pa_as_rn_2026_deleted_archive_v1';
     const V2_PINS_STORAGE_KEY = 'pa_as_rn_2026_voirie_pins_v2';
+    const DISPLAY_PREFS_STORAGE_KEY = 'pa_as_rn_2026_display_prefs_v1';
+    const FREE_NOTES_STORAGE_KEY = 'pa_as_rn_2026_free_notes_v1';
       const V2_VERIFIED_PINS = [
         {"indice": "AS11", "pa": "as", "lat": 33.6147593, "lon": -7.5477639, "X": 300624.1, "Y": 337238.6, "angleDeg": 25.0, "source": "OCR vérifié sur PA"},
         {"indice": "AS16", "pa": "as", "lat": 33.6065025, "lon": -7.5653766, "X": 298971.6, "Y": 336357.1, "angleDeg": 23.0, "source": "OCR vérifié sur PA"},
@@ -1343,10 +1669,14 @@
         .replace(/'/g, '&#39;');
     }
 
-    function fmtNumFr(val, dec = 1) {
+    function fmtNumFr(val, dec = 2) {
       const parts = Number(val).toFixed(dec).split('.');
       parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
       return parts.join(',');
+    }
+
+    function round2(val) {
+      return Number(Number(val).toFixed(2));
     }
 
     function isPlainObject(val) {
@@ -1355,14 +1685,16 @@
 
     function getAllVoiries() {
       const custom = (typeof voirieState !== 'undefined' && Array.isArray(voirieState.customVoiries)) ? voirieState.customVoiries : [];
-      const asAll = OFFICIAL_VOIRIES.filter(v => v.pa === 'as').concat(custom.filter(v => v.pa === 'as'));
-      const rnAll = OFFICIAL_VOIRIES.filter(v => v.pa === 'rn').concat(custom.filter(v => v.pa === 'rn'));
+      const deletedSet = new Set((typeof voirieState !== 'undefined' && Array.isArray(voirieState.deletedOfficialIds)) ? voirieState.deletedOfficialIds : []);
+      const activeOfficial = OFFICIAL_VOIRIES.filter(v => !deletedSet.has(v.indice));
+      const asAll = activeOfficial.filter(v => v.pa === 'as').concat(custom.filter(v => v.pa === 'as'));
+      const rnAll = activeOfficial.filter(v => v.pa === 'rn').concat(custom.filter(v => v.pa === 'rn'));
       return asAll.concat(rnAll);
     }
 
     function getVoirieMeta(indice) {
       const all = getAllVoiries();
-      return all.find(v => v.indice === indice) || OFFICIAL_VOIRIES[0];
+      return all.find(v => v.indice === indice) || all[0] || OFFICIAL_VOIRIES[0];
     }
 
     function findVoirieMetaExact(indice) {
@@ -1376,6 +1708,14 @@
       if (nums.length === 0) return null;
       const avg = nums.reduce((a, b) => a + b, 0) / nums.length;
       return Number(avg.toFixed(2));
+    }
+
+    function isEmpriseOverridden(d, meta) {
+      if (meta && meta.isCustom) {
+        const regAvg = computeAverageFromEmpriseText(d.empriseText);
+        return regAvg !== null ? Math.abs(d.empriseNum - regAvg) > 1e-6 : String(d.empriseNum) !== String(d.empriseText || '').trim();
+      }
+      return Math.abs(d.empriseNum - meta.empriseNum) > 1e-6;
     }
 
     function computeVoirieLengthM(pts) {
@@ -1458,7 +1798,9 @@
       drawActive: false,
       selectedId: 'AS01',
       userGeoms: {},
-      customVoiries: []
+      customVoiries: [],
+      deletedOfficialIds: [],
+      deletedArchive: {}
     };
 
     const v2State = {
@@ -1466,6 +1808,37 @@
       pinModeActive: false,
       showPins: true
     };
+
+    const ALLOWED_FONTS = [
+      'default',
+      'Arial, Helvetica, sans-serif',
+      "Georgia, 'Times New Roman', serif",
+      "'Courier New', monospace",
+      "'Arial Narrow', 'Roboto Condensed', sans-serif"
+    ];
+
+    const displayPrefs = {
+      traceOpacity: null, // null = défaut d'origine (24% / 34% remplissage, 100% trait), sinon 0..100
+      labelGlobal: {
+        fontSize: 10,
+        fontFamily: 'default',
+        textColor: '',
+        bgColor: '',
+        bgTransparent: false,
+        angleDeg: 0
+      },
+      labelOverrides: {} // { [indice]: { X?, Y?, customText?, fontSize?, fontFamily?, textColor?, bgColor?, bgTransparent? } }
+    };
+
+    const noteState = {
+      visible: true,
+      placeMode: false,
+      selectedId: null,
+      notes: [],
+      undoStack: []
+    };
+
+    let activeLabelEditorIndice = null;
 
     // Map hooks populated when Leaflet is available; safe no-ops in offline mode
     const mapHooks = {
@@ -1479,17 +1852,150 @@
       },
       renderVoiriePinsLayer: () => {
         const countEl = document.getElementById('voiriePinsCount');
-        if (countEl) countEl.textContent = `(${Object.keys(v2State.pins).length} repérés)`;
+        const activePinCount = Object.keys(v2State.pins).filter(ind => Boolean(findVoirieMetaExact(ind))).length;
+        if (countEl) countEl.textContent = `(${activePinCount} repérés)`;
       },
       updateVoirieDrawUI: () => {},
       setVoirieDrawActive: () => { showToast('Carte indisponible hors-ligne — édition tabulaire et exports actifs'); },
+      setPinModeActive: () => {},
       fitToVoiriePts: () => {},
       fitToPa: () => {},
+      renderFreeNotesLayer: () => {
+        const b = document.getElementById('freeNotesCountBadge');
+        if (b) b.textContent = String(noteState.notes.length);
+      },
+      setNotePlaceMode: () => {},
+      openLabelEditor: () => {},
+      closeLabelEditor: () => {},
+      syncDisplayPrefsUI: () => {},
+      resetNoteEditSnap: () => {},
       cancelActiveMapModes: () => false
     };
 
-    function sanitizeCustomVoiriesList(rawList) {
+    function sanitizeDeletedOfficialIds(rawList) {
       const officialSet = new Set(OFFICIAL_VOIRIES.map(v => v.indice));
+      const seen = new Set();
+      const out = [];
+      let ignored = 0;
+      if (!Array.isArray(rawList)) return { list: out, ignored };
+      rawList.forEach(item => {
+        const indice = typeof item === 'string' ? item.trim().toUpperCase().slice(0, 24) : '';
+        if (!indice || !officialSet.has(indice) || seen.has(indice)) { ignored++; return; }
+        seen.add(indice);
+        out.push(indice);
+      });
+      return { list: out, ignored };
+    }
+
+    function sanitizeDeletedArchive(rawObj) {
+      const out = {};
+      let ignored = 0;
+      if (!isPlainObject(rawObj)) return { map: out, ignored };
+      const officialMap = new Map(OFFICIAL_VOIRIES.map(v => [v.indice, v]));
+      Object.keys(rawObj).forEach(rawKey => {
+        const entry = rawObj[rawKey];
+        if (!isPlainObject(entry)) { ignored++; return; }
+        const indice = typeof entry.indice === 'string' && entry.indice.trim()
+          ? entry.indice.trim().toUpperCase().slice(0, 24)
+          : String(rawKey || '').trim().toUpperCase().slice(0, 24);
+        if (!indice) { ignored++; return; }
+        const isOfficial = officialMap.has(indice);
+        const isCustom = Boolean(entry.isCustom) || !isOfficial;
+        let customMeta = null;
+        if (isCustom) {
+          if (!isPlainObject(entry.customMeta)) { ignored++; return; }
+          const cm = entry.customMeta;
+          const pa = cm.pa === 'rn' ? 'rn' : (cm.pa === 'as' ? 'as' : null);
+          if (!pa) { ignored++; return; }
+          const empVal = Number(cm.empriseNum);
+          const empriseNum = (Number.isFinite(empVal) && empVal >= 1 && empVal <= 200) ? empVal : 20;
+          const empriseText = (typeof cm.empriseText === 'string' && cm.empriseText.trim())
+            ? cm.empriseText.trim().slice(0, 48)
+            : String(empriseNum);
+          const observation = (typeof cm.observation === 'string' && VALID_OBSERVATIONS.includes(cm.observation))
+            ? cm.observation
+            : 'A CREER';
+          const situation = typeof cm.situation === 'string' ? cm.situation.trim().slice(0, 160) : '';
+          customMeta = {
+            pa,
+            indice,
+            empriseText,
+            empriseNum,
+            isVariable: /variable/i.test(empriseText) || /-/.test(empriseText),
+            observation,
+            situation,
+            isCustom: true
+          };
+        }
+        const metaRef = isCustom ? customMeta : officialMap.get(indice);
+        let geom = null;
+        if (isPlainObject(entry.geom)) {
+          const rg = entry.geom;
+          const cleanPts = [];
+          if (Array.isArray(rg.pts)) {
+            rg.pts.forEach(p => {
+              if (isPlainObject(p)) {
+                const x = Number(p.X), y = Number(p.Y);
+                if (Number.isFinite(x) && Number.isFinite(y)) cleanPts.push({ X: x, Y: y });
+              }
+            });
+          }
+          const empVal = Number(rg.empriseNum ?? rg.emprise);
+          const empriseNum = (Number.isFinite(empVal) && empVal >= 1 && empVal <= 200) ? empVal : metaRef.empriseNum;
+          const observation = (typeof rg.observation === 'string' && VALID_OBSERVATIONS.includes(rg.observation))
+            ? rg.observation
+            : metaRef.observation;
+          const situation = typeof rg.situation === 'string' ? rg.situation : metaRef.situation;
+          const empriseText = (typeof rg.empriseText === 'string' && rg.empriseText.trim())
+            ? rg.empriseText.trim().slice(0, 48)
+            : undefined;
+          geom = {
+            pts: cleanPts,
+            empriseNum,
+            ...(empriseText ? { empriseText } : {}),
+            situation,
+            situationEdited: Boolean(rg.situationEdited || (typeof rg.situation === 'string' && rg.situation !== metaRef.situation)),
+            observation
+          };
+        }
+        let pin = null;
+        if (isPlainObject(entry.pin)) {
+          const rp = entry.pin;
+          const x = Number(rp.X), y = Number(rp.Y);
+          if (Number.isFinite(x) && Number.isFinite(y)) {
+            const ll = lambertZ1ToWgs84(x, y);
+            pin = {
+              indice,
+              pa: metaRef.pa,
+              X: Number(x.toFixed(1)),
+              Y: Number(y.toFixed(1)),
+              lat: Number.isFinite(Number(rp.lat)) ? Number(rp.lat) : Number(ll[0].toFixed(7)),
+              lon: Number.isFinite(Number(rp.lon)) ? Number(rp.lon) : Number(ll[1].toFixed(7)),
+              angleDeg: Number.isFinite(Number(rp.angleDeg)) ? Number(rp.angleDeg) : undefined,
+              source: typeof rp.source === 'string' && rp.source.trim() ? rp.source.trim() : 'Repère archivé'
+            };
+          }
+        }
+        let labelOverride = null;
+        if (isPlainObject(entry.labelOverride)) {
+          const cleanOv = sanitizeDisplayPrefs({ labelOverrides: { [indice]: entry.labelOverride } }).labelOverrides[indice];
+          if (cleanOv && Object.keys(cleanOv).length > 0) labelOverride = cleanOv;
+        }
+        out[indice] = {
+          indice,
+          isCustom,
+          customMeta,
+          geom,
+          pin,
+          labelOverride,
+          deletedAt: typeof entry.deletedAt === 'string' ? entry.deletedAt : new Date().toISOString()
+        };
+      });
+      return { map: out, ignored };
+    }
+
+    function sanitizeCustomVoiriesList(rawList, deletedIdsOpt) {
+      const allOfficialSet = new Set(OFFICIAL_VOIRIES.map(v => v.indice));
       const seen = new Set();
       const out = [];
       let ignored = 0;
@@ -1497,8 +2003,8 @@
       rawList.forEach(item => {
         if (!isPlainObject(item)) { ignored++; return; }
         const pa = item.pa === 'rn' ? 'rn' : (item.pa === 'as' ? 'as' : null);
-        const indice = typeof item.indice === 'string' ? item.indice.trim().toUpperCase().slice(0, 24) : '';
-        if (!pa || !indice || officialSet.has(indice) || seen.has(indice)) { ignored++; return; }
+        const indice = typeof item.indice === 'string' ? item.indice.replace(/[\r\n\t]+/g, ' ').trim().toUpperCase().slice(0, 24) : '';
+        if (!pa || !indice || allOfficialSet.has(indice) || seen.has(indice)) { ignored++; return; }
         const empVal = Number(item.empriseNum);
         const empriseNum = (Number.isFinite(empVal) && empVal >= 1 && empVal <= 200) ? empVal : 20;
         const empriseText = (typeof item.empriseText === 'string' && item.empriseText.trim())
@@ -1524,19 +2030,33 @@
       return { list: out, ignored };
     }
 
-    function sanitizeImportedProject(parsed, activeCustomList) {
+    function sanitizeImportedProject(parsed, activeCustomList, activeDeletedList) {
       if (!isPlainObject(parsed)) {
         throw new Error('Le fichier JSON doit contenir un objet valide.');
       }
+      let cleanDeleted = null;
+      let cleanArchive = null;
       let cleanCustom = null;
       let ignoredEntries = 0;
+      if (parsed.deletedOfficialIds !== undefined) {
+        const resD = sanitizeDeletedOfficialIds(parsed.deletedOfficialIds);
+        cleanDeleted = resD.list;
+        ignoredEntries += resD.ignored;
+      }
+      if (parsed.deletedArchive !== undefined) {
+        const resA = sanitizeDeletedArchive(parsed.deletedArchive);
+        cleanArchive = resA.map;
+        ignoredEntries += resA.ignored;
+      }
+      const effectiveDeleted = cleanDeleted !== null ? cleanDeleted : (Array.isArray(activeDeletedList) ? activeDeletedList : voirieState.deletedOfficialIds);
+      const effectiveDeletedSet = new Set(effectiveDeleted);
       if (parsed.customVoiries !== undefined) {
-        const resC = sanitizeCustomVoiriesList(parsed.customVoiries);
+        const resC = sanitizeCustomVoiriesList(parsed.customVoiries, effectiveDeleted);
         cleanCustom = resC.list;
         ignoredEntries += resC.ignored;
       }
       const effectiveCustom = cleanCustom !== null ? cleanCustom : (Array.isArray(activeCustomList) ? activeCustomList : voirieState.customVoiries);
-      const effectiveAll = OFFICIAL_VOIRIES.concat(effectiveCustom);
+      const effectiveAll = OFFICIAL_VOIRIES.filter(v => !effectiveDeletedSet.has(v.indice)).concat(effectiveCustom);
       const metaMap = new Map(effectiveAll.map(v => [v.indice, v]));
       const validIndices = new Set(metaMap.keys());
 
@@ -1551,7 +2071,7 @@
 
       Object.keys(rawGeoms).forEach(ind => {
         if (!validIndices.has(ind)) {
-          if (!(isV3Bundle && (ind === 'version' || ind === 'pins' || ind === 'exportedAt' || ind === 'customVoiries'))) ignoredEntries++;
+          if (!(isV3Bundle && (ind === 'version' || ind === 'pins' || ind === 'exportedAt' || ind === 'customVoiries' || ind === 'deletedOfficialIds' || ind === 'deletedArchive' || ind === 'displayPrefs' || ind === 'freeNotes'))) ignoredEntries++;
           return;
         }
         const raw = rawGeoms[ind];
@@ -1605,7 +2125,7 @@
           throw new Error('Section pins invalide.');
         }
         cleanPins = {};
-        V2_VERIFIED_PINS.forEach(p => { cleanPins[p.indice] = { ...p }; });
+        V2_VERIFIED_PINS.forEach(p => { if (validIndices.has(p.indice)) cleanPins[p.indice] = { ...p }; });
         Object.keys(parsed.pins).forEach(ind => {
           if (!validIndices.has(ind)) { ignoredEntries++; return; }
           const rp = parsed.pins[ind];
@@ -1630,10 +2150,53 @@
         });
       }
 
-      if (validAxes === 0 && importedPinsCount === 0 && (!cleanCustom || cleanCustom.length === 0) && Object.keys(rawGeoms).length > 0) {
+      if (validAxes === 0 && importedPinsCount === 0 && (!cleanCustom || cleanCustom.length === 0) && (!cleanDeleted || cleanDeleted.length === 0) && (!cleanArchive || Object.keys(cleanArchive).length === 0) && Object.keys(rawGeoms).length > 0) {
         throw new Error('Aucune voie ni repère valide trouvé dans ce fichier JSON.');
       }
-      return { cleanGeoms, cleanPins, cleanCustom, validAxes, importedPinsCount, ignoredEntries };
+      return { cleanGeoms, cleanPins, cleanCustom, cleanDeleted, cleanArchive, validAxes, importedPinsCount, ignoredEntries };
+    }
+
+    function loadDeletedOfficialIdsFromStorage() {
+      try {
+        const raw = localStorage.getItem(VOIRIE_DELETED_STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          voirieState.deletedOfficialIds = sanitizeDeletedOfficialIds(parsed).list;
+        }
+      } catch (e) {
+        voirieState.deletedOfficialIds = [];
+      }
+    }
+    let storageWarnShown = false;
+    function safeStorageSet(key, val) {
+      try {
+        localStorage.setItem(key, val);
+        return true;
+      } catch (e) {
+        if (!storageWarnShown) {
+          storageWarnShown = true;
+          showToast('Attention : stockage local bloqué ou plein — utilisez « Sauver .json » pour sauvegarder');
+        }
+        return false;
+      }
+    }
+    function saveDeletedOfficialIdsToStorage() {
+      safeStorageSet(VOIRIE_DELETED_STORAGE_KEY, JSON.stringify(voirieState.deletedOfficialIds));
+    }
+
+    function loadDeletedArchiveFromStorage() {
+      try {
+        const raw = localStorage.getItem(VOIRIE_DELETED_ARCHIVE_STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          voirieState.deletedArchive = sanitizeDeletedArchive(parsed).map;
+        }
+      } catch (e) {
+        voirieState.deletedArchive = {};
+      }
+    }
+    function saveDeletedArchiveToStorage() {
+      safeStorageSet(VOIRIE_DELETED_ARCHIVE_STORAGE_KEY, JSON.stringify(voirieState.deletedArchive));
     }
 
     function loadCustomVoiriesFromStorage() {
@@ -1641,26 +2204,26 @@
         const raw = localStorage.getItem(VOIRIE_CUSTOM_STORAGE_KEY);
         if (raw) {
           const parsed = JSON.parse(raw);
-          voirieState.customVoiries = sanitizeCustomVoiriesList(parsed).list;
+          voirieState.customVoiries = sanitizeCustomVoiriesList(parsed, voirieState.deletedOfficialIds).list;
         }
       } catch (e) {
         voirieState.customVoiries = [];
       }
     }
     function saveCustomVoiriesToStorage() {
-      try {
-        localStorage.setItem(VOIRIE_CUSTOM_STORAGE_KEY, JSON.stringify(voirieState.customVoiries));
-      } catch (e) {}
+      safeStorageSet(VOIRIE_CUSTOM_STORAGE_KEY, JSON.stringify(voirieState.customVoiries));
     }
 
     function loadVoiriesFromStorage() {
+      loadDeletedOfficialIdsFromStorage();
+      loadDeletedArchiveFromStorage();
       loadCustomVoiriesFromStorage();
       try {
         const raw = localStorage.getItem(VOIRIE_STORAGE_KEY);
         if (raw) {
           const parsed = JSON.parse(raw);
           if (isPlainObject(parsed)) {
-            const sanitized = sanitizeImportedProject(parsed, voirieState.customVoiries);
+            const sanitized = sanitizeImportedProject(parsed, voirieState.customVoiries, voirieState.deletedOfficialIds);
             voirieState.userGeoms = sanitized.cleanGeoms;
           }
         }
@@ -1669,15 +2232,13 @@
       }
     }
     function saveVoiriesToStorage() {
-      try {
-        localStorage.setItem(VOIRIE_STORAGE_KEY, JSON.stringify(voirieState.userGeoms));
-      } catch (e) {}
+      safeStorageSet(VOIRIE_STORAGE_KEY, JSON.stringify(voirieState.userGeoms));
     }
 
     function initV2Pins() {
       const validIndices = new Set(getAllVoiries().map(v => v.indice));
       const cleanPins = {};
-      V2_VERIFIED_PINS.forEach(p => { cleanPins[p.indice] = { ...p }; });
+      V2_VERIFIED_PINS.forEach(p => { if (validIndices.has(p.indice)) cleanPins[p.indice] = { ...p }; });
       try {
         const raw = localStorage.getItem(V2_PINS_STORAGE_KEY);
         if (raw) {
@@ -1707,11 +2268,158 @@
       v2State.pins = cleanPins;
     }
     function saveV2Pins() {
-      try { localStorage.setItem(V2_PINS_STORAGE_KEY, JSON.stringify(v2State.pins)); } catch (e) {}
+      safeStorageSet(V2_PINS_STORAGE_KEY, JSON.stringify(v2State.pins));
+    }
+
+    function sanitizeHexColor(val) {
+      return (typeof val === 'string' && /^#[0-9a-fA-F]{6}$/.test(val.trim())) ? val.trim() : '';
+    }
+
+    function sanitizeDisplayPrefs(raw) {
+      const out = {
+        traceOpacity: null,
+        labelGlobal: { fontSize: 10, fontFamily: 'default', textColor: '', bgColor: '', bgTransparent: false, angleDeg: 0 },
+        labelOverrides: {}
+      };
+      if (!isPlainObject(raw)) return out;
+      if (raw.traceOpacity !== null && raw.traceOpacity !== undefined) {
+        const op = Number(raw.traceOpacity);
+        if (Number.isFinite(op) && op >= 0 && op <= 100) out.traceOpacity = Math.round(op);
+      }
+      if (isPlainObject(raw.labelGlobal)) {
+        const g = raw.labelGlobal;
+        const fs = Number(g.fontSize);
+        if (Number.isFinite(fs) && fs >= 7 && fs <= 32) out.labelGlobal.fontSize = Math.round(fs);
+        if (typeof g.fontFamily === 'string' && ALLOWED_FONTS.includes(g.fontFamily)) out.labelGlobal.fontFamily = g.fontFamily;
+        out.labelGlobal.textColor = sanitizeHexColor(g.textColor);
+        out.labelGlobal.bgColor = sanitizeHexColor(g.bgColor);
+        out.labelGlobal.bgTransparent = Boolean(g.bgTransparent);
+        const ang = Number(g.angleDeg);
+        if (Number.isFinite(ang) && ang >= -180 && ang <= 180) out.labelGlobal.angleDeg = Math.round(ang);
+      }
+      if (isPlainObject(raw.labelOverrides)) {
+        Object.keys(raw.labelOverrides).forEach(rawInd => {
+          const ov = raw.labelOverrides[rawInd];
+          if (!isPlainObject(ov)) return;
+          const ind = String(rawInd || '').trim().toUpperCase().slice(0, 24);
+          if (!ind) return;
+          const clean = {};
+          const x = Number(ov.X), y = Number(ov.Y);
+          if (Number.isFinite(x) && Number.isFinite(y)) { clean.X = Number(x.toFixed(2)); clean.Y = Number(y.toFixed(2)); }
+          if (typeof ov.customText === 'string' && ov.customText.trim()) clean.customText = ov.customText.trim().slice(0, 80);
+          const fs = Number(ov.fontSize);
+          if (Number.isFinite(fs) && fs >= 7 && fs <= 32) clean.fontSize = Math.round(fs);
+          if (typeof ov.fontFamily === 'string' && ALLOWED_FONTS.includes(ov.fontFamily)) clean.fontFamily = ov.fontFamily;
+          const tc = sanitizeHexColor(ov.textColor);
+          if (tc) clean.textColor = tc;
+          const bc = sanitizeHexColor(ov.bgColor);
+          if (bc) clean.bgColor = bc;
+          if (typeof ov.bgTransparent === 'boolean') clean.bgTransparent = ov.bgTransparent;
+          if (ov.angleDeg !== undefined && ov.angleDeg !== null) {
+            const ang = Number(ov.angleDeg);
+            if (Number.isFinite(ang) && ang >= -180 && ang <= 180) clean.angleDeg = Math.round(ang);
+          }
+          if (Object.keys(clean).length > 0) out.labelOverrides[ind] = clean;
+        });
+      }
+      return out;
+    }
+
+    function sanitizeFreeNotesList(rawList) {
+      const out = [];
+      if (!Array.isArray(rawList)) return out;
+      const seen = new Set();
+      rawList.forEach(item => {
+        if (!isPlainObject(item)) return;
+        const x = Number(item.X), y = Number(item.Y);
+        if (!Number.isFinite(x) || !Number.isFinite(y)) return;
+        let id = (typeof item.id === 'string' && item.id.trim()) ? item.id.trim().slice(0, 40) : `note_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
+        if (seen.has(id)) id = `${id}_${seen.size}`;
+        seen.add(id);
+        const fs = Number(item.fontSize);
+        out.push({
+          id,
+          X: Number(x.toFixed(2)),
+          Y: Number(y.toFixed(2)),
+          text: typeof item.text === 'string' ? item.text.slice(0, 600) : 'Zone texte',
+          fontSize: (Number.isFinite(fs) && fs >= 8 && fs <= 42) ? Math.round(fs) : 13,
+          fontFamily: (typeof item.fontFamily === 'string' && ALLOWED_FONTS.includes(item.fontFamily)) ? item.fontFamily : 'default',
+          color: sanitizeHexColor(item.color) || '#ffffff',
+          bgColor: sanitizeHexColor(item.bgColor) || '#0f172a',
+          bgTransparent: Boolean(item.bgTransparent),
+          bold: item.bold !== false,
+          angleDeg: (Number.isFinite(Number(item.angleDeg)) && Number(item.angleDeg) >= -180 && Number(item.angleDeg) <= 180) ? Math.round(Number(item.angleDeg)) : 0
+        });
+      });
+      return out;
+    }
+
+    function loadDisplayPrefsFromStorage() {
+      try {
+        const raw = localStorage.getItem(DISPLAY_PREFS_STORAGE_KEY);
+        if (raw) {
+          const clean = sanitizeDisplayPrefs(JSON.parse(raw));
+          displayPrefs.traceOpacity = clean.traceOpacity;
+          displayPrefs.labelGlobal = clean.labelGlobal;
+          displayPrefs.labelOverrides = clean.labelOverrides;
+        }
+      } catch (e) {}
+    }
+    let _savePrefsTimer = null;
+    function saveDisplayPrefsToStorage() {
+      if (_savePrefsTimer) { clearTimeout(_savePrefsTimer); _savePrefsTimer = null; }
+      safeStorageSet(DISPLAY_PREFS_STORAGE_KEY, JSON.stringify({
+        traceOpacity: displayPrefs.traceOpacity,
+        labelGlobal: displayPrefs.labelGlobal,
+        labelOverrides: displayPrefs.labelOverrides
+      }));
+    }
+    function saveDisplayPrefsDebounced() {
+      if (_savePrefsTimer) clearTimeout(_savePrefsTimer);
+      _savePrefsTimer = setTimeout(() => { _savePrefsTimer = null; saveDisplayPrefsToStorage(); }, 150);
+    }
+
+    function loadFreeNotesFromStorage() {
+      try {
+        const raw = localStorage.getItem(FREE_NOTES_STORAGE_KEY);
+        if (raw) noteState.notes = sanitizeFreeNotesList(JSON.parse(raw));
+      } catch (e) {
+        noteState.notes = [];
+      }
+    }
+    let _saveNotesTimer = null;
+    function saveFreeNotesToStorage() {
+      if (_saveNotesTimer) { clearTimeout(_saveNotesTimer); _saveNotesTimer = null; }
+      safeStorageSet(FREE_NOTES_STORAGE_KEY, JSON.stringify(noteState.notes));
+    }
+    function saveFreeNotesDebounced() {
+      if (_saveNotesTimer) clearTimeout(_saveNotesTimer);
+      _saveNotesTimer = setTimeout(() => { _saveNotesTimer = null; saveFreeNotesToStorage(); }, 150);
+    }
+    window.addEventListener('beforeunload', () => {
+      if (_savePrefsTimer) saveDisplayPrefsToStorage();
+      if (_saveNotesTimer) saveFreeNotesToStorage();
+    });
+
+    function pushFreeNotesUndo() {
+      const snap = noteState.notes.map(n => ({ ...n }));
+      noteState.undoStack.push(snap);
+      if (noteState.undoStack.length > 40) noteState.undoStack.shift();
+      syncFreeNotesUndoButtons();
+    }
+
+    function syncFreeNotesUndoButtons() {
+      const hasUndo = noteState.undoStack.length > 0;
+      const b1 = document.getElementById('undoFreeNoteBtn');
+      const b2 = document.getElementById('undoFreeNoteInsideBtn');
+      if (b1) b1.disabled = !hasUndo;
+      if (b2) b2.disabled = !hasUndo;
     }
 
     loadVoiriesFromStorage();
     initV2Pins();
+    loadDisplayPrefsFromStorage();
+    loadFreeNotesFromStorage();
 
     function getVoirieData(indice) {
       const meta = getVoirieMeta(indice);
@@ -1776,7 +2484,18 @@
 
     function populateVoirieSelect() {
       const all = getAllVoiries();
-      if (!findVoirieMetaExact(voirieState.selectedId) && all.length) {
+      if (!all.length) {
+        voirieState.selectedId = '';
+        voirieSelectEl.innerHTML = '';
+        const opt = document.createElement('option');
+        opt.value = '';
+        opt.textContent = 'Aucune voie dans le tableau';
+        opt.disabled = true;
+        opt.selected = true;
+        voirieSelectEl.appendChild(opt);
+        return;
+      }
+      if (!findVoirieMetaExact(voirieState.selectedId)) {
         voirieState.selectedId = all[0].indice;
       }
       const cur = voirieState.selectedId;
@@ -1792,7 +2511,7 @@
         const opt = document.createElement('option');
         opt.value = v.indice;
         const mark = d.pts.length >= 2 ? `✓ ${d.lengthM.toFixed(0)} ml` : '○ À tracer';
-        const empDisp = Math.abs(d.empriseNum - v.empriseNum) > 1e-6 ? `${d.empriseNum}` : d.empriseText;
+        const empDisp = isEmpriseOverridden(d, v) ? `${d.empriseNum}` : d.empriseText;
         const sitShort = d.situation ? ` · ${d.situation.slice(0, 22)}` : '';
         opt.textContent = `${v.indice} · ${empDisp}m${sitShort} [${mark}]`;
         (v.pa === 'as' ? grpAS : grpRN).appendChild(opt);
@@ -1807,31 +2526,51 @@
       const asCount = all.filter(v => v.pa === 'as').length;
       const rnCount = all.filter(v => v.pa === 'rn').length;
       const customCount = voirieState.customVoiries.length;
+      const deletedCount = voirieState.deletedOfficialIds.length;
       let drawnAxes = 0, totalLen = 0, totalSurf = 0, sumEmp = 0;
       all.forEach(v => {
         const d = getVoirieData(v.indice);
-        sumEmp += d.empriseNum;
+        const empR = round2(d.empriseNum);
+        sumEmp += empR;
         if (d.pts.length >= 2) {
+          const lenR = round2(d.lengthM);
+          const surfR = round2(empR * lenR);
           drawnAxes += 1;
-          totalLen += d.lengthM;
-          totalSurf += d.surfaceM2;
+          totalLen += lenR;
+          totalSurf += surfR;
         }
       });
       const total = all.length || 1;
       document.getElementById('kpiTotalAxes').textContent = `${all.length}`;
       const subAxesEl = document.getElementById('kpiTotalAxesSub');
       if (subAxesEl) {
-        subAxesEl.textContent = customCount > 0
-          ? `${asCount} AS · ${rnCount} EA (+${customCount} ajoutée${customCount > 1 ? 's' : ''})`
+        const notes = [];
+        if (customCount > 0) notes.push(`+${customCount} ajout.`);
+        if (deletedCount > 0) notes.push(`-${deletedCount} suppr.`);
+        subAxesEl.textContent = notes.length > 0
+          ? `${asCount} AS · ${rnCount} EA (${notes.join(' · ')})`
           : `${asCount} AS · ${rnCount} EA`;
       }
+      const restorableCount = getRestorableIndices().length;
+      const restoreBtn = document.getElementById('restoreDeletedVoiriesBtn');
+      if (restoreBtn) {
+        if (restorableCount > 0) {
+          restoreBtn.style.display = '';
+          if (restoreBtn.dataset.armed !== '1') {
+            restoreBtn.textContent = `Restaurer (${restorableCount})`;
+          }
+        } else {
+          restoreBtn.style.display = 'none';
+          restoreBtn.dataset.armed = '0';
+        }
+      }
       document.getElementById('kpiDrawnAxes').textContent = `${drawnAxes} / ${all.length}`;
-      document.getElementById('kpiDrawnPct').textContent = `${((drawnAxes / total) * 100).toFixed(1).replace('.', ',')} % complété`;
-      document.getElementById('kpiTotalLen').textContent = `${fmtNumFr(totalLen, 1)} ml`;
-      document.getElementById('kpiTotalKm').textContent = `${(totalLen / 1000).toFixed(3).replace('.', ',')} km`;
-      document.getElementById('kpiTotalSurf').textContent = `${fmtNumFr(totalSurf, 1)} m²`;
-      document.getElementById('kpiTotalHa').textContent = `${(totalSurf / 10000).toFixed(4).replace('.', ',')} ha`;
-      document.getElementById('kpiAvgEmprise').textContent = `${(sumEmp / total).toFixed(2).replace('.', ',')} m`;
+      document.getElementById('kpiDrawnPct').textContent = `${fmtNumFr((drawnAxes / total) * 100, 2)} % complété`;
+      document.getElementById('kpiTotalLen').textContent = `${fmtNumFr(totalLen, 2)} ml`;
+      document.getElementById('kpiTotalKm').textContent = `${fmtNumFr(totalLen / 1000, 2)} km`;
+      document.getElementById('kpiTotalSurf').textContent = `${fmtNumFr(totalSurf, 2)} m²`;
+      document.getElementById('kpiTotalHa').textContent = `${fmtNumFr(totalSurf / 10000, 2)} ha`;
+      document.getElementById('kpiAvgEmprise').textContent = `${fmtNumFr(sumEmp / total, 2)} m`;
       const avgSubEl = document.getElementById('kpiAvgEmpriseSub');
       if (avgSubEl) avgSubEl.textContent = `Sur ${all.length} axes`;
 
@@ -1847,25 +2586,158 @@
       }
     }
 
-    function deleteCustomVoirie(indice) {
-      const idx = voirieState.customVoiries.findIndex(v => v.indice === indice);
-      if (idx === -1) return;
-      voirieState.customVoiries.splice(idx, 1);
+    function getRestorableIndices() {
+      const activeSet = new Set(getAllVoiries().map(v => v.indice));
+      const restorable = [];
+      const seen = new Set();
+      Object.keys(voirieState.deletedArchive || {}).forEach(ind => {
+        if (!activeSet.has(ind) && !seen.has(ind)) {
+          seen.add(ind);
+          restorable.push(ind);
+        }
+      });
+      (voirieState.deletedOfficialIds || []).forEach(ind => {
+        if (!activeSet.has(ind) && !seen.has(ind)) {
+          seen.add(ind);
+          restorable.push(ind);
+        }
+      });
+      return restorable;
+    }
+
+    function deleteVoirie(indice) {
+      const customIdx = voirieState.customVoiries.findIndex(v => v.indice === indice);
+      const isOfficial = OFFICIAL_VOIRIES.some(v => v.indice === indice);
+      if (customIdx === -1 && !isOfficial) return;
+
+      const existingGeom = voirieState.userGeoms[indice];
+      const geomSnapshot = existingGeom
+        ? {
+            ...existingGeom,
+            pts: Array.isArray(existingGeom.pts) ? existingGeom.pts.map(p => ({ X: p.X, Y: p.Y })) : []
+          }
+        : null;
+      const pinSnapshot = v2State.pins[indice] ? { ...v2State.pins[indice] } : null;
+      const labelOverrideSnapshot = displayPrefs.labelOverrides[indice] ? { ...displayPrefs.labelOverrides[indice] } : null;
+
+      voirieState.deletedArchive[indice] = {
+        indice,
+        isCustom: customIdx !== -1,
+        customMeta: customIdx !== -1 ? { ...voirieState.customVoiries[customIdx] } : null,
+        geom: geomSnapshot,
+        pin: pinSnapshot,
+        labelOverride: labelOverrideSnapshot,
+        deletedAt: new Date().toISOString()
+      };
+      saveDeletedArchiveToStorage();
+
+      if (customIdx !== -1) {
+        voirieState.customVoiries.splice(customIdx, 1);
+        saveCustomVoiriesToStorage();
+      } else if (isOfficial) {
+        if (!voirieState.deletedOfficialIds.includes(indice)) {
+          voirieState.deletedOfficialIds.push(indice);
+          saveDeletedOfficialIdsToStorage();
+        }
+      }
       delete voirieState.userGeoms[indice];
+      saveVoiriesToStorage();
       if (v2State.pins[indice]) {
         delete v2State.pins[indice];
         saveV2Pins();
       }
-      if (voirieState.selectedId === indice) {
-        voirieState.selectedId = OFFICIAL_VOIRIES[0].indice;
-        if (voirieState.drawActive) mapHooks.setVoirieDrawActive(false);
+      if (displayPrefs.labelOverrides[indice]) {
+        delete displayPrefs.labelOverrides[indice];
+        saveDisplayPrefsToStorage();
       }
-      saveCustomVoiriesToStorage();
-      saveVoiriesToStorage();
+      if (activeLabelEditorIndice === indice) mapHooks.closeLabelEditor();
+      if (voirieState.selectedId === indice) {
+        if (voirieState.drawActive) mapHooks.setVoirieDrawActive(false);
+        if (v2State.pinModeActive) mapHooks.setPinModeActive(false);
+        const remaining = getAllVoiries();
+        voirieState.selectedId = remaining.length ? remaining[0].indice : '';
+      }
       mapHooks.renderAllVoiries(true);
       mapHooks.renderVoiriePinsLayer();
       renderVoiriesModalTable();
-      showToast(`Voie personnalisée ${indice} supprimée`);
+      showToast(customIdx !== -1
+        ? `Voie personnalisée ${indice} supprimée — calculs et carte actualisés`
+        : `Voie ${indice} supprimée — calculs et carte actualisés`);
+    }
+
+    function restoreDeletedVoiries() {
+      const toRestore = getRestorableIndices();
+      if (!toRestore.length) return;
+      const officialSet = new Set(OFFICIAL_VOIRIES.map(v => v.indice));
+      let restoredTotal = 0;
+      let restoredTraces = 0;
+      let customChanged = false;
+      let deletedIdsChanged = false;
+      let geomsChanged = false;
+      let pinsChanged = false;
+      let prefsChanged = false;
+
+      toRestore.forEach(ind => {
+        const arch = voirieState.deletedArchive[ind];
+        if (arch && arch.isCustom && arch.customMeta) {
+          if (!voirieState.customVoiries.some(v => v.indice === ind)) {
+            voirieState.customVoiries.push({ ...arch.customMeta, isCustom: true });
+            customChanged = true;
+          }
+          restoredTotal++;
+        } else if (officialSet.has(ind)) {
+          const delIdx = voirieState.deletedOfficialIds.indexOf(ind);
+          if (delIdx !== -1) {
+            voirieState.deletedOfficialIds.splice(delIdx, 1);
+            deletedIdsChanged = true;
+          }
+          restoredTotal++;
+        } else {
+          return;
+        }
+
+        if (arch && arch.geom) {
+          const restoredPts = Array.isArray(arch.geom.pts) ? arch.geom.pts.map(p => ({ X: p.X, Y: p.Y })) : [];
+          voirieState.userGeoms[ind] = { ...arch.geom, pts: restoredPts };
+          geomsChanged = true;
+          if (restoredPts.length >= 2) restoredTraces++;
+        }
+
+        if (arch && arch.pin) {
+          v2State.pins[ind] = { ...arch.pin };
+          pinsChanged = true;
+        } else {
+          const verifiedPin = V2_VERIFIED_PINS.find(p => p.indice === ind);
+          if (verifiedPin && !v2State.pins[ind]) {
+            v2State.pins[ind] = { ...verifiedPin };
+            pinsChanged = true;
+          }
+        }
+
+        if (arch && arch.labelOverride && isPlainObject(arch.labelOverride)) {
+          displayPrefs.labelOverrides[ind] = { ...arch.labelOverride };
+          prefsChanged = true;
+        }
+
+        delete voirieState.deletedArchive[ind];
+      });
+
+      saveDeletedArchiveToStorage();
+      if (deletedIdsChanged) saveDeletedOfficialIdsToStorage();
+      if (customChanged) saveCustomVoiriesToStorage();
+      if (geomsChanged) saveVoiriesToStorage();
+      if (pinsChanged) saveV2Pins();
+      if (prefsChanged) saveDisplayPrefsToStorage();
+
+      if (!voirieState.selectedId || !findVoirieMetaExact(voirieState.selectedId)) {
+        const all = getAllVoiries();
+        if (all.length) voirieState.selectedId = all[0].indice;
+      }
+      mapHooks.renderAllVoiries(true);
+      mapHooks.renderVoiriePinsLayer();
+      renderVoiriesModalTable();
+      const traceNote = restoredTraces > 0 ? ` (dont ${restoredTraces} tracé${restoredTraces > 1 ? 's' : ''} et linéaire${restoredTraces > 1 ? 's' : ''})` : '';
+      showToast(`${restoredTotal} voie(s) restaurée(s)${traceNote} — calculs et carte actualisés`);
     }
 
     function renderVoiriesModalTable() {
@@ -1894,8 +2766,9 @@
           d.observation.toLowerCase().includes(q)
         )) return;
 
-        const lenSig = isDrawn ? d.lengthM : 0;
-        const surf = isDrawn ? d.surfaceM2 : 0;
+        const empR = round2(d.empriseNum);
+        const lenSig = isDrawn ? round2(d.lengthM) : 0;
+        const surf = isDrawn ? round2(empR * lenSig) : 0;
 
         filtCount += 1;
         if (isDrawn) {
@@ -1937,6 +2810,9 @@
           }
           saveVoiriesToStorage();
           populateVoirieSelect();
+          mapHooks.renderAllVoiries(false);
+          mapHooks.renderVoiriePinsLayer();
+          if (voirieState.drawActive && voirieState.selectedId === d.indice) mapHooks.updateVoirieDrawUI();
         });
         tdSit.appendChild(sitInp);
 
@@ -1951,16 +2827,20 @@
           regInp.placeholder = 'ex : 20 ou VARIABLE 20-30';
           regInp.addEventListener('change', () => {
             const txt = regInp.value.trim() || String(d.empriseNum);
+            const avg = computeAverageFromEmpriseText(txt);
             const cv = voirieState.customVoiries.find(x => x.indice === d.indice);
             if (cv) {
               cv.empriseText = txt;
               cv.isVariable = /variable/i.test(txt) || /-/.test(txt);
+              if (avg !== null) cv.empriseNum = avg;
               saveCustomVoiriesToStorage();
             }
             const rec = ensureVoirieEntry(d.indice);
             rec.empriseText = txt;
+            if (avg !== null) rec.empriseNum = avg;
             saveVoiriesToStorage();
-            populateVoirieSelect();
+            mapHooks.renderAllVoiries(true);
+            mapHooks.renderVoiriePinsLayer();
             renderVoiriesModalTable();
           });
           tdEmpReg.appendChild(regInp);
@@ -2002,7 +2882,7 @@
         tdSig.className = 'num';
         tdSig.style.whiteSpace = 'nowrap';
         if (isDrawn) {
-          tdSig.innerHTML = `<strong>${fmtNumFr(lenSig, 1)}</strong>`;
+          tdSig.innerHTML = `<strong>${fmtNumFr(lenSig, 2)}</strong>`;
         } else {
           tdSig.innerHTML = '<span style="color:#64748b;">—</span>';
         }
@@ -2011,7 +2891,7 @@
         tdSurf.className = 'num';
         tdSurf.style.whiteSpace = 'nowrap';
         if (isDrawn) {
-          tdSurf.innerHTML = `<strong>${fmtNumFr(surf, 1)}</strong>`;
+          tdSurf.innerHTML = `<strong>${fmtNumFr(surf, 2)}</strong>`;
         } else {
           tdSurf.innerHTML = '<span style="color:#64748b;">—</span>';
         }
@@ -2037,6 +2917,7 @@
           saveVoiriesToStorage();
           obsSel.className = `obs-select ${getObsClass(obsSel.value)}`;
           mapHooks.renderAllVoiries(false);
+          mapHooks.renderVoiriePinsLayer();
           if (voirieState.drawActive && voirieState.selectedId === d.indice) mapHooks.updateVoirieDrawUI();
           if (filterVoirieObs.value !== 'all') renderVoiriesModalTable();
           showToast(`${d.indice} : observation modifiée → ${obsSel.value}`);
@@ -2082,30 +2963,29 @@
           tdAct.appendChild(btnZoom);
         }
 
-        if (d.isCustom) {
-          const btnDel = document.createElement('button');
-          btnDel.type = 'button';
-          btnDel.className = 'btn btn-danger-sm';
-          btnDel.style.padding = '3px 7px';
-          btnDel.style.marginLeft = '4px';
-          btnDel.textContent = '✕';
-          btnDel.title = `Supprimer la voie personnalisée ${d.indice}`;
-          btnDel.addEventListener('click', () => {
-            if (btnDel.dataset.armed === '1') {
-              deleteCustomVoirie(d.indice);
-            } else {
-              btnDel.dataset.armed = '1';
-              btnDel.textContent = 'Confirmer ?';
-              setTimeout(() => {
-                if (btnDel.isConnected) {
-                  btnDel.dataset.armed = '0';
-                  btnDel.textContent = '✕';
-                }
-              }, 3500);
-            }
-          });
-          tdAct.appendChild(btnDel);
-        }
+        const btnDel = document.createElement('button');
+        btnDel.type = 'button';
+        btnDel.className = 'btn btn-danger-sm';
+        btnDel.style.padding = '3px 7px';
+        btnDel.style.marginLeft = '4px';
+        btnDel.textContent = '✕';
+        btnDel.title = d.isCustom ? `Supprimer la voie personnalisée ${d.indice}` : `Supprimer la voie ${d.indice} du tableau`;
+        btnDel.setAttribute('aria-label', `Supprimer la voie ${d.indice}`);
+        btnDel.addEventListener('click', () => {
+          if (btnDel.dataset.armed === '1') {
+            deleteVoirie(d.indice);
+          } else {
+            btnDel.dataset.armed = '1';
+            btnDel.textContent = 'Confirmer ?';
+            setTimeout(() => {
+              if (btnDel.isConnected) {
+                btnDel.dataset.armed = '0';
+                btnDel.textContent = '✕';
+              }
+            }, 3500);
+          }
+        });
+        tdAct.appendChild(btnDel);
 
         tr.append(tdPA, tdIdx, tdSit, tdEmpReg, tdEmp, tdSig, tdSurf, tdObs, tdAct);
         voirieTableBody.appendChild(tr);
@@ -2114,8 +2994,8 @@
       voirieTableFoot.innerHTML =
         `<tr>` +
         `<td colspan="5">TOTAL FILTRÉ (${filtCount} axe${filtCount > 1 ? 's' : ''} · ${filtDrawnCount} tracé${filtDrawnCount > 1 ? 's' : ''})</td>` +
-        `<td class="num">${fmtNumFr(filtSigLen, 1)} ml</td>` +
-        `<td class="num">${fmtNumFr(filtSurf, 1)} m² (${(filtSurf / 10000).toFixed(2).replace('.', ',')} ha)</td>` +
+        `<td class="num">${fmtNumFr(filtSigLen, 2)} ml</td>` +
+        `<td class="num">${fmtNumFr(filtSurf, 2)} m² (${fmtNumFr(filtSurf / 10000, 2)} ha)</td>` +
         `<td colspan="2"></td>` +
         `</tr>`;
     }
@@ -2132,10 +3012,10 @@
 
     function suggestNextVoirieIndice(paKey) {
       const prefix = paKey === 'rn' ? 'EA' : 'AS';
-      const existing = getAllVoiries().filter(v => v.pa === paKey).map(v => v.indice);
+      const existing = getAllVoiries().concat(OFFICIAL_VOIRIES).filter(v => v.pa === paKey).map(v => v.indice);
       let maxNum = 0;
       existing.forEach(ind => {
-        const m = ind.match(new RegExp(`^${prefix}(\d+)$`, 'i'));
+        const m = ind.match(new RegExp(`^${prefix}(\\d+)$`, 'i'));
         if (m) maxNum = Math.max(maxNum, parseInt(m[1], 10));
       });
       const next = maxNum + 1;
@@ -2177,7 +3057,7 @@
 
     function createCustomVoirieFromForm(startDrawingAfter) {
       const pa = newVoiriePA.value === 'rn' ? 'rn' : 'as';
-      const indice = newVoirieIndice.value.trim().toUpperCase().slice(0, 24);
+      const indice = newVoirieIndice.value.replace(/[\r\n\t]+/g, ' ').trim().toUpperCase().slice(0, 24);
       if (!indice) {
         showToast('Veuillez saisir un indice de voie (ex : AS74 ou EA17)');
         newVoirieIndice.focus();
@@ -2185,6 +3065,11 @@
       }
       if (findVoirieMetaExact(indice)) {
         showToast(`L'indice ${indice} existe déjà dans le tableau`);
+        newVoirieIndice.focus();
+        return;
+      }
+      if (voirieState.deletedOfficialIds.includes(indice)) {
+        showToast(`L'indice officiel ${indice} a été supprimé — utilisez « Restaurer » pour le récupérer avec son tracé`);
         newVoirieIndice.focus();
         return;
       }
@@ -2217,6 +3102,10 @@
         situationEdited: situation.length > 0,
         observation
       };
+      if (voirieState.deletedArchive && voirieState.deletedArchive[indice]) {
+        delete voirieState.deletedArchive[indice];
+        saveDeletedArchiveToStorage();
+      }
       saveCustomVoiriesToStorage();
       saveVoiriesToStorage();
       addVoirieFormBar.classList.remove('open');
@@ -2237,6 +3126,25 @@
     document.getElementById('confirmAddVoirieBtn').addEventListener('click', () => createCustomVoirieFromForm(false));
     document.getElementById('confirmAddAndDrawBtn').addEventListener('click', () => createCustomVoirieFromForm(true));
 
+    const restoreDeletedVoiriesBtn = document.getElementById('restoreDeletedVoiriesBtn');
+    if (restoreDeletedVoiriesBtn) {
+      restoreDeletedVoiriesBtn.addEventListener('click', () => {
+        if (restoreDeletedVoiriesBtn.dataset.armed === '1') {
+          restoreDeletedVoiriesBtn.dataset.armed = '0';
+          restoreDeletedVoiries();
+        } else {
+          restoreDeletedVoiriesBtn.dataset.armed = '1';
+          restoreDeletedVoiriesBtn.textContent = 'Confirmer ?';
+          setTimeout(() => {
+            if (restoreDeletedVoiriesBtn.isConnected && restoreDeletedVoiriesBtn.dataset.armed === '1') {
+              restoreDeletedVoiriesBtn.dataset.armed = '0';
+              restoreDeletedVoiriesBtn.textContent = `Restaurer (${getRestorableIndices().length})`;
+            }
+          }, 3500);
+        }
+      });
+    }
+
     openVoirieModalBtn.addEventListener('click', () => {
       renderVoiriesModalTable();
       voirieModal.classList.add('open');
@@ -2246,7 +3154,7 @@
     document.addEventListener('keydown', (e) => {
       if (e.key !== 'Escape') return;
       if (voirieModal.classList.contains('open')) { voirieModal.classList.remove('open'); return; }
-      if (legendModal.classList.contains('open')) return;
+      if (legendModal.classList.contains('open')) { legendModal.classList.remove('open'); return; }
       mapHooks.cancelActiveMapModes();
     });
 
@@ -2377,8 +3285,8 @@
         // 7: Data indice bold center zebra (#F8FAFC)
         // 8: Data situation left (white)
         // 9: Data situation left zebra (#F8FAFC)
-        // 10: Data num 0.0 right (white)
-        // 11: Data num 0.0 right zebra (#F8FAFC)
+        // 10: Data num #,##0.00 right (white)
+        // 11: Data num #,##0.00 right zebra (#F8FAFC)
         // 12: Data emprise num center (white)
         // 13: Data emprise num center zebra (#F8FAFC)
         // 14: Obs A CREER (#FEE2E2 fill, #B91C1C bold center)
@@ -2388,11 +3296,11 @@
         // 18: Total label center (#DCE6F1, bold, top/bottom navy)
         // 19: Total label right (#DCE6F1, bold, top/bottom navy)
         // 20: Total emprise avg 0.00 (#DCE6F1, bold center, top/bottom navy)
-        // 21: Total num #,##0.0 right (#DCE6F1, bold, top/bottom navy)
+        // 21: Total num #,##0.00 right (#DCE6F1, bold, top/bottom navy)
         const stylesXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">
   <numFmts count="2">
-    <numFmt numFmtId="164" formatCode="#,##0.0"/>
+    <numFmt numFmtId="164" formatCode="#,##0.00"/>
     <numFmt numFmtId="165" formatCode="0.00"/>
   </numFmts>
   <fonts count="9">
@@ -2454,8 +3362,8 @@
     <xf numFmtId="0" fontId="0" fillId="5" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="left" vertical="center" wrapText="1"/></xf>
     <xf numFmtId="164" fontId="0" fillId="0" borderId="1" xfId="0" applyNumberFormat="1" applyFont="1" applyBorder="1" applyAlignment="1"><alignment horizontal="right" vertical="center"/></xf>
     <xf numFmtId="164" fontId="0" fillId="5" borderId="1" xfId="0" applyNumberFormat="1" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="right" vertical="center"/></xf>
-    <xf numFmtId="0" fontId="0" fillId="0" borderId="1" xfId="0" applyFont="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf>
-    <xf numFmtId="0" fontId="0" fillId="5" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf>
+    <xf numFmtId="165" fontId="0" fillId="0" borderId="1" xfId="0" applyNumberFormat="1" applyFont="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf>
+    <xf numFmtId="165" fontId="0" fillId="5" borderId="1" xfId="0" applyNumberFormat="1" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf>
     <xf numFmtId="0" fontId="5" fillId="6" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf>
     <xf numFmtId="0" fontId="6" fillId="7" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf>
     <xf numFmtId="0" fontId="7" fillId="8" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf>
@@ -2510,21 +3418,22 @@
             const z = idx % 2; // 0 white, 1 zebra
             const d = getVoirieData(v.indice);
             const isDrawn = d.pts.length >= 2;
-            const lenExact = isDrawn ? Number(d.lengthM.toFixed(4)) : null;
-            const surfExact = isDrawn ? Number((d.empriseNum * lenExact).toFixed(1)) : null;
-            sumEmp += d.empriseNum;
+            const empRounded = Number(d.empriseNum.toFixed(2));
+            const lenRounded = isDrawn ? Number(d.lengthM.toFixed(2)) : null;
+            const surfRounded = isDrawn ? Number((empRounded * lenRounded).toFixed(2)) : null;
+            sumEmp += empRounded;
             if (isDrawn) {
               drawnN += 1;
-              totLen += lenExact;
-              totSurf += surfExact;
+              totLen += lenRounded;
+              totSurf += surfRounded;
             }
             const cA = numCell(`A${r}`, idx + 1, 4 + z);
             const cB = strCell(`B${r}`, d.indice, 6 + z);
             const cC = strCell(`C${r}`, d.situation || '', 8 + z);
             const cD = strCell(`D${r}`, d.empriseText, 4 + z);
-            const cE = numCell(`E${r}`, d.empriseNum, 12 + z);
-            const cF = isDrawn ? numCell(`F${r}`, lenExact, 10 + z) : `<c r="F${r}" s="${10 + z}"/>`;
-            const cG = formulaCell(`G${r}`, `IF(F${r}="","",ROUND(E${r}*F${r},1))`, isDrawn ? surfExact : null, 10 + z);
+            const cE = numCell(`E${r}`, empRounded, 12 + z);
+            const cF = isDrawn ? numCell(`F${r}`, lenRounded, 10 + z) : `<c r="F${r}" s="${10 + z}"/>`;
+            const cG = formulaCell(`G${r}`, `IF(F${r}="","",ROUND(E${r}*F${r},2))`, isDrawn ? surfRounded : null, 10 + z);
             const cH = strCell(`H${r}`, d.observation, obsStyleIdx(d.observation));
             rows.push(`<row r="${r}" ht="20" customHeight="1">${cA}${cB}${cC}${cD}${cE}${cF}${cG}${cH}</row>`);
           });
@@ -2532,15 +3441,18 @@
           const lastDataRow = 4 + items.length;
           const totRow = lastDataRow + 1;
           const avgEmp = items.length ? Number((sumEmp / items.length).toFixed(2)) : 0;
+          const totEmpCell = items.length > 0 ? formulaCell(`E${totRow}`, `ROUND(AVERAGE(E5:E${lastDataRow}),2)`, avgEmp, 20) : numCell(`E${totRow}`, 0, 20);
+          const totLenCell = items.length > 0 ? formulaCell(`F${totRow}`, `SUM(F5:F${lastDataRow})`, Number(totLen.toFixed(2)), 21) : numCell(`F${totRow}`, 0, 21);
+          const totSurfCell = items.length > 0 ? formulaCell(`G${totRow}`, `SUM(G5:G${lastDataRow})`, Number(totSurf.toFixed(2)), 21) : numCell(`G${totRow}`, 0, 21);
           rows.push(
             `<row r="${totRow}" ht="24" customHeight="1">` +
             strCell(`A${totRow}`, 'TOTAL', 18) +
             strCell(`B${totRow}`, `${items.length} axes`, 18) +
             `<c r="C${totRow}" s="18"/>` +
             strCell(`D${totRow}`, 'Moyenne emprise (m) :', 19) +
-            formulaCell(`E${totRow}`, `AVERAGE(E5:E${lastDataRow})`, avgEmp, 20) +
-            formulaCell(`F${totRow}`, `SUM(F5:F${lastDataRow})`, Number(totLen.toFixed(1)), 21) +
-            formulaCell(`G${totRow}`, `SUM(G5:G${lastDataRow})`, Number(totSurf.toFixed(1)), 21) +
+            totEmpCell +
+            totLenCell +
+            totSurfCell +
             strCell(`H${totRow}`, `${drawnN} / ${items.length} tracés`, 18) +
             `</row>`
           );
@@ -2614,6 +3526,7 @@
     <sheet name="Voies Ain Sebaa" sheetId="1" r:id="rId1"/>
     <sheet name="Voies Roches Noires" sheetId="2" r:id="rId2"/>
   </sheets>
+  <calcPr calcId="191029" fullCalcOnLoad="1"/>
 </workbook>`
           },
           {
@@ -2645,19 +3558,20 @@
         const d = getVoirieData(v.indice);
         if (d.pts.length < 2) return;
         axesExported += 1;
-        const len = d.lengthM;
-        const surf = d.surfaceM2;
+        const empR = round2(d.empriseNum);
+        const lenR = round2(d.lengthM);
+        const surfR = round2(empR * lenR);
         const props = {
           pa: d.pa === 'as' ? 'Aïn Sebaâ' : 'Roches Noires',
           indice: d.indice,
           situation: d.situation || '',
           emprise_reglementaire_pa: d.empriseText,
-          emprise_moyenne_m: d.empriseNum,
+          emprise_moyenne_m: empR,
           emprise_reglementaire: d.empriseText,
-          emprise_calcul_m: d.empriseNum,
-          lineaire_trace_ml: Number(len.toFixed(2)),
-          surface_m2: Number(surf.toFixed(2)),
-          surface_ha: Number((surf / 10000).toFixed(4)),
+          emprise_calcul_m: empR,
+          lineaire_trace_ml: lenR,
+          surface_m2: surfR,
+          surface_ha: round2(surfR / 10000),
           observation: d.observation
         };
         const axisCoords = d.pts.map(p => { const ll = lambertZ1ToWgs84(p.X, p.Y); return [Number(ll[1].toFixed(7)), Number(ll[0].toFixed(7))]; });
@@ -2693,9 +3607,12 @@
             : (d.observation === 'A PROLONGER'
               ? 'ff0b9ef5'
               : (d.observation === 'EXISTANT' ? 'ff81b910' : 'ffd4b606'));
+          const empR = round2(d.empriseNum);
+          const lenR = round2(d.lengthM);
+          const surfR = round2(empR * lenR);
           placemarks.push(`    <Placemark>
-      <name>${escapeHtml(v.indice)} (${d.lengthM.toFixed(1)} ml · Emp. ${d.empriseNum} m)</name>
-      <description><![CDATA[PA: ${v.pa.toUpperCase()} | Emprise régl. PA: ${safeCdata(d.empriseText)} | Emprise moyenne: ${d.empriseNum} m | Linéaire tracé: ${d.lengthM.toFixed(1)} ml | Surface: ${d.surfaceM2.toFixed(1)} m² | Observation: ${safeCdata(d.observation)}]]></description>
+      <name>${escapeHtml(v.indice)} (${lenR.toFixed(2)} ml · Emp. ${empR.toFixed(2)} m)</name>
+      <description><![CDATA[PA: ${v.pa.toUpperCase()} | Emprise régl. PA: ${safeCdata(d.empriseText)} | Emprise moyenne: ${empR.toFixed(2)} m | Linéaire tracé: ${lenR.toFixed(2)} ml | Surface: ${surfR.toFixed(2)} m² | Observation: ${safeCdata(d.observation)}]]></description>
       <Style><LineStyle><color>${colHex}</color><width>3</width></LineStyle></Style>
       <LineString><tessellate>1</tessellate><coordinates>${coords}</coordinates></LineString>
     </Placemark>`);
@@ -2704,7 +3621,7 @@
             const ring = polyL.map(p => { const ll = lambertZ1ToWgs84(p.X, p.Y); return `${ll[1].toFixed(7)},${ll[0].toFixed(7)},0`; });
             ring.push(ring[0]);
             placemarks.push(`    <Placemark>
-      <name>Emprise ${escapeHtml(v.indice)} (${d.surfaceM2.toFixed(0)} m²)</name>
+      <name>Emprise ${escapeHtml(v.indice)} (${surfR.toFixed(2)} m²)</name>
       <Style><LineStyle><color>${colHex}</color><width>1</width></LineStyle><PolyStyle><color>44${colHex.slice(2)}</color></PolyStyle></Style>
       <Polygon><outerBoundaryIs><LinearRing><coordinates>${ring.join(' ')}</coordinates></LinearRing></outerBoundaryIs></Polygon>
     </Placemark>`);
@@ -2712,6 +3629,7 @@
         }
       });
       Object.keys(v2State.pins).forEach(ind => {
+        if (!findVoirieMetaExact(ind)) return;
         const p = v2State.pins[ind];
         const ll = lambertZ1ToWgs84(p.X, p.Y);
         placemarks.push(`    <Placemark>
@@ -2719,6 +3637,10 @@
       <Point><coordinates>${ll[1].toFixed(7)},${ll[0].toFixed(7)},0</coordinates></Point>
     </Placemark>`);
       });
+      if (placemarks.length === 0) {
+        showToast('Aucune voie tracée ni repère — tracez au moins un axe ou posez un repère avant d\'exporter le KML');
+        return;
+      }
       const kml = `<?xml version="1.0" encoding="UTF-8"?>\n<kml xmlns="http://www.opengis.net/kml/2.2">\n  <Document>\n    <name>PA Aïn Sebaâ &amp; Roches Noires 2026 — Voiries &amp; Repères</name>\n${placemarks.join('\n')}\n  </Document>\n</kml>`;
       triggerDownload('PA_AS_RN_2026_Voiries_GoogleEarth.kml', kml, 'application/vnd.google-earth.kml+xml;charset=utf-8');
       showToast(`KML exporté (${placemarks.length} entités pour Google Earth)`);
@@ -2727,8 +3649,9 @@
     // Strict Pure-JS ASCII DXF (R12 / AC1009) Exporter in EXACT Lambert Maroc Zone 1 (EPSG:26191) meters
     document.getElementById('exportVoiriesDxfBtn').addEventListener('click', () => {
       const drawnList = getAllVoiries().map(v => getVoirieData(v.indice)).filter(d => d.pts && d.pts.length >= 2);
-      if (drawnList.length === 0) {
-        showToast('Aucune voie tracée pour le moment — tracez au moins un axe avant d\'exporter le DXF');
+      const exportNotes = Array.isArray(noteState.notes) ? noteState.notes : [];
+      if (drawnList.length === 0 && exportNotes.length === 0) {
+        showToast('Aucune voie tracée ni zone texte — tracez au moins un axe avant d\'exporter le DXF');
         return;
       }
       const out = [
@@ -2739,10 +3662,11 @@
         '0','TABLE','2','LTYPE','70','1',
         '0','LTYPE','2','CONTINUOUS','70','0','3','Solid line','72','65','73','0','40','0.0',
         '0','ENDTAB',
-        '0','TABLE','2','LAYER','70','3',
+        '0','TABLE','2','LAYER','70','4',
         '0','LAYER','2','PA_VOIRIES_AXES','70','0','62','1','6','CONTINUOUS',
         '0','LAYER','2','PA_VOIRIES_EMPRISES','70','0','62','5','6','CONTINUOUS',
         '0','LAYER','2','PA_VOIRIES_ETIQUETTES','70','0','62','7','6','CONTINUOUS',
+        '0','LAYER','2','PA_ANNOTATIONS','70','0','62','2','6','CONTINUOUS',
         '0','ENDTAB',
         '0','ENDSEC',
         '0','SECTION','2','ENTITIES'
@@ -2757,20 +3681,57 @@
         out.push('0','SEQEND','8',layer);
         countEnt++;
       }
-      function addText(layer, x, y, txt, height) {
-        out.push('0','TEXT','8',layer,'10',x.toFixed(3),'20',y.toFixed(3),'30','0.0','40',String(height),'1',txt);
+      function sanitizeDxfText(s) {
+        return String(s == null ? '' : s)
+          .replace(/[\r\n\t]+/g, ' ')
+          .normalize('NFD')
+          .replace(/[\u0300-\u036f]/g, '')
+          .replace(/[^\x20-\x7E]/g, ' ')
+          .trim();
+      }
+      function addText(layer, x, y, txt, height, cssAngleDeg) {
+        const clean = sanitizeDxfText(txt);
+        if (!clean) return;
+        out.push('0','TEXT','8',layer,'10',x.toFixed(3),'20',y.toFixed(3),'30','0.0','40',String(height),'1',clean);
+        const ang = Number(cssAngleDeg);
+        if (Number.isFinite(ang) && Math.abs(ang) > 1e-4) {
+          // DXF group 50 is counter-clockwise while CSS rotate() is clockwise
+          const dxfDeg = (((-ang) % 360) + 360) % 360;
+          out.push('50', dxfDeg.toFixed(2));
+        }
         countEnt++;
       }
+      const gAng = Number.isFinite(displayPrefs.labelGlobal.angleDeg) ? displayPrefs.labelGlobal.angleDeg : 0;
       drawnList.forEach(d => {
+        const empR = round2(d.empriseNum);
+        const lenR = round2(d.lengthM);
         addPolyline('PA_VOIRIES_AXES', d.pts, false);
-        const mid = d.pts[Math.floor(d.pts.length / 2)];
-        addText('PA_VOIRIES_ETIQUETTES', mid.X, mid.Y, `${d.indice} (E=${d.empriseNum}m L=${d.lengthM.toFixed(1)}ml)`, 6);
+        const ov = displayPrefs.labelOverrides[d.indice] || {};
+        let lblPos;
+        if (Number.isFinite(ov.X) && Number.isFinite(ov.Y)) {
+          lblPos = { X: ov.X, Y: ov.Y };
+        } else if (d.pts.length === 2) {
+          lblPos = { X: (d.pts[0].X + d.pts[1].X) * 0.5, Y: (d.pts[0].Y + d.pts[1].Y) * 0.5 };
+        } else {
+          lblPos = d.pts[Math.floor(d.pts.length / 2)];
+        }
+        const lblTxt = ov.customText ? ov.customText : `${d.indice} (E=${empR.toFixed(2)}m L=${lenR.toFixed(2)}ml)`;
+        const effAng = Number.isFinite(ov.angleDeg) ? ov.angleDeg : gAng;
+        addText('PA_VOIRIES_ETIQUETTES', lblPos.X, lblPos.Y, lblTxt, 6, effAng);
         const polyL = buildCorridorLambert(d.pts, d.empriseNum);
         if (polyL && polyL.length >= 3) addPolyline('PA_VOIRIES_EMPRISES', polyL, true);
       });
+      exportNotes.forEach(note => {
+        if (!Number.isFinite(note.X) || !Number.isFinite(note.Y)) return;
+        const lines = String(note.text || '').split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+        const noteTxt = lines.join(' / ');
+        const noteH = Math.max(4, Math.min(20, Math.round((note.fontSize || 13) * 0.5)));
+        addText('PA_ANNOTATIONS', note.X, note.Y, noteTxt, noteH, note.angleDeg || 0);
+      });
       out.push('0','ENDSEC','0','EOF');
       triggerDownload('PA_AS_RN_2026_LambertZ1_AutoCAD.dxf', out.join('\r\n'), 'application/dxf;charset=utf-8');
-      showToast(`DXF R12 Lambert Zone 1 exporté (${drawnList.length} voie(s), ${countEnt} objets AutoCAD/Covadis)`);
+      const noteNote = exportNotes.length > 0 ? `, ${exportNotes.length} annotation(s)` : '';
+      showToast(`DXF R12 Lambert Zone 1 exporté (${drawnList.length} voie(s)${noteNote}, ${countEnt} objets AutoCAD/Covadis)`);
     });
 
       // Printable HTML/PDF Synthesis Report — live data from all manual SIG traces
@@ -2792,28 +3753,31 @@
           list.forEach((v, idx) => {
             const d = getVoirieData(v.indice);
             const isDrawn = d.pts.length >= 2;
-            subEmp += d.empriseNum;
-            sumEmp += d.empriseNum;
+            const empR = Number(d.empriseNum.toFixed(2));
+            const lenR = isDrawn ? Number(d.lengthM.toFixed(2)) : 0;
+            const surfR = isDrawn ? Number((empR * lenR).toFixed(2)) : 0;
+            subEmp += empR;
+            sumEmp += empR;
             if (isDrawn) {
               subDrawn += 1;
               drawnN += 1;
-              subLen += d.lengthM;
-              totSig += d.lengthM;
-              subSurf += d.surfaceM2;
-              totSurf += d.surfaceM2;
+              subLen += lenR;
+              totSig += lenR;
+              subSurf += surfR;
+              totSurf += surfR;
             }
             rowsHtml += `<tr>
               <td style="text-align:center">${idx + 1}</td>
               <td style="text-align:center"><b>${escapeHtml(d.indice)}</b></td>
               <td>${escapeHtml(d.situation || '—')}</td>
               <td style="text-align:center;font-weight:${d.isVariable ? '700' : '400'};color:${d.isVariable ? '#92400e' : '#0f172a'}">${escapeHtml(d.empriseText)}</td>
-              <td style="text-align:center">${escapeHtml(String(d.empriseNum).replace('.', ','))} m</td>
-              <td style="text-align:right;font-weight:${isDrawn ? '700' : '400'}">${isDrawn ? fmtNumFr(d.lengthM, 1) : '—'}</td>
-              <td style="text-align:right;font-weight:${isDrawn ? '700' : '400'}">${isDrawn ? fmtNumFr(d.surfaceM2, 1) : '—'}</td>
+              <td style="text-align:center">${fmtNumFr(empR, 2)} m</td>
+              <td style="text-align:right;font-weight:${isDrawn ? '700' : '400'}">${isDrawn ? fmtNumFr(lenR, 2) : '—'}</td>
+              <td style="text-align:right;font-weight:${isDrawn ? '700' : '400'}">${isDrawn ? fmtNumFr(surfR, 2) : '—'}</td>
               <td style="text-align:center"><span style="display:inline-block;padding:2px 8px;border-radius:999px;font-size:10px;font-weight:700;${obsBadgeStyle(d.observation)}">${escapeHtml(d.observation)}</span></td>
             </tr>`;
           });
-          const subAvgEmp = list.length ? (subEmp / list.length).toFixed(2).replace('.', ',') : '0,00';
+          const subAvgEmp = list.length ? fmtNumFr(subEmp / list.length, 2) : '0,00';
           return `<h2>${escapeHtml(sectionTitle)}</h2>
           <table>
             <thead>
@@ -2828,13 +3792,13 @@
                 <th style="width:118px;text-align:center">Observation</th>
               </tr>
             </thead>
-            <tbody>${rowsHtml}</tbody>
+            <tbody>${rowsHtml || '<tr><td colspan="8" style="text-align:center;color:#64748b;font-style:italic;">Aucune voie dans ce PA</td></tr>'}</tbody>
             <tfoot>
               <tr>
                 <td colspan="4">TOTAL — ${list.length} axes (${subDrawn} tracés)</td>
                 <td style="text-align:center">Moy. ${subAvgEmp} m</td>
-                <td style="text-align:right">${fmtNumFr(subLen, 1)} ml</td>
-                <td style="text-align:right">${fmtNumFr(subSurf, 1)} m² (${(subSurf / 10000).toFixed(2).replace('.', ',')} ha)</td>
+                <td style="text-align:right">${fmtNumFr(subLen, 2)} ml</td>
+                <td style="text-align:right">${fmtNumFr(subSurf, 2)} m² (${fmtNumFr(subSurf / 10000, 2)} ha)</td>
                 <td style="text-align:center">${subDrawn} / ${list.length}</td>
               </tr>
             </tfoot>
@@ -2844,11 +3808,11 @@
         const secAS = buildPaSection('as', `PA Aïn Sebaâ (AUC 02/2026) — ${asCount} axes`);
         const secRN = buildPaSection('rn', `PA Roches Noires / Essoukhour Assawda (AUC 03/2026) — ${rnCount} axes`);
         const totalAll = allVoiries.length || 1;
-        const avgEmpAll = (sumEmp / totalAll).toFixed(2).replace('.', ',');
-        const pctDrawn = ((drawnN / totalAll) * 100).toFixed(1).replace('.', ',');
+        const avgEmpAll = fmtNumFr(sumEmp / totalAll, 2);
+        const pctDrawn = fmtNumFr((drawnN / totalAll) * 100, 2);
         const nowStr = new Date().toLocaleString('fr-FR');
 
-        return `<!DOCTYPE html><html lang="fr"><head><meta charset="UTF-8"><title>Rapport Synthèse Voiries — PA Aïn Sebaâ &amp; Roches Noires 2026</title><style>body{font-family:Arial,sans-serif;margin:24px;color:#0f172a;font-size:12px}h1{font-size:18px;margin:0 0 4px;color:#1b365d}h2{font-size:14px;margin:22px 0 8px;color:#1b365d;border-left:4px solid #2b547e;padding-left:8px}p.sub{color:#475569;margin:0 0 16px}.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:18px}.kpi{border:1px solid #cbd5e1;border-radius:8px;padding:10px;background:#f8fafc}.kpi b{font-size:16px;display:block;color:#0369a1;margin-top:3px}.kpi small{color:#64748b;font-size:11px}table{width:100%;border-collapse:collapse;font-size:11px;margin-bottom:12px}th,td{border:1px solid #cbd5e1;padding:5px 7px}th{background:#2b547e;color:#ffffff;text-align:left}tbody tr:nth-child(even){background:#f8fafc}tfoot td{background:#dce6f1;font-weight:700;border-top:2px solid #1b365d}@media print{button{display:none}h2{page-break-after:avoid}}</style></head><body><button onclick="window.print()" style="float:right;padding:7px 14px;background:#0284c7;color:#fff;border:none;border-radius:6px;cursor:pointer;font-weight:700">Imprimer / Enregistrer PDF</button><h1>Rapport Synthèse Voiries — PA Aïn Sebaâ &amp; Roches Noires 2026</h1><p class="sub">Système de référence : Lambert Maroc Zone 1 (Merchich · EPSG:26191) · ${asCount} axes AS + ${rnCount} axes EA = ${allVoiries.length} axes · Généré le ${escapeHtml(nowStr)}</p><div class="kpis"><div class="kpi">Axes tracés (SIG)<b>${drawnN} / ${allVoiries.length}</b><small>${pctDrawn} % complété</small></div><div class="kpi">Linéaire total tracé<b>${fmtNumFr(totSig, 1)} ml</b><small>${(totSig / 1000).toFixed(3).replace('.', ',')} km</small></div><div class="kpi">Surface totale d'emprise<b>${fmtNumFr(totSurf, 1)} m²</b><small>${(totSurf / 10000).toFixed(4).replace('.', ',')} ha</small></div><div class="kpi">Emprise moyenne<b>${avgEmpAll} m</b><small>Sur ${allVoiries.length} axes</small></div></div>${secAS}${secRN}</body></html>`;
+        return `<!DOCTYPE html><html lang="fr"><head><meta charset="UTF-8"><title>Rapport Synthèse Voiries — PA Aïn Sebaâ &amp; Roches Noires 2026</title><style>body{font-family:Arial,sans-serif;margin:24px;color:#0f172a;font-size:12px}h1{font-size:18px;margin:0 0 4px;color:#1b365d}h2{font-size:14px;margin:22px 0 8px;color:#1b365d;border-left:4px solid #2b547e;padding-left:8px}p.sub{color:#475569;margin:0 0 16px}.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:18px}.kpi{border:1px solid #cbd5e1;border-radius:8px;padding:10px;background:#f8fafc}.kpi b{font-size:16px;display:block;color:#0369a1;margin-top:3px}.kpi small{color:#64748b;font-size:11px}table{width:100%;border-collapse:collapse;font-size:11px;margin-bottom:12px}th,td{border:1px solid #cbd5e1;padding:5px 7px}th{background:#2b547e;color:#ffffff;text-align:left}tbody tr:nth-child(even){background:#f8fafc}tfoot td{background:#dce6f1;font-weight:700;border-top:2px solid #1b365d}@media print{button{display:none}h2{page-break-after:avoid}}</style></head><body><button onclick="window.print()" style="float:right;padding:7px 14px;background:#0284c7;color:#fff;border:none;border-radius:6px;cursor:pointer;font-weight:700">Imprimer / Enregistrer PDF</button><h1>Rapport Synthèse Voiries — PA Aïn Sebaâ &amp; Roches Noires 2026</h1><p class="sub">Système de référence : Lambert Maroc Zone 1 (Merchich · EPSG:26191) · ${asCount} axes AS + ${rnCount} axes EA = ${allVoiries.length} axes · Généré le ${escapeHtml(nowStr)}</p><div class="kpis"><div class="kpi">Axes tracés (SIG)<b>${drawnN} / ${allVoiries.length}</b><small>${pctDrawn} % complété</small></div><div class="kpi">Linéaire total tracé<b>${fmtNumFr(totSig, 2)} ml</b><small>${fmtNumFr(totSig / 1000, 2)} km</small></div><div class="kpi">Surface totale d'emprise<b>${fmtNumFr(totSurf, 2)} m²</b><small>${fmtNumFr(totSurf / 10000, 2)} ha</small></div><div class="kpi">Emprise moyenne<b>${avgEmpAll} m</b><small>Sur ${allVoiries.length} axes</small></div></div>${secAS}${secRN}</body></html>`;
       }
 
     document.getElementById('exportVoiriesReportBtn').addEventListener('click', () => {
@@ -2859,14 +3823,24 @@
 
     document.getElementById('exportVoiriesJsonBtn').addEventListener('click', () => {
       const bundle = {
-        version: 4,
+        version: 6,
         exportedAt: new Date().toISOString(),
+        deletedOfficialIds: voirieState.deletedOfficialIds,
+        deletedArchive: voirieState.deletedArchive,
         customVoiries: voirieState.customVoiries,
         userGeoms: voirieState.userGeoms,
-        pins: v2State.pins
+        pins: v2State.pins,
+        displayPrefs: {
+          traceOpacity: displayPrefs.traceOpacity,
+          labelGlobal: displayPrefs.labelGlobal,
+          labelOverrides: displayPrefs.labelOverrides
+        },
+        freeNotes: noteState.notes
       };
       triggerDownload('projet_voiries_AS_RN_2026.json', JSON.stringify(bundle, null, 2), 'application/json');
-      showToast(`Sauvegarde projet (.json v4) téléchargée (${Object.keys(voirieState.userGeoms).length} voies, ${voirieState.customVoiries.length} ajoutée(s), ${Object.keys(v2State.pins).length} repères)`);
+      const delMsg = voirieState.deletedOfficialIds.length > 0 ? `, ${voirieState.deletedOfficialIds.length} supprimée(s)` : '';
+      const noteMsg = noteState.notes.length > 0 ? `, ${noteState.notes.length} zone(s) texte` : '';
+      showToast(`Sauvegarde projet (.json v6) téléchargée (${Object.keys(voirieState.userGeoms).length} voies, ${voirieState.customVoiries.length} ajoutée(s)${delMsg}, ${Object.keys(v2State.pins).length} repères${noteMsg})`);
     });
 
     const importFileInput = document.getElementById('importVoiriesFileInput');
@@ -2878,24 +3852,49 @@
       reader.onload = () => {
         try {
           const parsed = JSON.parse(reader.result);
-          const res = sanitizeImportedProject(parsed);
-          if (res.cleanCustom !== null) {
-            voirieState.customVoiries = res.cleanCustom;
-            saveCustomVoiriesToStorage();
-          }
+          const importedCustomDefault = parsed.customVoiries !== undefined ? undefined : [];
+          const importedDeletedDefault = parsed.deletedOfficialIds !== undefined ? undefined : [];
+          const res = sanitizeImportedProject(parsed, importedCustomDefault, importedDeletedDefault);
+          voirieState.deletedOfficialIds = res.cleanDeleted !== null ? res.cleanDeleted : [];
+          saveDeletedOfficialIdsToStorage();
+          voirieState.deletedArchive = res.cleanArchive !== null ? res.cleanArchive : {};
+          saveDeletedArchiveToStorage();
+          voirieState.customVoiries = res.cleanCustom !== null ? res.cleanCustom : [];
+          saveCustomVoiriesToStorage();
           voirieState.userGeoms = res.cleanGeoms;
           saveVoiriesToStorage();
           if (res.cleanPins) {
             v2State.pins = res.cleanPins;
             saveV2Pins();
-            mapHooks.renderVoiriePinsLayer();
+          } else {
+            initV2Pins();
+            saveV2Pins();
           }
+          const cleanPrefs = sanitizeDisplayPrefs(parsed.displayPrefs !== undefined ? parsed.displayPrefs : null);
+          displayPrefs.traceOpacity = cleanPrefs.traceOpacity;
+          displayPrefs.labelGlobal = cleanPrefs.labelGlobal;
+          displayPrefs.labelOverrides = cleanPrefs.labelOverrides;
+          saveDisplayPrefsToStorage();
+
+          noteState.notes = parsed.freeNotes !== undefined ? sanitizeFreeNotesList(parsed.freeNotes) : [];
+          noteState.undoStack = [];
+          noteState.selectedId = null;
+          mapHooks.resetNoteEditSnap();
+          saveFreeNotesToStorage();
+          syncFreeNotesUndoButtons();
+          if (voirieState.drawActive && !findVoirieMetaExact(voirieState.selectedId)) mapHooks.setVoirieDrawActive(false);
+          if (v2State.pinModeActive && !findVoirieMetaExact(voirieState.selectedId)) mapHooks.setPinModeActive(false);
+          mapHooks.closeLabelEditor();
+          mapHooks.syncDisplayPrefsUI();
+          mapHooks.renderVoiriePinsLayer();
           mapHooks.renderAllVoiries(true);
+          mapHooks.renderFreeNotesLayer();
           renderVoiriesModalTable();
           const custMsg = res.cleanCustom && res.cleanCustom.length > 0 ? `, ${res.cleanCustom.length} voie(s) ajoutée(s)` : '';
+          const delMsg = voirieState.deletedOfficialIds.length > 0 ? `, ${voirieState.deletedOfficialIds.length} supprimée(s)` : '';
           const pinMsg = res.cleanPins ? `, ${res.importedPinsCount} repère(s)` : '';
           const ignMsg = res.ignoredEntries > 0 ? ` (${res.ignoredEntries} élément(s) invalide(s) ignoré(s))` : '';
-          showToast(`Projet importé : ${res.validAxes} voie(s)${custMsg}${pinMsg}${ignMsg}`);
+          showToast(`Projet importé : ${res.validAxes} voie(s)${custMsg}${delMsg}${pinMsg}${ignMsg}`);
         } catch (e) {
           showToast(`Import JSON refusé : ${e.message || 'format invalide'}`);
         }
@@ -2909,6 +3908,7 @@
     updateVoiriesKpis();
     mapHooks.renderAllVoiries(false);
     mapHooks.renderVoiriePinsLayer();
+    mapHooks.renderFreeNotesLayer();
 
     // Guard against offline / blocked Leaflet CDN so the app never crashes
     function initInteractiveMap() {
@@ -2929,9 +3929,13 @@
         [
           'zoomASBtn', 'zoomRNBtn', 'zoomAllBtn', 'toggleGridBtn', 'measureBtn',
           'startVoirieDrawBtn', 'pinVoirieBtn', 'locateVoirieBtn',
-          'blendNormalBtn', 'blendMultiplyBtn', 'resetShiftBtn', 'copyShiftBtn',
+          'blendNormalBtn', 'blendMultiplyBtn',
           'toggleAS', 'toggleRN', 'opacityASSlider', 'opacityRNSlider',
-          'shiftESlider', 'shiftNSlider', 'toggleVoiriesLayer', 'toggleVoirieLabels', 'toggleVoirieLabelIndexOnly'
+          'toggleVoiriesLayer', 'toggleVoirieLabels', 'toggleVoirieLabelIndexOnly',
+          'voirieOpacitySlider', 'resetVoirieOpacityBtn',
+          'labelFontSizeSlider', 'labelAngleSlider', 'labelAngleResetBtn', 'labelFontFamilySelect', 'labelTextColorInput', 'labelTextColorAutoBtn',
+          'labelBgColorInput', 'labelBgColorAutoBtn', 'labelBgTransparentChk', 'resetAllLabelsBtn',
+          'toggleFreeNotesLayer', 'addFreeNoteBtn', 'undoFreeNoteBtn', 'clearAllFreeNotesBtn'
         ].forEach(id => {
           const el = document.getElementById(id);
           if (el) { el.disabled = true; el.title = 'Indisponible hors-ligne (Leaflet requis)'; }
@@ -2998,23 +4002,16 @@
         opacityAS: 0.85,
         opacityRN: 0.85,
         blendMultiply: true,
-        shiftE: 0.0,
-        shiftN: 0.0,
         gridVisible: false,
         measureActive: false,
         measureClosed: false,
         measurePts: []
       };
 
-      const METERS_PER_DEG_LAT = 110915.116;
-      const METERS_PER_DEG_LON = 92819.515;
-
       function getTileBounds(paKey, r, c) {
         const b = PA_CONFIG[paKey].bounds;
-        const dLonShift = state.shiftE / METERS_PER_DEG_LON;
-        const dLatShift = state.shiftN / METERS_PER_DEG_LAT;
-        const lons = [b.west + dLonShift, b.midLon + dLonShift, b.east + dLonShift];
-        const lats = [b.north + dLatShift, b.midLat + dLatShift, b.south + dLatShift];
+        const lons = [b.west, b.midLon, b.east];
+        const lats = [b.north, b.midLat, b.south];
         return [[lats[r + 1], lons[c]], [lats[r], lons[c + 1]]];
       }
 
@@ -3049,7 +4046,6 @@
         if (state.asVisible) {
           if (!map.hasLayer(paGroups.as)) paGroups.as.addTo(map);
           overlaysByPA.as.forEach(item => {
-            item.layer.setBounds(getTileBounds('as', item.meta.r, item.meta.c));
             item.layer.setOpacity(state.opacityAS);
           });
         } else if (map.hasLayer(paGroups.as)) {
@@ -3059,7 +4055,6 @@
         if (state.rnVisible) {
           if (!map.hasLayer(paGroups.rn)) paGroups.rn.addTo(map);
           overlaysByPA.rn.forEach(item => {
-            item.layer.setBounds(getTileBounds('rn', item.meta.r, item.meta.c));
             item.layer.setOpacity(state.opacityRN);
           });
         } else if (map.hasLayer(paGroups.rn)) {
@@ -3075,14 +4070,11 @@
       const gridGroup = L.layerGroup();
       function buildLambertGrid() {
         gridGroup.clearLayers();
-        const dLonShift = state.shiftE / METERS_PER_DEG_LON;
-        const dLatShift = state.shiftN / METERS_PER_DEG_LAT;
         const style = { color: '#facc15', weight: 1.0, opacity: 0.72, dashArray: '4 4' };
         for (let X = 295000; X <= 304500; X += 500) {
           const pts = [];
           for (let Y = 331500; Y <= 339000; Y += 500) {
-            const ll = lambertZ1ToWgs84(X, Y);
-            pts.push([ll[0] + dLatShift, ll[1] + dLonShift]);
+            pts.push(lambertZ1ToWgs84(X, Y));
           }
           L.polyline(pts, style).addTo(gridGroup);
           L.marker(pts[pts.length - 1], {
@@ -3093,8 +4085,7 @@
         for (let Y = 331500; Y <= 339000; Y += 500) {
           const pts = [];
           for (let X = 295000; X <= 304500; X += 500) {
-            const ll = lambertZ1ToWgs84(X, Y);
-            pts.push([ll[0] + dLatShift, ll[1] + dLonShift]);
+            pts.push(lambertZ1ToWgs84(X, Y));
           }
           L.polyline(pts, style).addTo(gridGroup);
           L.marker(pts[0], {
@@ -3257,22 +4248,6 @@
       // =======================================================================
       // 7. UI EVENTS & CONTROLS
       // =======================================================================
-      function copyText(text) {
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(text).then(() => showToast('Copié : ' + text)).catch(() => fallbackCopy(text));
-        } else {
-          fallbackCopy(text);
-        }
-      }
-      function fallbackCopy(text) {
-        const ta = document.createElement('textarea');
-        ta.value = text;
-        document.body.appendChild(ta);
-        ta.select();
-        try { document.execCommand('copy'); showToast('Copié : ' + text); } catch (e) {}
-        document.body.removeChild(ta);
-      }
-
       const toggleAS = document.getElementById('toggleAS');
       const toggleRN = document.getElementById('toggleRN');
       const opacityASSlider = document.getElementById('opacityASSlider');
@@ -3375,29 +4350,6 @@
         btn.addEventListener('click', () => switchBasemap(btn.dataset.bm));
       });
 
-      // Synchronized fine-tuning shift sliders (only rebuilds grid when gridVisible is true)
-      const shiftESlider = document.getElementById('shiftESlider');
-      const shiftNSlider = document.getElementById('shiftNSlider');
-      const shiftEVal = document.getElementById('shiftEVal');
-      const shiftNVal = document.getElementById('shiftNVal');
-      function updateShiftUI() {
-        shiftEVal.textContent = `${state.shiftE >= 0 ? '+' : ''}${state.shiftE.toFixed(1).replace('.', ',')} m`;
-        shiftNVal.textContent = `${state.shiftN >= 0 ? '+' : ''}${state.shiftN.toFixed(1).replace('.', ',')} m`;
-        updatePAOverlays();
-        if (state.gridVisible) buildLambertGrid();
-      }
-      shiftESlider.addEventListener('input', () => { state.shiftE = parseFloat(shiftESlider.value); updateShiftUI(); });
-      shiftNSlider.addEventListener('input', () => { state.shiftN = parseFloat(shiftNSlider.value); updateShiftUI(); });
-      document.getElementById('resetShiftBtn').addEventListener('click', () => {
-        state.shiftE = 0.0; state.shiftN = 0.0;
-        shiftESlider.value = 0; shiftNSlider.value = 0;
-        updateShiftUI();
-        showToast('Calage géodésique réinitialisé (0,0 m)');
-      });
-      document.getElementById('copyShiftBtn').addEventListener('click', () => {
-        copyText(`ΔEst = ${state.shiftE.toFixed(1)} m, ΔNord = ${state.shiftN.toFixed(1)} m`);
-      });
-
       document.getElementById('zoomASBtn').addEventListener('click', () => fitToBounds(PA_CONFIG.as.bounds));
       document.getElementById('zoomRNBtn').addEventListener('click', () => fitToBounds(PA_CONFIG.rn.bounds));
       document.getElementById('zoomAllBtn').addEventListener('click', () => fitToBounds(COMBINED_BOUNDS));
@@ -3417,18 +4369,21 @@
       const measureBtn = document.getElementById('measureBtn');
       const measureBanner = document.getElementById('measureBanner');
       function updateMapCursor() {
-        mapEl.style.cursor = (voirieState.drawActive || state.measureActive || v2State.pinModeActive) ? 'crosshair' : '';
+        mapEl.style.cursor = (voirieState.drawActive || state.measureActive || v2State.pinModeActive || noteState.placeMode) ? 'crosshair' : '';
       }
       function setMeasureActive(active) {
         state.measureActive = Boolean(active);
         if (state.measureActive) {
           if (voirieState.drawActive) setVoirieDrawActive(false);
           if (v2State.pinModeActive) setPinModeActive(false);
+          if (noteState.placeMode) setNotePlaceMode(false);
         }
         measureBtn.classList.toggle('active', state.measureActive);
         measureBanner.classList.toggle('visible', state.measureActive);
         updateMapCursor();
         renderMeasure();
+        renderAllVoiries(false);
+        renderFreeNotesLayer();
       }
       measureBtn.addEventListener('click', () => {
         setMeasureActive(!state.measureActive);
@@ -3459,22 +4414,24 @@
         legendModal.classList.add('open');
       });
 
-      function getAdjustedLambert(latlng) {
-        const adjLon = latlng.lng - state.shiftE / METERS_PER_DEG_LON;
-        const adjLat = latlng.lat - state.shiftN / METERS_PER_DEG_LAT;
-        return wgs84ToLambertZ1(adjLon, adjLat);
+      function latLngToLambert(latlng) {
+        return wgs84ToLambertZ1(latlng.lng, latlng.lat);
       }
 
       map.on('mousemove', (e) => {
-        const lam = getAdjustedLambert(e.latlng);
+        const lam = latLngToLambert(e.latlng);
         coordLambertEl.textContent = `X = ${formatLambertNum(lam.X)} m · Y = ${formatLambertNum(lam.Y)} m`;
         coordWgsEl.textContent = `${e.latlng.lat.toFixed(6)}, ${e.latlng.lng.toFixed(6)}`;
       });
 
       map.on('click', (e) => {
         if (suppressNextMapClick) return;
+        if (noteState.placeMode) {
+          createFreeNoteAtLatLng(e.latlng);
+          return;
+        }
         if (v2State.pinModeActive) {
-          const lam = getAdjustedLambert(e.latlng);
+          const lam = latLngToLambert(e.latlng);
           const ind = voirieState.selectedId;
           v2State.pins[ind] = {
             indice: ind,
@@ -3502,9 +4459,6 @@
           }
           state.measurePts.push(e.latlng);
           renderMeasure();
-        } else {
-          const lam = getAdjustedLambert(e.latlng);
-          copyText(`X=${lam.X.toFixed(1)}m, Y=${lam.Y.toFixed(1)}m (${e.latlng.lat.toFixed(6)}, ${e.latlng.lng.toFixed(6)})`);
         }
       });
 
@@ -3512,18 +4466,20 @@
       // =======================================================================
       // 8. CALQUES CARTOGRAPHIQUES VOIRIES, TRACÉ INTERACTIF & REPÈRES
       // =======================================================================
-      function lambertPtToShiftedLatLng(pt) {
-        const ll = lambertZ1ToWgs84(pt.X, pt.Y);
-        const dLonShift = state.shiftE / METERS_PER_DEG_LON;
-        const dLatShift = state.shiftN / METERS_PER_DEG_LAT;
-        return [ll[0] + dLatShift, ll[1] + dLonShift];
+      function lambertPtToLatLng(pt) {
+        return lambertZ1ToWgs84(pt.X, pt.Y);
       }
 
       map.createPane('voiriePane');
       map.getPane('voiriePane').style.zIndex = 420;
+      map.createPane('voirieLabelPane');
+      map.getPane('voirieLabelPane').style.zIndex = 435;
+      map.createPane('freeNotesPane');
+      map.getPane('freeNotesPane').style.zIndex = 445;
       const voiriesLayerGroup = L.layerGroup().addTo(map);
       const voirieEditMarkerGroup = L.layerGroup().addTo(map);
       const voiriePinsGroup = L.layerGroup().addTo(map);
+      const freeNotesLayerGroup = L.layerGroup().addTo(map);
 
       const toggleVoiriesLayerEl = document.getElementById('toggleVoiriesLayer');
       const startVoirieDrawBtn = document.getElementById('startVoirieDrawBtn');
@@ -3541,13 +4497,16 @@
       function updateVoirieDrawUI() {
         const d = getVoirieData(voirieState.selectedId);
         const meta = getVoirieMeta(d.indice);
-        const empDisp = Math.abs(d.empriseNum - meta.empriseNum) > 1e-6
+        const empDisp = isEmpriseOverridden(d, meta)
           ? `${d.empriseNum} m (régl. ${d.empriseText} m)`
           : `${d.empriseText} m`;
         voirieDrawHeader.textContent = `${d.indice} (${d.pa === 'as' ? 'Aïn Sebaâ' : 'Roches Noires'}) · Emprise ${empDisp} · ${d.observation}`;
+        const empR = round2(d.empriseNum);
+        const lenR = round2(d.lengthM);
+        const surfR = round2(empR * lenR);
         voirieDrawStats.innerHTML =
-          `<strong>Linéaire tracé :</strong> ${fmtNumFr(d.lengthM, 1)} ml &nbsp;|&nbsp; ` +
-          `<strong>Surface :</strong> ${fmtNumFr(d.surfaceM2, 1)} m² (${(d.surfaceM2 / 10000).toFixed(4).replace('.', ',')} ha)` +
+          `<strong>Linéaire tracé :</strong> ${fmtNumFr(lenR, 2)} ml &nbsp;|&nbsp; ` +
+          `<strong>Surface :</strong> ${fmtNumFr(surfR, 2)} m² (${fmtNumFr(surfR / 10000, 2)} ha)` +
           `<br/><span style="color:#94a3b8;">Sommets posés : ${d.pts.length}</span>`;
         if (document.activeElement !== voirieEmpriseInput) voirieEmpriseInput.value = d.empriseNum;
         if (document.activeElement !== voirieSituationInput) voirieSituationInput.value = d.situation || '';
@@ -3568,7 +4527,7 @@
             X: (entry.pts[i].X + entry.pts[i + 1].X) * 0.5,
             Y: (entry.pts[i].Y + entry.pts[i + 1].Y) * 0.5
           };
-          const midLL = lambertPtToShiftedLatLng(midPt);
+          const midLL = lambertPtToLatLng(midPt);
           const midM = L.marker(midLL, {
             zIndexOffset: 850,
             icon: L.divIcon({ className: '', html: '<div class="voirie-midpoint">+</div>', iconSize: [11, 11], iconAnchor: [5.5, 5.5] })
@@ -3588,7 +4547,7 @@
         }
 
         entry.pts.forEach((pt, idx) => {
-          const ll = lambertPtToShiftedLatLng(pt);
+          const ll = lambertPtToLatLng(pt);
           const m = L.marker(ll, {
             draggable: true,
             zIndexOffset: 900,
@@ -3596,7 +4555,7 @@
           });
           m.bindTooltip(`${entry.indice} — S${idx + 1} (Glisser : déplacer · Clic droit : supprimer)`, { direction: 'top', offset: [0, -8] });
           m.on('drag', (ev) => {
-            const lam = getAdjustedLambert(ev.target.getLatLng());
+            const lam = latLngToLambert(ev.target.getLatLng());
             const rec = ensureVoirieEntry(voirieState.selectedId);
             rec.pts[idx] = { X: lam.X, Y: lam.Y };
             renderAllVoiries(false);
@@ -3605,7 +4564,7 @@
           m.on('dragend', (ev) => {
             suppressNextMapClick = true;
             setTimeout(() => { suppressNextMapClick = false; }, 120);
-            const lam = getAdjustedLambert(ev.target.getLatLng());
+            const lam = latLngToLambert(ev.target.getLatLng());
             const rec = ensureVoirieEntry(voirieState.selectedId);
             rec.pts[idx] = { X: lam.X, Y: lam.Y };
             saveVoiriesToStorage();
@@ -3626,16 +4585,17 @@
 
       function renderVoiriePinsLayer() {
         voiriePinsGroup.clearLayers();
-        const keys = Object.keys(v2State.pins);
+        const keys = Object.keys(v2State.pins).filter(ind => Boolean(findVoirieMetaExact(ind)));
         const countEl = document.getElementById('voiriePinsCount');
         if (countEl) countEl.textContent = `(${keys.length} repérés)`;
         if (!v2State.showPins) return;
         keys.forEach(ind => {
           const p = v2State.pins[ind];
-          const meta = getVoirieMeta(ind);
+          const meta = findVoirieMetaExact(ind);
+          if (!meta) return;
           const data = getVoirieData(ind);
           if (voirieState.visible && data && data.pts && data.pts.length >= 2) return;
-          const ll = lambertPtToShiftedLatLng({ X: p.X, Y: p.Y });
+          const ll = lambertPtToLatLng({ X: p.X, Y: p.Y });
           const isAuto = p.source && p.source.indexOf('OCR') !== -1;
           const badgeCls = isAuto ? 'v2-pin-badge' : 'v2-pin-badge pin-user';
           const marker = L.marker(ll, {
@@ -3646,10 +4606,10 @@
               iconAnchor: [27, 9]
             })
           });
-          const lenInfo = data.lengthM > 0 ? `${fmtNumFr(data.lengthM, 1)} ml` : 'Non tracée';
-          const empInfo = Math.abs(data.empriseNum - meta.empriseNum) > 1e-6
-            ? `${data.empriseNum} m (régl. ${meta.empriseText} m)`
-            : `${meta.empriseText} m`;
+          const lenInfo = data.lengthM > 0 ? `${fmtNumFr(round2(data.lengthM), 2)} ml` : 'Non tracée';
+          const empInfo = isEmpriseOverridden(data, meta)
+            ? `${data.empriseNum} m (régl. ${data.empriseText} m)`
+            : `${data.empriseText} m`;
           marker.bindPopup(
             `<div style="font-size:12px; line-height:1.45;">
               <strong>Voie ${escapeHtml(ind)}</strong> (${meta.pa === 'as' ? 'Aïn Sebaâ' : 'Roches Noires'})<br/>
@@ -3689,11 +4649,13 @@
             if (!voirieState.visible) return;
             const color = getObsColor(d.observation);
             const isSelected = voirieState.drawActive && voirieState.selectedId === d.indice;
-            const axisLL = d.pts.map(lambertPtToShiftedLatLng);
+            const axisLL = d.pts.map(lambertPtToLatLng);
             const corridorLam = buildCorridorLambert(d.pts, d.empriseNum);
-            const corridorLL = corridorLam.map(lambertPtToShiftedLatLng);
+            const corridorLL = corridorLam.map(lambertPtToLatLng);
+            const empR = round2(d.empriseNum);
             const len = computeVoirieLengthM(d.pts);
-            const surf = len * d.empriseNum;
+            const lenR = round2(len);
+            const surfR = round2(empR * lenR);
 
             const pStart = d.pts[0];
             const pEnd = d.pts[d.pts.length - 1];
@@ -3701,20 +4663,27 @@
               `<div style="font-family:Inter,sans-serif; font-size:12px; color:#0f172a; min-width:225px;">` +
               `<div style="font-weight:800; font-size:13px; color:#0284c7; margin-bottom:4px;">${escapeHtml(d.indice)} — ${d.pa === 'as' ? 'Aïn Sebaâ' : 'Roches Noires'}</div>` +
               `<div><strong>Observation :</strong> ${escapeHtml(d.observation)}</div>` +
-              `<div><strong>Emprise régl. PA :</strong> ${escapeHtml(d.empriseText)} (moyenne : ${d.empriseNum} m)</div>` +
-              `<div><strong>Linéaire du tracé :</strong> ${fmtNumFr(len, 1)} ml</div>` +
-              `<div><strong>Surface d'emprise :</strong> ${fmtNumFr(surf, 1)} m² (${(surf / 10000).toFixed(4).replace('.', ',')} ha)</div>` +
+              `<div><strong>Emprise régl. PA :</strong> ${escapeHtml(d.empriseText)} (moyenne : ${fmtNumFr(empR, 2)} m)</div>` +
+              `<div><strong>Linéaire du tracé :</strong> ${fmtNumFr(lenR, 2)} ml</div>` +
+              `<div><strong>Surface d'emprise :</strong> ${fmtNumFr(surfR, 2)} m² (${fmtNumFr(surfR / 10000, 2)} ha)</div>` +
               (d.situation ? `<div><strong>Situation :</strong> ${escapeHtml(d.situation)}</div>` : '') +
               `<div style="font-size:10.5px; color:#475569; margin-top:4px;">Début : X=${pStart.X.toFixed(1)}, Y=${pStart.Y.toFixed(1)}<br/>Fin : X=${pEnd.X.toFixed(1)}, Y=${pEnd.Y.toFixed(1)}</div>` +
               `</div>`;
+
+            const isDefaultOp = displayPrefs.traceOpacity === null;
+            const opFactor = isDefaultOp ? null : (displayPrefs.traceOpacity / 100);
+            const corridorFillOp = isDefaultOp ? (isSelected ? 0.34 : 0.24) : opFactor;
+            const corridorStrokeOp = isDefaultOp ? 1 : (opFactor === 0 ? 0 : Math.min(1, 0.2 + 0.8 * opFactor));
+            const axisStrokeOp = isDefaultOp ? 1 : (opFactor === 0 ? 0 : Math.min(1, 0.25 + 0.75 * opFactor));
 
             if (corridorLL.length >= 3) {
               L.polygon(corridorLL, {
                 pane: 'voiriePane',
                 color: color,
                 weight: isSelected ? 2.5 : 1.6,
+                opacity: corridorStrokeOp,
                 fillColor: color,
-                fillOpacity: isSelected ? 0.34 : 0.24
+                fillOpacity: corridorFillOp
               }).bindPopup(popupHtml).addTo(voiriesLayerGroup);
             }
 
@@ -3722,30 +4691,84 @@
               pane: 'voiriePane',
               color: isSelected ? '#ffffff' : color,
               weight: isSelected ? 2.8 : 2.2,
+              opacity: axisStrokeOp,
               dashArray: '6 4',
               interactive: false
             }).addTo(voiriesLayerGroup);
 
             if (voirieState.showLabels) {
-              const midIdx = Math.floor(axisLL.length / 2);
-              const midLL = axisLL.length === 2
-                ? [(axisLL[0][0] + axisLL[1][0]) / 2, (axisLL[0][1] + axisLL[1][1]) / 2]
-                : axisLL[midIdx];
-              const labelTxt = voirieState.labelIndexOnly
-                ? `${escapeHtml(d.indice)}`
-                : `${escapeHtml(d.indice)} · ${d.empriseNum}m · ${len.toFixed(0)}ml`;
-              L.marker(midLL, {
-                pane: 'voiriePane',
-                interactive: false,
+              const ov = displayPrefs.labelOverrides[d.indice] || {};
+              const g = displayPrefs.labelGlobal;
+              let labelLL;
+              if (Number.isFinite(ov.X) && Number.isFinite(ov.Y)) {
+                labelLL = lambertPtToLatLng({ X: ov.X, Y: ov.Y });
+              } else {
+                const midIdx = Math.floor(axisLL.length / 2);
+                labelLL = axisLL.length === 2
+                  ? [(axisLL[0][0] + axisLL[1][0]) / 2, (axisLL[0][1] + axisLL[1][1]) / 2]
+                  : axisLL[midIdx];
+              }
+              const autoLabelTxt = voirieState.labelIndexOnly
+                ? `${d.indice}`
+                : `${d.indice} · ${d.empriseNum}m · ${len.toFixed(0)}ml`;
+              const labelTxt = escapeHtml(ov.customText ? ov.customText : autoLabelTxt);
+
+              const effFontSize = Number.isFinite(ov.fontSize) ? ov.fontSize : g.fontSize;
+              const effFontFam = ov.fontFamily || g.fontFamily;
+              const effTextCol = ov.textColor || g.textColor || '';
+              const effBgCol = ov.bgColor || g.bgColor || '';
+              const effTransp = typeof ov.bgTransparent === 'boolean' ? ov.bgTransparent : g.bgTransparent;
+              const effAngle = Number.isFinite(ov.angleDeg) ? ov.angleDeg : (Number.isFinite(g.angleDeg) ? g.angleDeg : 0);
+
+              const inlineStyles = [`font-size:${effFontSize}px`, `transform:translate(-50%,-50%) rotate(${effAngle}deg)`];
+              if (effFontFam && effFontFam !== 'default') inlineStyles.push(`font-family:${effFontFam}`);
+              if (effTextCol) inlineStyles.push(`color:${effTextCol}`);
+              if (effTransp) {
+                inlineStyles.push('background:transparent', 'border-color:transparent', 'box-shadow:none', 'text-shadow:0 1px 3px rgba(0,0,0,0.9),0 0 6px rgba(0,0,0,0.75)');
+              } else if (effBgCol) {
+                inlineStyles.push(`background:${effBgCol}`);
+              }
+
+              const canInteractLbl = !(voirieState.drawActive || state.measureActive || v2State.pinModeActive || noteState.placeMode);
+              const selCls = activeLabelEditorIndice === d.indice ? ' is-selected-lbl' : '';
+              const intCls = canInteractLbl ? ' is-interactive' : '';
+
+              const lblMarker = L.marker(labelLL, {
+                pane: 'voirieLabelPane',
+                interactive: canInteractLbl,
+                draggable: canInteractLbl,
                 icon: L.divIcon({
                   className: '',
-                  html: `<div class="voirie-map-label obs-${getObsClass(d.observation)}">${labelTxt}</div>`,
+                  html: `<div class="voirie-map-label obs-${getObsClass(d.observation)}${intCls}${selCls}" data-lbl-indice="${escapeHtml(d.indice)}" style="${inlineStyles.join(';')}">${labelTxt}</div>`,
                   iconSize: null
                 })
-              }).addTo(voiriesLayerGroup);
+              });
+
+              if (canInteractLbl) {
+                let wasDragged = false;
+                lblMarker.on('dragstart', () => { wasDragged = true; });
+                lblMarker.on('dragend', (ev) => {
+                  suppressNextMapClick = true;
+                  setTimeout(() => { suppressNextMapClick = false; wasDragged = false; }, 140);
+                  const lam = latLngToLambert(ev.target.getLatLng());
+                  if (!displayPrefs.labelOverrides[d.indice]) displayPrefs.labelOverrides[d.indice] = {};
+                  displayPrefs.labelOverrides[d.indice].X = Number(lam.X.toFixed(2));
+                  displayPrefs.labelOverrides[d.indice].Y = Number(lam.Y.toFixed(2));
+                  saveDisplayPrefsToStorage();
+                  showToast(`Étiquette ${d.indice} déplacée et enregistrée`);
+                });
+                lblMarker.on('click', (ev) => {
+                  L.DomEvent.stopPropagation(ev);
+                  if (wasDragged) return;
+                  suppressNextMapClick = true;
+                  setTimeout(() => { suppressNextMapClick = false; }, 120);
+                  openLabelEditor(d.indice);
+                });
+              }
+              lblMarker.addTo(voiriesLayerGroup);
             }
           } else if (d.pts.length === 1 && voirieState.visible) {
-            const ptLL = lambertPtToShiftedLatLng(d.pts[0]);
+            const ptLL = lambertPtToLatLng(d.pts[0]);
             L.circleMarker(ptLL, { pane: 'voiriePane', radius: 5, color: getObsColor(d.observation), fillOpacity: 0.8 }).addTo(voiriesLayerGroup);
           }
         });
@@ -3762,7 +4785,7 @@
       }
 
       function addVoirieVertexFromMap(latlng) {
-        const lam = getAdjustedLambert(latlng);
+        const lam = latLngToLambert(latlng);
         const rec = ensureVoirieEntry(voirieState.selectedId);
         rec.pts.push({ X: lam.X, Y: lam.Y });
         saveVoiriesToStorage();
@@ -3775,6 +4798,8 @@
         if (voirieState.drawActive) {
           if (state.measureActive) setMeasureActive(false);
           if (v2State.pinModeActive) setPinModeActive(false);
+          if (noteState.placeMode) setNotePlaceMode(false);
+          closeLabelEditor();
           if (!voirieState.visible) {
             voirieState.visible = true;
             toggleVoiriesLayerEl.checked = true;
@@ -3785,6 +4810,7 @@
         voirieDrawBanner.classList.toggle('visible', voirieState.drawActive);
         updateMapCursor();
         renderAllVoiries(true);
+        renderFreeNotesLayer();
         if (!voirieState.drawActive) voirieEditMarkerGroup.clearLayers();
       }
 
@@ -3794,19 +4820,14 @@
         if (v2State.pinModeActive) {
           if (voirieState.drawActive) setVoirieDrawActive(false);
           if (state.measureActive) setMeasureActive(false);
+          if (noteState.placeMode) setNotePlaceMode(false);
+          closeLabelEditor();
           showToast(`Cliquez sur l'étiquette de ${voirieState.selectedId} sur le plan PA`);
         }
         updateMapCursor();
-      }
-
-      function syncVoiriesAfterShift() {
         renderAllVoiries(false);
-        renderVoiriePinsLayer();
-        if (voirieState.drawActive) renderVoirieEditHandles();
+        renderFreeNotesLayer();
       }
-      shiftESlider.addEventListener('input', syncVoiriesAfterShift);
-      shiftNSlider.addEventListener('input', syncVoiriesAfterShift);
-      document.getElementById('resetShiftBtn').addEventListener('click', syncVoiriesAfterShift);
 
       toggleVoiriesLayerEl.addEventListener('change', () => {
         voirieState.visible = toggleVoiriesLayerEl.checked;
@@ -3834,14 +4855,19 @@
         const d = getVoirieData(voirieState.selectedId);
         if (voirieState.drawActive) {
           updateVoirieDrawUI();
+          renderAllVoiries(false);
           renderVoirieEditHandles();
         }
         if (d.pts.length >= 2) {
-          map.fitBounds(d.pts.map(lambertPtToShiftedLatLng), { padding: [50, 50], maxZoom: 18 });
+          map.fitBounds(d.pts.map(lambertPtToLatLng), { padding: [50, 50], maxZoom: 18 });
         }
       });
 
       startVoirieDrawBtn.addEventListener('click', () => {
+        if (!voirieState.drawActive && (!voirieSelectEl.value || !findVoirieMetaExact(voirieSelectEl.value))) {
+          showToast('Aucune voie disponible — ajoutez ou restaurez une voie');
+          return;
+        }
         setVoirieDrawActive(!voirieState.drawActive, voirieSelectEl.value);
       });
 
@@ -3896,9 +4922,11 @@
         const cv = voirieState.customVoiries.find(x => x.indice === voirieState.selectedId);
         if (cv) { cv.situation = voirieSituationInput.value; saveCustomVoiriesToStorage(); }
         saveVoiriesToStorage();
+      });
+      voirieSituationInput.addEventListener('change', () => {
+        populateVoirieSelect();
         renderAllVoiries(false);
       });
-      voirieSituationInput.addEventListener('change', () => populateVoirieSelect());
 
       if (voirieObsDrawSelect) {
         voirieObsDrawSelect.addEventListener('change', () => {
@@ -3911,30 +4939,735 @@
           saveVoiriesToStorage();
           voirieObsDrawSelect.className = `obs-select ${getObsClass(val)}`;
           renderAllVoiries(false);
+          renderVoiriePinsLayer();
           updateVoirieDrawUI();
           showToast(`${voirieState.selectedId} : observation mise à jour (${val})`);
         });
       }
 
       pinVoirieBtn.addEventListener('click', () => {
+        if (!v2State.pinModeActive && (!voirieState.selectedId || !findVoirieMetaExact(voirieState.selectedId))) {
+          showToast('Aucune voie disponible — ajoutez ou restaurez une voie');
+          return;
+        }
         setPinModeActive(!v2State.pinModeActive);
       });
 
       document.getElementById('locateVoirieBtn').addEventListener('click', () => {
         const ind = voirieState.selectedId;
+        if (!ind || !findVoirieMetaExact(ind)) {
+          showToast('Aucune voie sélectionnée — ajoutez ou restaurez une voie');
+          return;
+        }
         const entry = voirieState.userGeoms[ind];
         if (entry && entry.pts && entry.pts.length >= 2) {
-          const lls = entry.pts.map(p => lambertPtToShiftedLatLng(p));
+          const lls = entry.pts.map(p => lambertPtToLatLng(p));
           map.fitBounds(L.latLngBounds(lls), { padding: [80, 80], maxZoom: 18 });
           showToast(`Zoom sur le tracé ${ind}`);
         } else if (v2State.pins[ind]) {
           const p = v2State.pins[ind];
-          map.setView(lambertPtToShiftedLatLng({ X: p.X, Y: p.Y }), 18);
+          map.setView(lambertPtToLatLng({ X: p.X, Y: p.Y }), 18);
           showToast(`Zoom sur le repère ${ind}`);
         } else {
           const meta = getVoirieMeta(ind);
           fitToBounds(PA_CONFIG[meta.pa].bounds);
           showToast(`${ind} non encore épinglée — cliquez « Épingler sur PA » pour la repérer`);
+        }
+      });
+
+      // =======================================================================
+      // 9. OPACITE TRACES VOIRIES, EDITION ETIQUETTES & ZONES TEXTE LIBRES
+      // =======================================================================
+      const voirieOpacitySlider = document.getElementById('voirieOpacitySlider');
+      const voirieOpacityVal = document.getElementById('voirieOpacityVal');
+      const resetVoirieOpacityBtn = document.getElementById('resetVoirieOpacityBtn');
+
+      function syncVoirieOpacityUI() {
+        if (displayPrefs.traceOpacity === null) {
+          voirieOpacitySlider.value = 24;
+          voirieOpacityVal.textContent = 'Défaut';
+          resetVoirieOpacityBtn.classList.add('active');
+        } else {
+          voirieOpacitySlider.value = displayPrefs.traceOpacity;
+          voirieOpacityVal.textContent = `${displayPrefs.traceOpacity} %`;
+          resetVoirieOpacityBtn.classList.remove('active');
+        }
+      }
+      voirieOpacitySlider.addEventListener('input', () => {
+        displayPrefs.traceOpacity = Number(voirieOpacitySlider.value);
+        syncVoirieOpacityUI();
+        saveDisplayPrefsDebounced();
+        renderAllVoiries(false);
+      });
+      resetVoirieOpacityBtn.addEventListener('click', () => {
+        displayPrefs.traceOpacity = null;
+        syncVoirieOpacityUI();
+        saveDisplayPrefsToStorage();
+        renderAllVoiries(false);
+        showToast('Opacité des tracés rétablie par défaut');
+      });
+
+      // Global label controls
+      const labelFontSizeSlider = document.getElementById('labelFontSizeSlider');
+      const labelFontSizeVal = document.getElementById('labelFontSizeVal');
+      const labelAngleSlider = document.getElementById('labelAngleSlider');
+      const labelAngleVal = document.getElementById('labelAngleVal');
+      const labelAngleResetBtn = document.getElementById('labelAngleResetBtn');
+      const labelFontFamilySelect = document.getElementById('labelFontFamilySelect');
+      const labelTextColorInput = document.getElementById('labelTextColorInput');
+      const labelTextColorAutoBtn = document.getElementById('labelTextColorAutoBtn');
+      const labelBgColorInput = document.getElementById('labelBgColorInput');
+      const labelBgColorAutoBtn = document.getElementById('labelBgColorAutoBtn');
+      const labelBgTransparentChk = document.getElementById('labelBgTransparentChk');
+      const resetAllLabelsBtn = document.getElementById('resetAllLabelsBtn');
+
+      function applyLiveLabelRotationDom(indiceOpt) {
+        const gAng = Number.isFinite(displayPrefs.labelGlobal.angleDeg) ? displayPrefs.labelGlobal.angleDeg : 0;
+        if (indiceOpt) {
+          const ov = displayPrefs.labelOverrides[indiceOpt];
+          const ang = (ov && Number.isFinite(ov.angleDeg)) ? ov.angleDeg : gAng;
+          document.querySelectorAll('.voirie-map-label[data-lbl-indice]').forEach(el => {
+            if (el.getAttribute('data-lbl-indice') === indiceOpt) {
+              el.style.transform = `translate(-50%, -50%) rotate(${ang}deg)`;
+            }
+          });
+        } else {
+          document.querySelectorAll('.voirie-map-label[data-lbl-indice]').forEach(el => {
+            const ind = el.getAttribute('data-lbl-indice');
+            const ov = displayPrefs.labelOverrides[ind];
+            const ang = (ov && Number.isFinite(ov.angleDeg)) ? ov.angleDeg : gAng;
+            el.style.transform = `translate(-50%, -50%) rotate(${ang}deg)`;
+          });
+        }
+      }
+
+      function syncGlobalLabelUI() {
+        const g = displayPrefs.labelGlobal;
+        const gAng = Number.isFinite(g.angleDeg) ? g.angleDeg : 0;
+        labelFontSizeSlider.value = g.fontSize;
+        labelFontSizeVal.textContent = `${g.fontSize} px`;
+        labelAngleSlider.value = gAng;
+        labelAngleVal.textContent = `${gAng}°`;
+        labelAngleResetBtn.classList.toggle('active', gAng === 0);
+        labelFontFamilySelect.value = g.fontFamily;
+        labelTextColorInput.value = g.textColor || '#f8fafc';
+        labelTextColorAutoBtn.classList.toggle('active', !g.textColor);
+        labelBgColorInput.value = g.bgColor || '#0f172a';
+        labelBgColorAutoBtn.classList.toggle('active', !g.bgColor && !g.bgTransparent);
+        labelBgTransparentChk.checked = g.bgTransparent;
+      }
+
+      labelFontSizeSlider.addEventListener('input', () => {
+        displayPrefs.labelGlobal.fontSize = Number(labelFontSizeSlider.value);
+        syncGlobalLabelUI();
+        saveDisplayPrefsDebounced();
+        renderAllVoiries(false);
+      });
+      labelAngleSlider.addEventListener('input', () => {
+        displayPrefs.labelGlobal.angleDeg = Number(labelAngleSlider.value);
+        syncGlobalLabelUI();
+        applyLiveLabelRotationDom(null);
+        if (activeLabelEditorIndice) syncLabelEditorFields();
+        saveDisplayPrefsDebounced();
+      });
+      labelAngleResetBtn.addEventListener('click', () => {
+        displayPrefs.labelGlobal.angleDeg = 0;
+        syncGlobalLabelUI();
+        applyLiveLabelRotationDom(null);
+        if (activeLabelEditorIndice) syncLabelEditorFields();
+        saveDisplayPrefsToStorage();
+      });
+      labelFontFamilySelect.addEventListener('change', () => {
+        displayPrefs.labelGlobal.fontFamily = labelFontFamilySelect.value;
+        saveDisplayPrefsToStorage();
+        renderAllVoiries(false);
+      });
+      labelTextColorInput.addEventListener('input', () => {
+        displayPrefs.labelGlobal.textColor = labelTextColorInput.value;
+        syncGlobalLabelUI();
+        saveDisplayPrefsToStorage();
+        renderAllVoiries(false);
+      });
+      labelTextColorAutoBtn.addEventListener('click', () => {
+        displayPrefs.labelGlobal.textColor = '';
+        syncGlobalLabelUI();
+        saveDisplayPrefsToStorage();
+        renderAllVoiries(false);
+      });
+      labelBgColorInput.addEventListener('input', () => {
+        displayPrefs.labelGlobal.bgColor = labelBgColorInput.value;
+        displayPrefs.labelGlobal.bgTransparent = false;
+        syncGlobalLabelUI();
+        saveDisplayPrefsToStorage();
+        renderAllVoiries(false);
+      });
+      labelBgColorAutoBtn.addEventListener('click', () => {
+        displayPrefs.labelGlobal.bgColor = '';
+        displayPrefs.labelGlobal.bgTransparent = false;
+        syncGlobalLabelUI();
+        saveDisplayPrefsToStorage();
+        renderAllVoiries(false);
+      });
+      labelBgTransparentChk.addEventListener('change', () => {
+        displayPrefs.labelGlobal.bgTransparent = labelBgTransparentChk.checked;
+        syncGlobalLabelUI();
+        saveDisplayPrefsToStorage();
+        renderAllVoiries(false);
+      });
+      resetAllLabelsBtn.addEventListener('click', () => {
+        if (resetAllLabelsBtn.dataset.armed === '1') {
+          resetAllLabelsBtn.dataset.armed = '0';
+          resetAllLabelsBtn.textContent = 'Réinit. tout';
+          displayPrefs.labelGlobal = { fontSize: 10, fontFamily: 'default', textColor: '', bgColor: '', bgTransparent: false, angleDeg: 0 };
+          displayPrefs.labelOverrides = {};
+          closeLabelEditor();
+          syncGlobalLabelUI();
+          saveDisplayPrefsToStorage();
+          renderAllVoiries(false);
+          showToast('Toutes les étiquettes (positions, textes et styles) réinitialisées');
+        } else {
+          resetAllLabelsBtn.dataset.armed = '1';
+          resetAllLabelsBtn.textContent = 'Confirmer ?';
+          setTimeout(() => {
+            if (resetAllLabelsBtn.isConnected && resetAllLabelsBtn.dataset.armed === '1') {
+              resetAllLabelsBtn.dataset.armed = '0';
+              resetAllLabelsBtn.textContent = 'Réinit. tout';
+            }
+          }, 3500);
+        }
+      });
+
+      // Individual Label Editor Popover
+      const labelEditorPopover = document.getElementById('labelEditorPopover');
+      const lblEditTitle = document.getElementById('lblEditTitle');
+      const lblEditTextInput = document.getElementById('lblEditTextInput');
+      const lblEditSizeInput = document.getElementById('lblEditSizeInput');
+      const lblEditFontSelect = document.getElementById('lblEditFontSelect');
+      const lblEditTextColor = document.getElementById('lblEditTextColor');
+      const lblEditTextColorAutoBtn = document.getElementById('lblEditTextColorAutoBtn');
+      const lblEditBgColor = document.getElementById('lblEditBgColor');
+      const lblEditBgColorAutoBtn = document.getElementById('lblEditBgColorAutoBtn');
+      const lblEditTransparentChk = document.getElementById('lblEditTransparentChk');
+      const lblEditAngleSlider = document.getElementById('lblEditAngleSlider');
+      const lblEditAngleNum = document.getElementById('lblEditAngleNum');
+      const lblEditAngleResetBtn = document.getElementById('lblEditAngleResetBtn');
+
+      function ensureLabelOverride(ind) {
+        if (!displayPrefs.labelOverrides[ind]) displayPrefs.labelOverrides[ind] = {};
+        return displayPrefs.labelOverrides[ind];
+      }
+
+      function syncLabelEditorFields() {
+        if (!activeLabelEditorIndice) return;
+        const ov = displayPrefs.labelOverrides[activeLabelEditorIndice] || {};
+        const g = displayPrefs.labelGlobal;
+        lblEditTitle.textContent = `Étiquette ${activeLabelEditorIndice}`;
+        lblEditTextInput.value = ov.customText || '';
+        lblEditSizeInput.value = Number.isFinite(ov.fontSize) ? ov.fontSize : '';
+        lblEditFontSelect.value = ov.fontFamily || '';
+        lblEditTextColor.value = ov.textColor || g.textColor || '#f8fafc';
+        lblEditTextColorAutoBtn.classList.toggle('active', !ov.textColor);
+        lblEditBgColor.value = ov.bgColor || g.bgColor || '#0f172a';
+        lblEditBgColorAutoBtn.classList.toggle('active', !ov.bgColor && ov.bgTransparent !== true);
+        lblEditTransparentChk.checked = typeof ov.bgTransparent === 'boolean' ? ov.bgTransparent : g.bgTransparent;
+        const effAng = Number.isFinite(ov.angleDeg) ? ov.angleDeg : (Number.isFinite(g.angleDeg) ? g.angleDeg : 0);
+        lblEditAngleSlider.value = effAng;
+        if (document.activeElement !== lblEditAngleNum) lblEditAngleNum.value = effAng;
+        lblEditAngleResetBtn.classList.toggle('active', effAng === 0);
+      }
+
+      function openLabelEditor(indice) {
+        activeLabelEditorIndice = indice;
+        syncLabelEditorFields();
+        labelEditorPopover.classList.add('open');
+        renderAllVoiries(false);
+      }
+
+      function closeLabelEditor() {
+        if (!activeLabelEditorIndice) return;
+        activeLabelEditorIndice = null;
+        labelEditorPopover.classList.remove('open');
+        renderAllVoiries(false);
+      }
+
+      document.getElementById('lblEditCloseBtn').addEventListener('click', closeLabelEditor);
+      lblEditTextInput.addEventListener('input', () => {
+        if (!activeLabelEditorIndice) return;
+        const ind = activeLabelEditorIndice;
+        const ov = ensureLabelOverride(ind);
+        const val = lblEditTextInput.value.trim().slice(0, 80);
+        if (val) ov.customText = val; else delete ov.customText;
+        saveDisplayPrefsDebounced();
+        let updatedDom = false;
+        document.querySelectorAll('.voirie-map-label[data-lbl-indice]').forEach(el => {
+          if (el.getAttribute('data-lbl-indice') === ind) {
+            if (val) {
+              el.textContent = val;
+            } else {
+              const d = getVoirieData(ind);
+              el.textContent = voirieState.labelIndexOnly ? `${d.indice}` : `${d.indice} · ${d.empriseNum}m · ${d.lengthM.toFixed(0)}ml`;
+            }
+            updatedDom = true;
+          }
+        });
+        if (!updatedDom) renderAllVoiries(false);
+      });
+      lblEditSizeInput.addEventListener('input', () => {
+        if (!activeLabelEditorIndice) return;
+        const ov = ensureLabelOverride(activeLabelEditorIndice);
+        const raw = lblEditSizeInput.value.trim();
+        if (!raw) {
+          delete ov.fontSize;
+        } else {
+          const n = parseInt(raw, 10);
+          if (Number.isFinite(n) && n >= 7 && n <= 32) ov.fontSize = n;
+        }
+        saveDisplayPrefsToStorage();
+        renderAllVoiries(false);
+      });
+      lblEditFontSelect.addEventListener('change', () => {
+        if (!activeLabelEditorIndice) return;
+        const ov = ensureLabelOverride(activeLabelEditorIndice);
+        if (lblEditFontSelect.value) ov.fontFamily = lblEditFontSelect.value; else delete ov.fontFamily;
+        saveDisplayPrefsToStorage();
+        renderAllVoiries(false);
+      });
+      lblEditTextColor.addEventListener('input', () => {
+        if (!activeLabelEditorIndice) return;
+        const ov = ensureLabelOverride(activeLabelEditorIndice);
+        ov.textColor = lblEditTextColor.value;
+        syncLabelEditorFields();
+        saveDisplayPrefsToStorage();
+        renderAllVoiries(false);
+      });
+      lblEditTextColorAutoBtn.addEventListener('click', () => {
+        if (!activeLabelEditorIndice) return;
+        if (displayPrefs.labelOverrides[activeLabelEditorIndice]) delete displayPrefs.labelOverrides[activeLabelEditorIndice].textColor;
+        syncLabelEditorFields();
+        saveDisplayPrefsToStorage();
+        renderAllVoiries(false);
+      });
+      lblEditBgColor.addEventListener('input', () => {
+        if (!activeLabelEditorIndice) return;
+        const ov = ensureLabelOverride(activeLabelEditorIndice);
+        ov.bgColor = lblEditBgColor.value;
+        ov.bgTransparent = false;
+        syncLabelEditorFields();
+        saveDisplayPrefsToStorage();
+        renderAllVoiries(false);
+      });
+      lblEditBgColorAutoBtn.addEventListener('click', () => {
+        if (!activeLabelEditorIndice) return;
+        const ov = displayPrefs.labelOverrides[activeLabelEditorIndice];
+        if (ov) { delete ov.bgColor; delete ov.bgTransparent; }
+        syncLabelEditorFields();
+        saveDisplayPrefsToStorage();
+        renderAllVoiries(false);
+      });
+      lblEditTransparentChk.addEventListener('change', () => {
+        if (!activeLabelEditorIndice) return;
+        const ov = ensureLabelOverride(activeLabelEditorIndice);
+        ov.bgTransparent = lblEditTransparentChk.checked;
+        syncLabelEditorFields();
+        saveDisplayPrefsToStorage();
+        renderAllVoiries(false);
+      });
+      function setActiveLabelAngle(deg) {
+        if (!activeLabelEditorIndice) return;
+        const clamped = Math.max(-180, Math.min(180, Math.round(deg)));
+        const ov = ensureLabelOverride(activeLabelEditorIndice);
+        ov.angleDeg = clamped;
+        lblEditAngleSlider.value = clamped;
+        if (document.activeElement !== lblEditAngleNum) lblEditAngleNum.value = clamped;
+        lblEditAngleResetBtn.classList.toggle('active', clamped === 0);
+        applyLiveLabelRotationDom(activeLabelEditorIndice);
+        saveDisplayPrefsDebounced();
+      }
+      lblEditAngleSlider.addEventListener('input', () => {
+        setActiveLabelAngle(Number(lblEditAngleSlider.value));
+      });
+      lblEditAngleNum.addEventListener('input', () => {
+        const n = parseInt(lblEditAngleNum.value, 10);
+        if (Number.isFinite(n) && n >= -180 && n <= 180) {
+          setActiveLabelAngle(n);
+        }
+      });
+      lblEditAngleNum.addEventListener('change', () => {
+        const n = parseInt(lblEditAngleNum.value, 10);
+        if (!Number.isFinite(n)) {
+          syncLabelEditorFields();
+        } else {
+          setActiveLabelAngle(n);
+          lblEditAngleNum.value = Math.max(-180, Math.min(180, Math.round(n)));
+        }
+      });
+      lblEditAngleResetBtn.addEventListener('click', () => {
+        setActiveLabelAngle(0);
+      });
+      document.getElementById('lblEditResetBtn').addEventListener('click', () => {
+        if (!activeLabelEditorIndice) return;
+        const ind = activeLabelEditorIndice;
+        delete displayPrefs.labelOverrides[ind];
+        saveDisplayPrefsToStorage();
+        syncLabelEditorFields();
+        renderAllVoiries(false);
+        showToast(`Étiquette ${ind} réinitialisée (position, texte et style)`);
+      });
+
+      // Free Text Annotations Module
+      const toggleFreeNotesLayerEl = document.getElementById('toggleFreeNotesLayer');
+      const freeNotesCountBadgeEl = document.getElementById('freeNotesCountBadge');
+      const addFreeNoteBtn = document.getElementById('addFreeNoteBtn');
+      const undoFreeNoteBtn = document.getElementById('undoFreeNoteBtn');
+      const undoFreeNoteInsideBtn = document.getElementById('undoFreeNoteInsideBtn');
+      const clearAllFreeNotesBtn = document.getElementById('clearAllFreeNotesBtn');
+      const freeNoteEditor = document.getElementById('freeNoteEditor');
+      const freeNoteTextInput = document.getElementById('freeNoteTextInput');
+      const freeNoteFontSizeInput = document.getElementById('freeNoteFontSizeInput');
+      const freeNoteFontFamilySelect = document.getElementById('freeNoteFontFamilySelect');
+      const freeNoteColorInput = document.getElementById('freeNoteColorInput');
+      const freeNoteBgInput = document.getElementById('freeNoteBgInput');
+      const freeNoteTransparentChk = document.getElementById('freeNoteTransparentChk');
+      const freeNoteBoldBtn = document.getElementById('freeNoteBoldBtn');
+      const freeNoteAngleSlider = document.getElementById('freeNoteAngleSlider');
+      const freeNoteAngleVal = document.getElementById('freeNoteAngleVal');
+      const freeNoteAngleResetBtn = document.getElementById('freeNoteAngleResetBtn');
+
+      let noteEditSnapSavedForId = null;
+
+      function getSelectedNote() {
+        return noteState.notes.find(n => n.id === noteState.selectedId) || null;
+      }
+
+      function syncFreeNoteEditorUI() {
+        const note = getSelectedNote();
+        if (!note) {
+          freeNoteEditor.classList.remove('visible');
+          noteEditSnapSavedForId = null;
+          return;
+        }
+        freeNoteEditor.classList.add('visible');
+        if (document.activeElement !== freeNoteTextInput) freeNoteTextInput.value = note.text;
+        freeNoteFontSizeInput.value = note.fontSize;
+        freeNoteFontFamilySelect.value = note.fontFamily;
+        freeNoteColorInput.value = note.color;
+        freeNoteBgInput.value = note.bgColor;
+        freeNoteTransparentChk.checked = note.bgTransparent;
+        freeNoteBoldBtn.classList.toggle('active', Boolean(note.bold));
+        const nAng = Number.isFinite(note.angleDeg) ? note.angleDeg : 0;
+        freeNoteAngleSlider.value = nAng;
+        freeNoteAngleVal.textContent = `${nAng}°`;
+        freeNoteAngleResetBtn.classList.toggle('active', nAng === 0);
+        syncFreeNotesUndoButtons();
+      }
+
+      function setNotePlaceMode(active) {
+        noteState.placeMode = Boolean(active);
+        addFreeNoteBtn.classList.toggle('active', noteState.placeMode);
+        addFreeNoteBtn.textContent = noteState.placeMode ? 'Cliquer carte…' : '+ Zone texte';
+        if (noteState.placeMode) {
+          if (voirieState.drawActive) setVoirieDrawActive(false);
+          if (state.measureActive) setMeasureActive(false);
+          if (v2State.pinModeActive) setPinModeActive(false);
+          closeLabelEditor();
+          if (!noteState.visible) {
+            noteState.visible = true;
+            toggleFreeNotesLayerEl.checked = true;
+          }
+          showToast('Cliquez sur la carte pour placer votre zone texte');
+        }
+        updateMapCursor();
+        renderAllVoiries(false);
+        renderFreeNotesLayer();
+      }
+
+      function createFreeNoteAtLatLng(latlng) {
+        pushFreeNotesUndo();
+        const lam = latLngToLambert(latlng);
+        const newNote = {
+          id: `note_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+          X: Number(lam.X.toFixed(2)),
+          Y: Number(lam.Y.toFixed(2)),
+          text: 'Texte libre',
+          fontSize: 13,
+          fontFamily: 'default',
+          color: '#ffffff',
+          bgColor: '#0f172a',
+          bgTransparent: false,
+          bold: true,
+          angleDeg: 0
+        };
+        noteState.notes.push(newNote);
+        noteState.selectedId = newNote.id;
+        noteEditSnapSavedForId = null;
+        saveFreeNotesToStorage();
+        setNotePlaceMode(false);
+        syncFreeNoteEditorUI();
+        renderFreeNotesLayer();
+        freeNoteTextInput.focus();
+        freeNoteTextInput.select();
+        showToast('Zone texte créée — saisissez votre texte dans le panneau');
+      }
+
+      function undoLastFreeNoteAction() {
+        if (noteState.undoStack.length === 0) return;
+        noteState.notes = noteState.undoStack.pop();
+        noteEditSnapSavedForId = null;
+        if (noteState.selectedId && !noteState.notes.some(n => n.id === noteState.selectedId)) {
+          noteState.selectedId = null;
+        }
+        saveFreeNotesToStorage();
+        syncFreeNotesUndoButtons();
+        syncFreeNoteEditorUI();
+        renderFreeNotesLayer();
+        showToast('Dernière action sur les zones texte annulée');
+      }
+
+      function renderFreeNotesLayer() {
+        freeNotesLayerGroup.clearLayers();
+        freeNotesCountBadgeEl.textContent = String(noteState.notes.length);
+        if (noteState.visible) {
+          if (!map.hasLayer(freeNotesLayerGroup)) freeNotesLayerGroup.addTo(map);
+        } else {
+          if (map.hasLayer(freeNotesLayerGroup)) map.removeLayer(freeNotesLayerGroup);
+          return;
+        }
+        const canInteract = !(voirieState.drawActive || state.measureActive || v2State.pinModeActive || noteState.placeMode);
+        noteState.notes.forEach(note => {
+          const ll = lambertPtToLatLng({ X: note.X, Y: note.Y });
+          const nAng = Number.isFinite(note.angleDeg) ? note.angleDeg : 0;
+          const st = [
+            `font-size:${note.fontSize}px`,
+            `color:${note.color}`,
+            `font-weight:${note.bold ? '700' : '400'}`,
+            `transform:translate(-50%,-50%) rotate(${nAng}deg)`
+          ];
+          if (note.fontFamily && note.fontFamily !== 'default') st.push(`font-family:${note.fontFamily}`);
+          if (note.bgTransparent) {
+            st.push('background:transparent', 'border:none');
+          } else {
+            st.push(`background:${note.bgColor}`, 'border:1.5px solid rgba(255,255,255,0.35)');
+          }
+          const selCls = noteState.selectedId === note.id ? ' is-selected-note' : '';
+          const bgCls = note.bgTransparent ? ' no-bg' : '';
+          const htmlTxt = escapeHtml(note.text || ' ').replace(/\n/g, '<br/>');
+
+          const m = L.marker(ll, {
+            pane: 'freeNotesPane',
+            interactive: canInteract,
+            draggable: canInteract,
+            icon: L.divIcon({
+              className: '',
+              html: `<div class="free-note-box${selCls}${bgCls}" data-note-id="${escapeHtml(note.id)}" style="${st.join(';')}">${htmlTxt}</div>`,
+              iconSize: null
+            })
+          });
+
+          if (canInteract) {
+            let dragged = false;
+            m.on('dragstart', () => {
+              dragged = true;
+              pushFreeNotesUndo();
+            });
+            m.on('dragend', (ev) => {
+              suppressNextMapClick = true;
+              setTimeout(() => { suppressNextMapClick = false; dragged = false; }, 140);
+              const lam = latLngToLambert(ev.target.getLatLng());
+              note.X = Number(lam.X.toFixed(2));
+              note.Y = Number(lam.Y.toFixed(2));
+              saveFreeNotesToStorage();
+              showToast('Zone texte déplacée');
+            });
+            m.on('click', (ev) => {
+              L.DomEvent.stopPropagation(ev);
+              if (dragged) return;
+              suppressNextMapClick = true;
+              setTimeout(() => { suppressNextMapClick = false; }, 120);
+              noteState.selectedId = note.id;
+              noteEditSnapSavedForId = null;
+              syncFreeNoteEditorUI();
+              renderFreeNotesLayer();
+              freeNoteTextInput.focus();
+            });
+            m.on('contextmenu', (ev) => {
+              L.DomEvent.stopPropagation(ev);
+              L.DomEvent.preventDefault(ev);
+              pushFreeNotesUndo();
+              noteState.notes = noteState.notes.filter(n => n.id !== note.id);
+              if (noteState.selectedId === note.id) noteState.selectedId = null;
+              saveFreeNotesToStorage();
+              syncFreeNoteEditorUI();
+              renderFreeNotesLayer();
+              showToast('Zone texte effacée (cliquez « Annuler » pour restaurer)');
+            });
+          }
+          m.addTo(freeNotesLayerGroup);
+        });
+      }
+
+      toggleFreeNotesLayerEl.addEventListener('change', () => {
+        noteState.visible = toggleFreeNotesLayerEl.checked;
+        renderFreeNotesLayer();
+      });
+      addFreeNoteBtn.addEventListener('click', () => setNotePlaceMode(!noteState.placeMode));
+      undoFreeNoteBtn.addEventListener('click', undoLastFreeNoteAction);
+      undoFreeNoteInsideBtn.addEventListener('click', undoLastFreeNoteAction);
+      document.getElementById('closeFreeNoteEditorBtn').addEventListener('click', () => {
+        noteState.selectedId = null;
+        noteEditSnapSavedForId = null;
+        syncFreeNoteEditorUI();
+        renderFreeNotesLayer();
+      });
+
+      function ensureEditUndoSnapshot(note) {
+        if (noteEditSnapSavedForId !== note.id) {
+          pushFreeNotesUndo();
+          noteEditSnapSavedForId = note.id;
+        }
+      }
+
+      freeNoteTextInput.addEventListener('input', () => {
+        const note = getSelectedNote();
+        if (!note) return;
+        ensureEditUndoSnapshot(note);
+        note.text = freeNoteTextInput.value.slice(0, 600);
+        saveFreeNotesDebounced();
+        let updatedDom = false;
+        document.querySelectorAll('.free-note-box[data-note-id]').forEach(el => {
+          if (el.getAttribute('data-note-id') === note.id) {
+            el.innerHTML = escapeHtml(note.text || ' ').replace(/\n/g, '<br/>');
+            updatedDom = true;
+          }
+        });
+        if (!updatedDom) renderFreeNotesLayer();
+      });
+      freeNoteFontSizeInput.addEventListener('input', () => {
+        const note = getSelectedNote();
+        if (!note) return;
+        const n = parseInt(freeNoteFontSizeInput.value, 10);
+        if (Number.isFinite(n) && n >= 8 && n <= 42) {
+          ensureEditUndoSnapshot(note);
+          note.fontSize = n;
+          saveFreeNotesToStorage();
+          renderFreeNotesLayer();
+        }
+      });
+      freeNoteFontFamilySelect.addEventListener('change', () => {
+        const note = getSelectedNote();
+        if (!note) return;
+        pushFreeNotesUndo();
+        note.fontFamily = freeNoteFontFamilySelect.value;
+        saveFreeNotesToStorage();
+        renderFreeNotesLayer();
+      });
+      freeNoteColorInput.addEventListener('input', () => {
+        const note = getSelectedNote();
+        if (!note) return;
+        ensureEditUndoSnapshot(note);
+        note.color = freeNoteColorInput.value;
+        saveFreeNotesToStorage();
+        renderFreeNotesLayer();
+      });
+      freeNoteBgInput.addEventListener('input', () => {
+        const note = getSelectedNote();
+        if (!note) return;
+        ensureEditUndoSnapshot(note);
+        note.bgColor = freeNoteBgInput.value;
+        note.bgTransparent = false;
+        freeNoteTransparentChk.checked = false;
+        saveFreeNotesToStorage();
+        renderFreeNotesLayer();
+      });
+      freeNoteTransparentChk.addEventListener('change', () => {
+        const note = getSelectedNote();
+        if (!note) return;
+        pushFreeNotesUndo();
+        note.bgTransparent = freeNoteTransparentChk.checked;
+        saveFreeNotesToStorage();
+        renderFreeNotesLayer();
+      });
+      freeNoteBoldBtn.addEventListener('click', () => {
+        const note = getSelectedNote();
+        if (!note) return;
+        pushFreeNotesUndo();
+        note.bold = !note.bold;
+        freeNoteBoldBtn.classList.toggle('active', note.bold);
+        saveFreeNotesToStorage();
+        renderFreeNotesLayer();
+      });
+      function applyLiveFreeNoteAngle(note, deg) {
+        const clamped = Math.max(-180, Math.min(180, Math.round(deg)));
+        note.angleDeg = clamped;
+        freeNoteAngleSlider.value = clamped;
+        freeNoteAngleVal.textContent = `${clamped}°`;
+        freeNoteAngleResetBtn.classList.toggle('active', clamped === 0);
+        document.querySelectorAll('.free-note-box[data-note-id]').forEach(el => {
+          if (el.getAttribute('data-note-id') === note.id) {
+            el.style.transform = `translate(-50%, -50%) rotate(${clamped}deg)`;
+          }
+        });
+        saveFreeNotesDebounced();
+      }
+      freeNoteAngleSlider.addEventListener('input', () => {
+        const note = getSelectedNote();
+        if (!note) return;
+        ensureEditUndoSnapshot(note);
+        applyLiveFreeNoteAngle(note, Number(freeNoteAngleSlider.value));
+      });
+      freeNoteAngleResetBtn.addEventListener('click', () => {
+        const note = getSelectedNote();
+        if (!note) return;
+        pushFreeNotesUndo();
+        applyLiveFreeNoteAngle(note, 0);
+      });
+      document.getElementById('deleteFreeNoteBtn').addEventListener('click', () => {
+        const note = getSelectedNote();
+        if (!note) return;
+        pushFreeNotesUndo();
+        noteState.notes = noteState.notes.filter(n => n.id !== note.id);
+        noteState.selectedId = null;
+        noteEditSnapSavedForId = null;
+        saveFreeNotesToStorage();
+        syncFreeNoteEditorUI();
+        renderFreeNotesLayer();
+        showToast('Zone texte effacée (cliquez « Annuler » pour restaurer)');
+      });
+      clearAllFreeNotesBtn.addEventListener('click', () => {
+        if (noteState.notes.length === 0) {
+          showToast('Aucune zone texte à effacer');
+          return;
+        }
+        if (clearAllFreeNotesBtn.dataset.armed === '1') {
+          clearAllFreeNotesBtn.dataset.armed = '0';
+          clearAllFreeNotesBtn.textContent = 'Effacer tout';
+          pushFreeNotesUndo();
+          noteState.notes = [];
+          noteState.selectedId = null;
+          noteEditSnapSavedForId = null;
+          saveFreeNotesToStorage();
+          syncFreeNoteEditorUI();
+          renderFreeNotesLayer();
+          showToast('Toutes les zones texte effacées (cliquez « Annuler » pour restaurer)');
+        } else {
+          clearAllFreeNotesBtn.dataset.armed = '1';
+          clearAllFreeNotesBtn.textContent = 'Confirmer ?';
+          setTimeout(() => {
+            if (clearAllFreeNotesBtn.isConnected && clearAllFreeNotesBtn.dataset.armed === '1') {
+              clearAllFreeNotesBtn.dataset.armed = '0';
+              clearAllFreeNotesBtn.textContent = 'Effacer tout';
+            }
+          }, 3500);
+        }
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z' && !e.shiftKey) {
+          const tag = (document.activeElement && document.activeElement.tagName || '').toUpperCase();
+          if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+          if (noteState.undoStack.length > 0) {
+            e.preventDefault();
+            undoLastFreeNoteAction();
+          }
         }
       });
 
@@ -3944,16 +5677,29 @@
       mapHooks.renderVoiriePinsLayer = renderVoiriePinsLayer;
       mapHooks.updateVoirieDrawUI = updateVoirieDrawUI;
       mapHooks.setVoirieDrawActive = setVoirieDrawActive;
-      mapHooks.fitToVoiriePts = (pts) => map.fitBounds(pts.map(lambertPtToShiftedLatLng), { padding: [60, 60], maxZoom: 18 });
+      mapHooks.setPinModeActive = setPinModeActive;
+      mapHooks.fitToVoiriePts = (pts) => map.fitBounds(pts.map(lambertPtToLatLng), { padding: [60, 60], maxZoom: 18 });
       mapHooks.fitToPa = (paKey) => fitToBounds(paKey === 'as' ? PA_CONFIG.as.bounds : PA_CONFIG.rn.bounds);
+      mapHooks.renderFreeNotesLayer = renderFreeNotesLayer;
+      mapHooks.setNotePlaceMode = setNotePlaceMode;
+      mapHooks.openLabelEditor = openLabelEditor;
+      mapHooks.closeLabelEditor = closeLabelEditor;
+      mapHooks.syncDisplayPrefsUI = () => { syncVoirieOpacityUI(); syncGlobalLabelUI(); syncFreeNoteEditorUI(); };
+      mapHooks.resetNoteEditSnap = () => { noteEditSnapSavedForId = null; };
       mapHooks.cancelActiveMapModes = () => {
+        if (activeLabelEditorIndice) { closeLabelEditor(); return true; }
+        if (noteState.placeMode) { setNotePlaceMode(false); showToast('Mode zone texte annulé (Échap)'); return true; }
         if (v2State.pinModeActive) { setPinModeActive(false); showToast('Mode repérage annulé (Échap)'); return true; }
         if (voirieState.drawActive) { setVoirieDrawActive(false); showToast('Mode tracé terminé (Échap)'); return true; }
         if (state.measureActive) { setMeasureActive(false); showToast('Mode mesure désactivé (Échap)'); return true; }
         return false;
       };
 
+      syncVoirieOpacityUI();
+      syncGlobalLabelUI();
+      syncFreeNotesUndoButtons();
       renderAllVoiries(true);
+      renderFreeNotesLayer();
       updateVoiriesKpis();
       syncModeButtons();
 
