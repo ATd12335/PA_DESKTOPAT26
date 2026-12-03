@@ -42,6 +42,7 @@
       z-index: 1;
       background: #e2e8f0;
     }
+    .pa-blend-multiply .leaflet-pa-pane,
     .pa-blend-multiply .leaflet-paPane-pane {
       mix-blend-mode: multiply;
     }
@@ -922,7 +923,8 @@
     body.auth-locked #toast,
     body.auth-locked #labelEditorPopover,
     body.auth-locked #legendModal,
-    body.auth-locked #voirieModal {
+    body.auth-locked #voirieModal,
+    body.auth-locked #pdfExportModal {
       visibility: hidden !important;
       pointer-events: none !important;
     }
@@ -1047,6 +1049,193 @@
     @media print {
       body.auth-locked * { display: none !important; }
     }
+
+    /* === SIGNATURE PROPRIETE INTELLECTUELLE (DISCRETE & LISIBLE) === */
+    .ip-credit-auth {
+      margin-top: 14px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(148, 163, 184, 0.16);
+      font-size: 10.5px;
+      letter-spacing: 0.04em;
+      color: rgba(148, 163, 184, 0.82);
+      text-align: center;
+    }
+    .ip-credit-auth strong {
+      color: #cbd5e1;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+    }
+    .ip-credit-panel {
+      margin-top: 3px;
+      font-size: 10px;
+      letter-spacing: 0.03em;
+      color: rgba(148, 163, 184, 0.85);
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .ip-credit-panel strong {
+      color: #38bdf8;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+    }
+
+    /* === PDF HD EXPORT MODAL & GLOBAL UNDO (ISOLATED ADDITION) === */
+    #pdfExportModal {
+      position: fixed;
+      inset: 0;
+      z-index: 2500;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      background: rgba(2, 6, 23, 0.78);
+      backdrop-filter: blur(6px);
+      padding: 16px;
+    }
+    #pdfExportModal.open { display: flex; }
+    .pdf-modal-card {
+      width: 590px;
+      max-width: calc(100vw - 24px);
+      max-height: calc(100vh - 28px);
+      overflow-y: auto;
+      background: #0f172a;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      border-radius: 14px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+      color: var(--text-main);
+    }
+    .pdf-modal-body {
+      padding: 13px 16px 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 12.5px;
+    }
+    .pdf-field-group {
+      background: rgba(30, 41, 59, 0.72);
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      border-radius: 10px;
+      padding: 9px 12px;
+    }
+    .pdf-field-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--accent);
+      margin-bottom: 7px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .pdf-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .pdf-checks-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4px 12px;
+    }
+    .pdf-select {
+      width: 100%;
+      background: #0f172a;
+      color: #f8fafc;
+      border: 1px solid rgba(148, 163, 184, 0.32);
+      border-radius: 7px;
+      padding: 6.5px 9px;
+      font-size: 12px;
+      font-family: inherit;
+    }
+    .pdf-check-row {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      margin: 3px 0;
+      cursor: pointer;
+      color: #e2e8f0;
+      font-size: 11.8px;
+    }
+    .pdf-summary-box {
+      background: rgba(2, 132, 199, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      border-radius: 8px;
+      padding: 7px 10px;
+      font-size: 11.3px;
+      line-height: 1.42;
+      color: #cbd5e1;
+      margin-top: 6px;
+    }
+    .pdf-progress-wrap {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      border-radius: 8px;
+      padding: 8px 10px;
+    }
+    .pdf-progress-wrap.visible { display: flex; }
+    .pdf-progress-bar-bg {
+      width: 100%;
+      height: 7px;
+      background: rgba(148, 163, 184, 0.2);
+      border-radius: 99px;
+      overflow: hidden;
+    }
+    .pdf-progress-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #0284c7, #38bdf8, #10b981);
+      transition: width 0.18s ease;
+    }
+    .pdf-actions-row {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 8px;
+      margin-top: 2px;
+    }
+    .btn-pdf-primary {
+      background: linear-gradient(135deg, #0284c7, #0369a1);
+      color: #fff;
+      border-color: rgba(56, 189, 248, 0.6);
+      font-weight: 700;
+      padding: 9px 12px;
+    }
+    .btn-pdf-primary:hover:not(:disabled) {
+      background: linear-gradient(135deg, #0369a1, #075985);
+    }
+    .btn-undo-global {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+    }
+    @media (max-width: 560px) {
+      .pdf-grid-2, .pdf-checks-grid, .pdf-actions-row {
+        grid-template-columns: 1fr;
+      }
+    }
+    @media print {
+      #sidebar, #openPanelBtn, #coordBar, #toast, #labelEditorPopover,
+      #legendModal, #voirieModal, #pdfExportModal, .leaflet-control-zoom {
+        display: none !important;
+      }
+      html, body, #map {
+        width: 100% !important;
+        height: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        overflow: visible !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+      #map * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+    }
   </style>
 </head>
 <body class="auth-locked">
@@ -1064,9 +1253,10 @@
         <button type="submit" id="authSubmitBtn">Accéder à l'application</button>
         <div id="authErrorMsg" role="alert" aria-live="polite"></div>
       </form>
+      <div class="ip-credit-auth">Propriété Intellectuelle · <strong>TANTAWI ADIL</strong></div>
     </div>
   </div>
-  <div id="map" class="pa-blend-multiply"></div>
+  <div id="map"></div>
 
   <button id="openPanelBtn" type="button" title="Afficher les contrôles" aria-expanded="false" aria-controls="sidebar">
     <span>☰</span> Contrôles PA
@@ -1077,6 +1267,7 @@
       <div>
         <h1 class="panel-title">PA Aïn Sebaâ &amp; Roches Noires 2026</h1>
         <div class="panel-sub">AUC 02/2026 &amp; AUC 03/2026 · BO 7555 bis · Lambert Z1</div>
+        <div class="ip-credit-panel">Propriété Intellectuelle · <strong>TANTAWI ADIL</strong></div>
       </div>
       <button id="closePanelBtn" class="icon-btn" type="button" title="Masquer le panneau" aria-expanded="true" aria-controls="sidebar">✕</button>
     </div>
@@ -1140,8 +1331,8 @@
         </div>
 
         <div class="btn-group-2" style="margin-top: 7px;">
-          <button type="button" class="btn" id="blendNormalBtn">Fond normal</button>
-          <button type="button" class="btn active" id="blendMultiplyBtn">Fond blanc transparent</button>
+          <button type="button" class="btn active" id="blendNormalBtn">Fond normal (blanc)</button>
+          <button type="button" class="btn" id="blendMultiplyBtn">Fond blanc transparent</button>
         </div>
       </div>
 
@@ -1153,10 +1344,14 @@
           <button type="button" class="btn" id="zoomRNBtn">Zoom RN</button>
           <button type="button" class="btn" id="zoomAllBtn">Vue 2 PA</button>
         </div>
-        <div class="btn-group-3">
+        <div class="btn-group-3" style="margin-bottom: 5px;">
           <button type="button" class="btn" id="toggleGridBtn">Grille 500 m</button>
           <button type="button" class="btn btn-warn" id="measureBtn">Mesurer</button>
           <button type="button" class="btn" id="legendBtn">Légendes</button>
+        </div>
+        <div class="btn-group-2">
+          <button type="button" class="btn btn-undo-global" id="globalUndoBtn" disabled title="Annuler la dernière action sur la carte (Ctrl+Z)">↶ Annuler (Ctrl+Z)</button>
+          <button type="button" class="btn btn-pdf-primary" id="openPdfExportBtn" title="Exporter ou imprimer la carte en PDF haute définition (A0 à A4)">🖨 Imprimer PDF HD</button>
         </div>
         <div id="measureBanner">
           <div><strong>Mode mesure actif</strong> — cliquez pour poser des points :</div>
@@ -1602,6 +1797,100 @@
             <li><strong>Polygone d'emprise à l'échelle réelle :</strong> décalage perpendiculaire gauche/droite de <code>± (Emprise / 2) × k</code> en Lambert Z1 (biseau borné aux angles aigus) puis reprojection WGS84.</li>
             <li><strong>5 emprises variables :</strong> <code>AS58</code> (20–22 m → 21 m), <code>AS62</code> (25–30 m → 27,5 m), <code>AS63</code> (30–38 m → 34 m), <code>EA03</code> (25–30–45 m → 33,33 m), <code>EA12</code> (20–30 m → 25 m) — éditables directement dans le tableau.</li>
           </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modale Export / Impression Carte PDF Haute Définition -->
+  <div id="pdfExportModal" role="dialog" aria-modal="true" aria-label="Exportation et impression PDF haute définition">
+    <div class="pdf-modal-card">
+      <div class="modal-head">
+        <div>
+          <strong style="font-size:14px;">🖨 Exporter / Imprimer la carte en PDF Haute Définition</strong>
+          <div style="font-size:11px; color:#94a3b8; margin-top:2px;">Vecteur natif (voiries, emprises, étiquettes, notes, grille) + Tuiles PA pleine résolution</div>
+        </div>
+        <button type="button" class="icon-btn" id="closePdfExportModalBtn" aria-label="Fermer">✕</button>
+      </div>
+      <div class="pdf-modal-body">
+        <div class="pdf-field-group">
+          <div class="pdf-field-label"><span>1. Plan d'Aménagement &amp; Fond de carte</span></div>
+          <div class="pdf-grid-2">
+            <div>
+              <div style="font-size:10.5px; color:#94a3b8; margin-bottom:4px;">Zone à imprimer (filtre les voiries par PA)</div>
+              <select id="pdfScopeSelect" class="pdf-select">
+                <option value="as">PA Aïn Sebaâ uniquement (AUC 02/2026)</option>
+                <option value="rn">PA Roches Noires uniquement (AUC 03/2026)</option>
+                <option value="both" selected>Les deux PA (Aïn Sebaâ + Roches Noires)</option>
+                <option value="view">Vue actuelle de l'écran</option>
+              </select>
+            </div>
+            <div>
+              <div style="font-size:10.5px; color:#94a3b8; margin-bottom:4px;">Type de fond de carte</div>
+              <select id="pdfBasemapSelect" class="pdf-select">
+                <option value="gsat">Google Satellite</option>
+                <option value="ghyb">Google Hybride (Sat. + Rues)</option>
+                <option value="gmap">Google Plan (Carte routière)</option>
+                <option value="esri">Esri World Imagery (Satellite HD)</option>
+                <option value="none">Aucun fond (Plan PA sur fond blanc)</option>
+              </select>
+            </div>
+          </div>
+          <div style="margin-top:8px;">
+            <div style="font-size:10.5px; color:#94a3b8; margin-bottom:4px;">Fond du calque PA (avec respect de l'opacité réelle de la carte)</div>
+            <select id="pdfPaBgModeSelect" class="pdf-select">
+              <option value="white" selected>Fond blanc (normal — fidèle au plan PA sur fond blanc)</option>
+              <option value="transparent">Fond blanc transparent (fusion produit sur fond satellite)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="pdf-field-group">
+          <div class="pdf-field-label"><span>2. Format du papier &amp; Orientation</span><span id="pdfDimsBadge" style="color:#cbd5e1; font-weight:600;">420 × 297 mm</span></div>
+          <div class="pdf-grid-2">
+            <select id="pdfPaperSelect" class="pdf-select">
+              <option value="A0">A0 (1189 × 841 mm) — Plan complet</option>
+              <option value="A1">A1 (841 × 594 mm) — Grand format</option>
+              <option value="A2">A2 (594 × 420 mm) — Format technique</option>
+              <option value="A3" selected>A3 (420 × 297 mm) — Bureau / Réunion</option>
+              <option value="A4">A4 (297 × 210 mm) — Dossier standard</option>
+            </select>
+            <select id="pdfOrientSelect" class="pdf-select">
+              <option value="landscape" selected>Paysage (recommandé)</option>
+              <option value="portrait">Portrait</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="pdf-field-group">
+          <div class="pdf-field-label"><span>3. Calques, étiquettes &amp; cartouche à imprimer</span></div>
+          <div class="pdf-checks-grid">
+            <label class="pdf-check-row"><input type="checkbox" id="pdfLayerVoiriesChk" checked /><span>Voiries (axes &amp; emprises)</span></label>
+            <label class="pdf-check-row"><input type="checkbox" id="pdfLayerLabelsChk" checked /><span>Étiquettes des voiries</span></label>
+            <label class="pdf-check-row"><input type="checkbox" id="pdfLayerIndexOnlyChk" /><span>Étiquettes : indice seul</span></label>
+            <label class="pdf-check-row"><input type="checkbox" id="pdfLayerPinsChk" checked /><span>Repères (épingles PA)</span></label>
+            <label class="pdf-check-row"><input type="checkbox" id="pdfLayerNotesChk" checked /><span>Zones de texte libres</span></label>
+            <label class="pdf-check-row"><input type="checkbox" id="pdfLayerGridChk" /><span>Grille Lambert 500 m</span></label>
+            <label class="pdf-check-row"><input type="checkbox" id="pdfLayerMeasureChk" checked /><span>Mesure en cours</span></label>
+            <label class="pdf-check-row"><input type="checkbox" id="pdfIncludeCartoucheChk" checked /><span>Cartouche, légende &amp; échelle</span></label>
+          </div>
+          <div id="pdfLiveSummary" class="pdf-summary-box"></div>
+        </div>
+
+        <div id="pdfProgressWrap" class="pdf-progress-wrap">
+          <div style="display:flex; justify-content:space-between; font-size:11.5px;">
+            <span id="pdfProgressText">Préparation...</span>
+            <strong id="pdfProgressPct">0 %</strong>
+          </div>
+          <div class="pdf-progress-bar-bg"><div id="pdfProgressFill" class="pdf-progress-bar-fill"></div></div>
+        </div>
+
+        <div class="pdf-actions-row">
+          <button type="button" class="btn btn-pdf-primary" id="generatePdfHdBtn">⬇ Générer &amp; Télécharger le PDF HD</button>
+          <button type="button" class="btn" id="nativePrintPdfBtn" title="Ouvre l'impression navigateur avec le fond Google/Esri natif et le format papier choisi">🖨 Imprimer (Navigateur)</button>
+        </div>
+        <div style="font-size:10.8px; color:#94a3b8; line-height:1.4;">
+          <strong>Note technique :</strong> L'export <em>PDF HD</em> génère un fichier vectoriel net à l'infini ; si Google bloque ses tuiles par CORS sur votre navigateur, le PDF bascule automatiquement sur <strong>Esri HD</strong> (utilisez <em>Imprimer (Navigateur)</em> pour conserver Google Satellite/Hybride/Plan nativement).
         </div>
       </div>
     </div>
@@ -2551,7 +2840,131 @@
       if (_saveNotesTimer) saveFreeNotesToStorage();
     });
 
+    // =========================================================================
+    // 2B. GLOBAL MAP UNDO MANAGER (CTRL+Z — ZERO REGRESSION ISOLATED LAYER)
+    // =========================================================================
+    const globalUndoState = {
+      stack: [],
+      max: 50,
+      isRestoring: false
+    };
+
+    function syncGlobalUndoButton() {
+      const btn = document.getElementById('globalUndoBtn');
+      if (!btn) return;
+      const n = globalUndoState.stack.length;
+      btn.disabled = n === 0;
+      if (n > 0) {
+        const last = globalUndoState.stack[n - 1];
+        btn.textContent = `↶ Annuler (${n})`;
+        btn.title = `Annuler : ${last.label} (Ctrl+Z — ${n} étape(s) disponible(s))`;
+      } else {
+        btn.textContent = '↶ Annuler (Ctrl+Z)';
+        btn.title = 'Annuler la dernière action sur la carte (Ctrl+Z)';
+      }
+    }
+
+    function captureGlobalSnapshot() {
+      const meas = (typeof mapHooks !== 'undefined' && typeof mapHooks.getMeasureSnapshot === 'function')
+        ? mapHooks.getMeasureSnapshot()
+        : { pts: [], closed: false };
+      return {
+        userGeoms: JSON.parse(JSON.stringify(voirieState.userGeoms || {})),
+        customVoiries: JSON.parse(JSON.stringify(voirieState.customVoiries || [])),
+        deletedOfficialIds: Array.isArray(voirieState.deletedOfficialIds) ? voirieState.deletedOfficialIds.slice() : [],
+        deletedArchive: JSON.parse(JSON.stringify(voirieState.deletedArchive || {})),
+        pins: JSON.parse(JSON.stringify(v2State.pins || {})),
+        displayPrefs: JSON.parse(JSON.stringify({
+          traceOpacity: displayPrefs.traceOpacity,
+          labelGlobal: displayPrefs.labelGlobal,
+          labelOverrides: displayPrefs.labelOverrides
+        })),
+        freeNotes: Array.isArray(noteState.notes) ? noteState.notes.map(n => ({ ...n })) : [],
+        measure: meas
+      };
+    }
+
+    function pushGlobalUndo(label) {
+      if (globalUndoState.isRestoring) return;
+      try {
+        globalUndoState.stack.push({
+          label: label || 'Action carte',
+          ts: Date.now(),
+          data: captureGlobalSnapshot()
+        });
+        if (globalUndoState.stack.length > globalUndoState.max) {
+          globalUndoState.stack.shift();
+        }
+        syncGlobalUndoButton();
+      } catch (_) {}
+    }
+
+    function performGlobalUndo() {
+      if (globalUndoState.stack.length === 0) {
+        showToast('Aucune action à annuler (Ctrl+Z)');
+        return false;
+      }
+      const entry = globalUndoState.stack.pop();
+      const snap = entry.data;
+      globalUndoState.isRestoring = true;
+      try {
+        voirieState.userGeoms = snap.userGeoms || {};
+        voirieState.customVoiries = snap.customVoiries || [];
+        voirieState.deletedOfficialIds = snap.deletedOfficialIds || [];
+        voirieState.deletedArchive = snap.deletedArchive || {};
+        v2State.pins = snap.pins || {};
+        if (snap.displayPrefs) {
+          displayPrefs.traceOpacity = snap.displayPrefs.traceOpacity;
+          displayPrefs.labelGlobal = snap.displayPrefs.labelGlobal;
+          displayPrefs.labelOverrides = snap.displayPrefs.labelOverrides;
+        }
+        noteState.notes = Array.isArray(snap.freeNotes) ? snap.freeNotes : [];
+        if (noteState.selectedId && !noteState.notes.some(n => n.id === noteState.selectedId)) {
+          noteState.selectedId = null;
+        }
+        if (typeof mapHooks.resetNoteEditSnap === 'function') mapHooks.resetNoteEditSnap();
+        if (typeof mapHooks.resetLabelEditSnap === 'function') mapHooks.resetLabelEditSnap();
+        if (!findVoirieMetaExact(voirieState.selectedId)) {
+          const allAfter = getAllVoiries();
+          voirieState.selectedId = allAfter.length > 0 ? allAfter[0].indice : '';
+          if (voirieState.drawActive && typeof mapHooks.setVoirieDrawActive === 'function') mapHooks.setVoirieDrawActive(false);
+          if (v2State.pinModeActive && typeof mapHooks.setPinModeActive === 'function') mapHooks.setPinModeActive(false);
+          if (typeof mapHooks.closeLabelEditor === 'function') mapHooks.closeLabelEditor();
+        }
+
+        saveVoiriesToStorage();
+        saveCustomVoiriesToStorage();
+        saveDeletedOfficialIdsToStorage();
+        saveDeletedArchiveToStorage();
+        saveV2Pins();
+        saveDisplayPrefsToStorage();
+        saveFreeNotesToStorage();
+
+        if (typeof mapHooks.restoreMeasureSnapshot === 'function') {
+          mapHooks.restoreMeasureSnapshot(snap.measure || { pts: [], closed: false });
+        }
+        if (typeof mapHooks.syncDisplayPrefsUI === 'function') mapHooks.syncDisplayPrefsUI();
+        if (typeof mapHooks.renderVoiriePinsLayer === 'function') mapHooks.renderVoiriePinsLayer();
+        if (typeof mapHooks.renderAllVoiries === 'function') mapHooks.renderAllVoiries(true);
+        if (typeof mapHooks.renderFreeNotesLayer === 'function') mapHooks.renderFreeNotesLayer();
+        updateVoiriesKpis();
+        if (typeof voirieModal !== 'undefined' && voirieModal && voirieModal.classList.contains('open')) {
+          renderVoiriesModalTable();
+        }
+        syncGlobalUndoButton();
+        const rem = globalUndoState.stack.length;
+        showToast(`↶ Annulé : ${entry.label} (${rem} étape${rem > 1 ? 's' : ''} restante${rem > 1 ? 's' : ''})`);
+        return true;
+      } finally {
+        globalUndoState.isRestoring = false;
+      }
+    }
+
+    const _globalUndoBtnEl = document.getElementById('globalUndoBtn');
+    if (_globalUndoBtnEl) _globalUndoBtnEl.addEventListener('click', () => performGlobalUndo());
+
     function pushFreeNotesUndo() {
+      pushGlobalUndo('Zone texte');
       const snap = noteState.notes.map(n => ({ ...n }));
       noteState.undoStack.push(snap);
       if (noteState.undoStack.length > 40) noteState.undoStack.shift();
@@ -2759,6 +3172,7 @@
       const customIdx = voirieState.customVoiries.findIndex(v => v.indice === indice);
       const isOfficial = OFFICIAL_VOIRIES.some(v => v.indice === indice);
       if (customIdx === -1 && !isOfficial) return;
+      pushGlobalUndo(`Suppression voie ${indice}`);
 
       const existingGeom = voirieState.userGeoms[indice];
       const geomSnapshot = existingGeom
@@ -3234,6 +3648,7 @@
       const observation = VALID_OBSERVATIONS.includes(newVoirieObs.value) ? newVoirieObs.value : 'A CREER';
       const isVariable = /variable/i.test(empText) || /-/.test(empText);
 
+      pushGlobalUndo(`Création voie ${indice}`);
       voirieState.customVoiries.push({
         pa,
         indice,
@@ -3303,6 +3718,8 @@
     voirieModal.addEventListener('click', (e) => { if (e.target === voirieModal) voirieModal.classList.remove('open'); });
     document.addEventListener('keydown', (e) => {
       if (e.key !== 'Escape') return;
+      const _pdfM = document.getElementById('pdfExportModal');
+      if (_pdfM && _pdfM.classList.contains('open')) { _pdfM.classList.remove('open'); return; }
       if (voirieModal.classList.contains('open')) { voirieModal.classList.remove('open'); return; }
       if (legendModal.classList.contains('open')) { legendModal.classList.remove('open'); return; }
       mapHooks.cancelActiveMapModes();
@@ -4085,7 +4502,7 @@
           'voirieOpacitySlider', 'resetVoirieOpacityBtn',
           'labelFontSizeSlider', 'labelAngleSlider', 'labelAngleResetBtn', 'labelFontFamilySelect', 'labelTextColorInput', 'labelTextColorAutoBtn',
           'labelBgColorInput', 'labelBgColorAutoBtn', 'labelBgTransparentChk', 'resetAllLabelsBtn',
-          'toggleFreeNotesLayer', 'addFreeNoteBtn', 'undoFreeNoteBtn', 'clearAllFreeNotesBtn'
+          'toggleFreeNotesLayer', 'addFreeNoteBtn', 'undoFreeNoteBtn', 'clearAllFreeNotesBtn', 'openPdfExportBtn'
         ].forEach(id => {
           const el = document.getElementById(id);
           if (el) { el.disabled = true; el.title = 'Indisponible hors-ligne (Leaflet requis)'; }
@@ -4151,7 +4568,7 @@
         rnVisible: !isCompactMobile,
         opacityAS: 0.85,
         opacityRN: 0.85,
-        blendMultiply: true,
+        blendMultiply: false,
         gridVisible: false,
         measureActive: false,
         measureClosed: false,
@@ -4361,6 +4778,9 @@
             : `P${idx + 1} — Glisser pour déplacer · Clic droit : supprimer`;
           marker.bindTooltip(tipText, { direction: 'top', offset: [0, -8] });
 
+          marker.on('dragstart', () => {
+            pushGlobalUndo(`Déplacement sommet mesure P${idx + 1}`);
+          });
           marker.on('drag', (ev) => {
             state.measurePts[idx] = ev.target.getLatLng();
             updateMeasureGeometryAndReadout();
@@ -4376,6 +4796,7 @@
             suppressNextMapClick = true;
             setTimeout(() => { suppressNextMapClick = false; }, 120);
             if (idx === 0 && state.measurePts.length >= 3 && !state.measureClosed) {
+              pushGlobalUndo('Fermeture polygone mesure');
               state.measureClosed = true;
               renderMeasure();
               showToast('Polygone fermé — surface calculée en Lambert Z1');
@@ -4384,6 +4805,7 @@
           marker.on('contextmenu', (ev) => {
             L.DomEvent.stopPropagation(ev);
             L.DomEvent.preventDefault(ev);
+            pushGlobalUndo(`Suppression sommet mesure P${idx + 1}`);
             state.measurePts.splice(idx, 1);
             if (state.measurePts.length < 3) state.measureClosed = false;
             renderMeasure();
@@ -4461,24 +4883,32 @@
         });
       }
 
-      opacityASSlider.addEventListener('input', () => {
-        const pct = Number(opacityASSlider.value);
+      function applyOpacityASFromSlider() {
+        const pct = Math.max(0, Math.min(100, Math.round(Number(opacityASSlider.value) || 0)));
         state.opacityAS = pct / 100.0;
         opacityASVal.textContent = `${pct} %`;
         if (pct > 0 && !state.asVisible) { state.asVisible = true; toggleAS.checked = true; }
         globalOpacityBadge.textContent = `${Math.round((state.opacityAS + state.opacityRN) * 50)} %`;
         syncOpacityPresets();
         updatePAOverlays();
-      });
-      opacityRNSlider.addEventListener('input', () => {
-        const pct = Number(opacityRNSlider.value);
+      }
+      function applyOpacityRNFromSlider() {
+        const pct = Math.max(0, Math.min(100, Math.round(Number(opacityRNSlider.value) || 0)));
         state.opacityRN = pct / 100.0;
         opacityRNVal.textContent = `${pct} %`;
         if (pct > 0 && !state.rnVisible) { state.rnVisible = true; toggleRN.checked = true; }
         globalOpacityBadge.textContent = `${Math.round((state.opacityAS + state.opacityRN) * 50)} %`;
         syncOpacityPresets();
         updatePAOverlays();
-      });
+      }
+      opacityASSlider.value = String(Math.round(state.opacityAS * 100));
+      opacityRNSlider.value = String(Math.round(state.opacityRN * 100));
+      opacityASVal.textContent = `${Math.round(state.opacityAS * 100)} %`;
+      opacityRNVal.textContent = `${Math.round(state.opacityRN * 100)} %`;
+      opacityASSlider.addEventListener('input', applyOpacityASFromSlider);
+      opacityASSlider.addEventListener('change', applyOpacityASFromSlider);
+      opacityRNSlider.addEventListener('input', applyOpacityRNFromSlider);
+      opacityRNSlider.addEventListener('change', applyOpacityRNFromSlider);
 
       document.querySelectorAll('.op-preset').forEach(btn => {
         btn.addEventListener('click', () => {
@@ -4541,6 +4971,7 @@
 
       closePolyBtn.addEventListener('click', () => {
         if (state.measurePts.length < 3) return;
+        pushGlobalUndo(state.measureClosed ? 'Réouverture mesure' : 'Fermeture mesure');
         state.measureClosed = !state.measureClosed;
         renderMeasure();
         showToast(state.measureClosed ? 'Polygone fermé — surface affichée' : 'Polygone rouvert en ligne');
@@ -4548,12 +4979,14 @@
 
       undoMeasureBtn.addEventListener('click', () => {
         if (state.measurePts.length === 0) return;
+        pushGlobalUndo('Retrait point mesure');
         state.measurePts.pop();
         if (state.measurePts.length < 3) state.measureClosed = false;
         renderMeasure();
       });
 
       document.getElementById('clearMeasureBtn').addEventListener('click', () => {
+        if (state.measurePts.length > 0) pushGlobalUndo('Effacement mesure');
         state.measurePts = [];
         state.measureClosed = false;
         renderMeasure();
@@ -4583,6 +5016,7 @@
         if (v2State.pinModeActive) {
           const lam = latLngToLambert(e.latlng);
           const ind = voirieState.selectedId;
+          pushGlobalUndo(`Repère ${ind}`);
           v2State.pins[ind] = {
             indice: ind,
             pa: getVoirieMeta(ind).pa,
@@ -4607,6 +5041,7 @@
             showToast('Polygone fermé : glissez un sommet pour ajuster ou cliquez « Rouvrir »');
             return;
           }
+          pushGlobalUndo('Ajout point mesure');
           state.measurePts.push(e.latlng);
           renderMeasure();
         }
@@ -4687,6 +5122,7 @@
             L.DomEvent.stopPropagation(ev);
             suppressNextMapClick = true;
             setTimeout(() => { suppressNextMapClick = false; }, 120);
+            pushGlobalUndo(`Insertion sommet ${voirieState.selectedId}`);
             const rec = ensureVoirieEntry(voirieState.selectedId);
             rec.pts.splice(i + 1, 0, midPt);
             saveVoiriesToStorage();
@@ -4704,6 +5140,9 @@
             icon: L.divIcon({ className: '', html: '<div class="voirie-vertex"></div>', iconSize: [13, 13], iconAnchor: [6.5, 6.5] })
           });
           m.bindTooltip(`${entry.indice} — S${idx + 1} (Glisser : déplacer · Clic droit : supprimer)`, { direction: 'top', offset: [0, -8] });
+          m.on('dragstart', () => {
+            pushGlobalUndo(`Déplacement sommet ${voirieState.selectedId}`);
+          });
           m.on('drag', (ev) => {
             const lam = latLngToLambert(ev.target.getLatLng());
             const rec = ensureVoirieEntry(voirieState.selectedId);
@@ -4723,6 +5162,7 @@
           m.on('contextmenu', (ev) => {
             L.DomEvent.stopPropagation(ev);
             L.DomEvent.preventDefault(ev);
+            pushGlobalUndo(`Suppression sommet ${voirieState.selectedId}`);
             const rec = ensureVoirieEntry(voirieState.selectedId);
             rec.pts.splice(idx, 1);
             saveVoiriesToStorage();
@@ -4732,6 +5172,8 @@
           m.addTo(voirieEditMarkerGroup);
         });
       }
+
+      let printPaFilter = null; // null en usage normal ; 'as' ou 'rn' uniquement pendant window.print()
 
       function renderVoiriePinsLayer() {
         voiriePinsGroup.clearLayers();
@@ -4743,6 +5185,7 @@
           const p = v2State.pins[ind];
           const meta = findVoirieMetaExact(ind);
           if (!meta) return;
+          if (printPaFilter && meta.pa !== printPaFilter) return;
           const data = getVoirieData(ind);
           if (voirieState.visible && data && data.pts && data.pts.length >= 2) return;
           const ll = lambertPtToLatLng({ X: p.X, Y: p.Y });
@@ -4797,6 +5240,7 @@
           if (d.pts.length >= 2) {
             drawnCount += 1;
             if (!voirieState.visible) return;
+            if (printPaFilter && v.pa !== printPaFilter) return;
             const color = getObsColor(d.observation);
             const isSelected = voirieState.drawActive && voirieState.selectedId === d.indice;
             const axisLL = d.pts.map(lambertPtToLatLng);
@@ -4896,7 +5340,7 @@
 
               if (canInteractLbl) {
                 let wasDragged = false;
-                lblMarker.on('dragstart', () => { wasDragged = true; });
+                lblMarker.on('dragstart', () => { wasDragged = true; pushGlobalUndo(`Déplacement étiquette ${d.indice}`); });
                 lblMarker.on('dragend', (ev) => {
                   suppressNextMapClick = true;
                   setTimeout(() => { suppressNextMapClick = false; wasDragged = false; }, 140);
@@ -4935,6 +5379,7 @@
       }
 
       function addVoirieVertexFromMap(latlng) {
+        pushGlobalUndo(`Ajout sommet ${voirieState.selectedId}`);
         const lam = latLngToLambert(latlng);
         const rec = ensureVoirieEntry(voirieState.selectedId);
         rec.pts.push({ X: lam.X, Y: lam.Y });
@@ -5029,6 +5474,7 @@
       undoVoiriePtBtn.addEventListener('click', () => {
         const rec = ensureVoirieEntry(voirieState.selectedId);
         if (rec.pts.length > 0) {
+          pushGlobalUndo(`Retrait sommet ${voirieState.selectedId}`);
           rec.pts.pop();
           saveVoiriesToStorage();
           renderAllVoiries(true);
@@ -5037,6 +5483,7 @@
 
       clearVoirieDrawBtn.addEventListener('click', () => {
         const rec = ensureVoirieEntry(voirieState.selectedId);
+        if (rec.pts.length > 0) pushGlobalUndo(`Effacement tracé ${voirieState.selectedId}`);
         rec.pts = [];
         saveVoiriesToStorage();
         renderAllVoiries(true);
@@ -5082,6 +5529,7 @@
         voirieObsDrawSelect.addEventListener('change', () => {
           const val = voirieObsDrawSelect.value;
           if (!VALID_OBSERVATIONS.includes(val)) return;
+          pushGlobalUndo(`Observation ${voirieState.selectedId}`);
           const rec = ensureVoirieEntry(voirieState.selectedId);
           rec.observation = val;
           const cv = voirieState.customVoiries.find(x => x.indice === voirieState.selectedId);
@@ -5268,6 +5716,7 @@
         if (resetAllLabelsBtn.dataset.armed === '1') {
           resetAllLabelsBtn.dataset.armed = '0';
           resetAllLabelsBtn.textContent = 'Réinit. tout';
+          pushGlobalUndo('Réinitialisation toutes étiquettes');
           displayPrefs.labelGlobal = { fontSize: 10, fontFamily: 'default', textColor: '', bgColor: '', bgTransparent: false, angleDeg: 0 };
           displayPrefs.labelOverrides = {};
           closeLabelEditor();
@@ -5302,7 +5751,15 @@
       const lblEditAngleNum = document.getElementById('lblEditAngleNum');
       const lblEditAngleResetBtn = document.getElementById('lblEditAngleResetBtn');
 
+      let labelEditSnapSavedForInd = null;
+      function ensureLabelEditUndoSnapshot(ind) {
+        if (!ind || labelEditSnapSavedForInd === ind) return;
+        labelEditSnapSavedForInd = ind;
+        pushGlobalUndo(`Édition étiquette ${ind}`);
+      }
+      mapHooks.resetLabelEditSnap = () => { labelEditSnapSavedForInd = null; };
       function ensureLabelOverride(ind) {
+        ensureLabelEditUndoSnapshot(ind);
         if (!displayPrefs.labelOverrides[ind]) displayPrefs.labelOverrides[ind] = {};
         return displayPrefs.labelOverrides[ind];
       }
@@ -5327,6 +5784,7 @@
       }
 
       function openLabelEditor(indice) {
+        labelEditSnapSavedForInd = null;
         activeLabelEditorIndice = indice;
         syncLabelEditorFields();
         labelEditorPopover.classList.add('open');
@@ -5335,6 +5793,7 @@
 
       function closeLabelEditor() {
         if (!activeLabelEditorIndice) return;
+        labelEditSnapSavedForInd = null;
         activeLabelEditorIndice = null;
         labelEditorPopover.classList.remove('open');
         renderAllVoiries(false);
@@ -5392,6 +5851,7 @@
       });
       lblEditTextColorAutoBtn.addEventListener('click', () => {
         if (!activeLabelEditorIndice) return;
+        ensureLabelEditUndoSnapshot(activeLabelEditorIndice);
         if (displayPrefs.labelOverrides[activeLabelEditorIndice]) delete displayPrefs.labelOverrides[activeLabelEditorIndice].textColor;
         syncLabelEditorFields();
         saveDisplayPrefsToStorage();
@@ -5408,6 +5868,7 @@
       });
       lblEditBgColorAutoBtn.addEventListener('click', () => {
         if (!activeLabelEditorIndice) return;
+        ensureLabelEditUndoSnapshot(activeLabelEditorIndice);
         const ov = displayPrefs.labelOverrides[activeLabelEditorIndice];
         if (ov) { delete ov.bgColor; delete ov.bgTransparent; }
         syncLabelEditorFields();
@@ -5457,6 +5918,7 @@
       document.getElementById('lblEditResetBtn').addEventListener('click', () => {
         if (!activeLabelEditorIndice) return;
         const ind = activeLabelEditorIndice;
+        pushGlobalUndo(`Réinitialisation étiquette ${ind}`);
         delete displayPrefs.labelOverrides[ind];
         saveDisplayPrefsToStorage();
         syncLabelEditorFields();
@@ -5811,10 +6273,14 @@
       });
 
       document.addEventListener('keydown', (e) => {
+        if (document.body.classList.contains('auth-locked')) return;
         if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z' && !e.shiftKey) {
           const tag = (document.activeElement && document.activeElement.tagName || '').toUpperCase();
           if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
-          if (noteState.undoStack.length > 0) {
+          if (globalUndoState.stack.length > 0) {
+            e.preventDefault();
+            performGlobalUndo();
+          } else if (noteState.undoStack.length > 0) {
             e.preventDefault();
             undoLastFreeNoteAction();
           }
@@ -5852,6 +6318,1003 @@
       renderFreeNotesLayer();
       updateVoiriesKpis();
       syncModeButtons();
+
+      // Bind measure snapshot helpers for Global Undo (Ctrl+Z)
+      mapHooks.getMeasureSnapshot = () => ({
+        pts: state.measurePts.map(ll => ({ lat: ll.lat, lng: ll.lng })),
+        closed: Boolean(state.measureClosed)
+      });
+      mapHooks.restoreMeasureSnapshot = (snap) => {
+        const pts = (snap && Array.isArray(snap.pts)) ? snap.pts.map(p => L.latLng(p.lat, p.lng)) : [];
+        state.measurePts = pts;
+        state.measureClosed = Boolean(snap && snap.closed && pts.length >= 3);
+        renderMeasure();
+      };
+
+      // =======================================================================
+      // 10. EXPORT & IMPRESSION PDF HAUTE DEFINITION v2 (A0, A1, A2, A3, A4)
+      //     Choix fond de carte, choix calques/étiquettes, filtrage strict PA,
+      //     opacité exacte des voiries (0-100% / Défaut) & cartouche officiel
+      // =======================================================================
+      (function initPdfHdExporter() {
+        const pdfModal = document.getElementById('pdfExportModal');
+        const openBtn = document.getElementById('openPdfExportBtn');
+        const closeBtn = document.getElementById('closePdfExportModalBtn');
+        const scopeSel = document.getElementById('pdfScopeSelect');
+        const basemapSel = document.getElementById('pdfBasemapSelect');
+        const paBgModeSel = document.getElementById('pdfPaBgModeSelect');
+        const paperSel = document.getElementById('pdfPaperSelect');
+        const orientSel = document.getElementById('pdfOrientSelect');
+        const chkVoiries = document.getElementById('pdfLayerVoiriesChk');
+        const chkLabels = document.getElementById('pdfLayerLabelsChk');
+        const chkIndexOnly = document.getElementById('pdfLayerIndexOnlyChk');
+        const chkPins = document.getElementById('pdfLayerPinsChk');
+        const chkNotes = document.getElementById('pdfLayerNotesChk');
+        const chkGrid = document.getElementById('pdfLayerGridChk');
+        const chkMeasure = document.getElementById('pdfLayerMeasureChk');
+        const cartChk = document.getElementById('pdfIncludeCartoucheChk');
+        const dimsBadge = document.getElementById('pdfDimsBadge');
+        const liveSummary = document.getElementById('pdfLiveSummary');
+        const progWrap = document.getElementById('pdfProgressWrap');
+        const progText = document.getElementById('pdfProgressText');
+        const progPct = document.getElementById('pdfProgressPct');
+        const progFill = document.getElementById('pdfProgressFill');
+        const genBtn = document.getElementById('generatePdfHdBtn');
+        const printBtn = document.getElementById('nativePrintPdfBtn');
+
+        if (!pdfModal || !openBtn) return;
+
+        const PAPER_MM = {
+          A0: { w: 1189, h: 841, maxPx: 7200 },
+          A1: { w: 841,  h: 594, maxPx: 6400 },
+          A2: { w: 594,  h: 420, maxPx: 5400 },
+          A3: { w: 420,  h: 297, maxPx: 4400 },
+          A4: { w: 297,  h: 210, maxPx: 3200 }
+        };
+        const MM_TO_PT = 72 / 25.4;
+        const MERC_R = 6378137.0;
+
+        function lonToMercX(lon) { return lon * Math.PI / 180 * MERC_R; }
+        function latToMercY(lat) {
+          const rad = Math.max(-85.05112878, Math.min(85.05112878, lat)) * Math.PI / 180;
+          return Math.log(Math.tan(Math.PI / 4 + rad / 2)) * MERC_R;
+        }
+        function mercXToLon(x) { return (x / MERC_R) * 180 / Math.PI; }
+        function mercYToLat(y) { return (2 * Math.atan(Math.exp(y / MERC_R)) - Math.PI / 2) * 180 / Math.PI; }
+
+        function getEffectivePaFilter(scope) {
+          if (scope === 'as') return 'as';
+          if (scope === 'rn') return 'rn';
+          if (scope === 'view') {
+            if (state.asVisible && !state.rnVisible) return 'as';
+            if (!state.asVisible && state.rnVisible) return 'rn';
+          }
+          return null;
+        }
+
+        function getPaperDimsMm() {
+          const base = PAPER_MM[paperSel.value] || PAPER_MM.A3;
+          const isPort = orientSel.value === 'portrait';
+          return {
+            code: paperSel.value,
+            wMm: isPort ? base.h : base.w,
+            hMm: isPort ? base.w : base.h,
+            maxPx: isCompactMobile ? Math.min(3600, base.maxPx) : base.maxPx
+          };
+        }
+
+        // Exact screen-matching opacity calculation for voiries (displayPrefs.traceOpacity is null or 0..100)
+        function computePdfVoirieOpacities() {
+          const isDef = displayPrefs.traceOpacity === null || !Number.isFinite(displayPrefs.traceOpacity);
+          const rawPct = isDef ? null : Math.max(0, Math.min(100, Number(displayPrefs.traceOpacity)));
+          const opFactor = isDef ? null : (rawPct / 100);
+          return {
+            isDef,
+            label: isDef ? 'Défaut (24 %)' : `${rawPct} %`,
+            corridorFillOp: isDef ? 0.24 : opFactor,
+            corridorStrokeOp: isDef ? 1.0 : (opFactor === 0 ? 0 : Math.min(1, 0.2 + 0.8 * opFactor)),
+            axisStrokeOp: isDef ? 1.0 : (opFactor === 0 ? 0 : Math.min(1, 0.25 + 0.75 * opFactor))
+          };
+        }
+
+        function setProgress(pct, msg) {
+          progWrap.classList.add('visible');
+          const p = Math.max(0, Math.min(100, Math.round(pct)));
+          progFill.style.width = `${p}%`;
+          progPct.textContent = `${p} %`;
+          progText.textContent = msg;
+        }
+
+        function getLivePaOpacity(paKey) {
+          const raw = paKey === 'as' ? state.opacityAS : state.opacityRN;
+          const v = Number.isFinite(raw) ? raw : 0.85;
+          return Math.max(0, Math.min(1, v));
+        }
+
+        function updatePdfModalPreviewInfo() {
+          const d = getPaperDimsMm();
+          dimsBadge.textContent = `${d.wMm} × ${d.hMm} mm (${orientSel.value === 'portrait' ? 'Portrait' : 'Paysage'})`;
+          const scope = scopeSel.value;
+          const paFilter = getEffectivePaFilter(scope);
+          const filteredDrawn = getAllVoiries().filter(v => (!paFilter || v.pa === paFilter) && getVoirieData(v.indice).pts.length >= 2).length;
+          const filteredPins = Object.keys(v2State.pins).filter(k => {
+            const m = findVoirieMetaExact(k);
+            return Boolean(m && (!paFilter || m.pa === paFilter));
+          }).length;
+          const opInfo = computePdfVoirieOpacities();
+          const opASPct = Math.round(getLivePaOpacity('as') * 100);
+          const opRNPct = Math.round(getLivePaOpacity('rn') * 100);
+          const wantTransparentPaBg = Boolean(paBgModeSel && paBgModeSel.value === 'transparent');
+          const blendLbl = (basemapSel.value === 'none')
+            ? 'Fond blanc'
+            : (wantTransparentPaBg ? 'Fond blanc transparent' : 'Fond blanc (normal)');
+          let paOpNote = '';
+          if (scope === 'as') {
+            paOpNote = `PA Aïn Sebaâ <strong>${opASPct} %</strong> (${blendLbl})`;
+          } else if (scope === 'rn') {
+            paOpNote = `PA Roches Noires <strong>${opRNPct} %</strong> (${blendLbl})`;
+          } else if (scope === 'view') {
+            const asTxt = state.asVisible ? `${opASPct} %` : 'masqué';
+            const rnTxt = state.rnVisible ? `${opRNPct} %` : 'masqué';
+            paOpNote = `AS <strong>${asTxt}</strong> · RN <strong>${rnTxt}</strong> (${blendLbl})`;
+          } else {
+            paOpNote = `AS <strong>${opASPct} %</strong> · RN <strong>${opRNPct} %</strong> (${blendLbl})`;
+          }
+          const filterNote = paFilter === 'as'
+            ? 'Voiries Roches Noires masquées'
+            : (paFilter === 'rn' ? 'Voiries Aïn Sebaâ masquées' : 'Voiries des 2 PA incluses');
+          liveSummary.innerHTML =
+            `<strong>Aperçu de l'impression :</strong> ${filterNote}<br/>` +
+            `• Calques PA : ${paOpNote}<br/>` +
+            `• Voiries incluses : <strong>${chkVoiries.checked ? filteredDrawn : 0}</strong> (opacité tracés : <strong>${opInfo.label}</strong>) · ` +
+            `Repères : <strong>${chkPins.checked ? filteredPins : 0}</strong> · ` +
+            `Notes : <strong>${chkNotes.checked ? noteState.notes.length : 0}</strong>`;
+        }
+
+        openBtn.addEventListener('click', () => {
+          // Sync modal controls with current live map state
+          if (state.asVisible && !state.rnVisible) scopeSel.value = 'as';
+          else if (!state.asVisible && state.rnVisible) scopeSel.value = 'rn';
+          else scopeSel.value = 'both';
+          basemapSel.value = basemaps[currentBasemap] ? currentBasemap : 'gsat';
+          if (paBgModeSel) paBgModeSel.value = state.blendMultiply ? 'transparent' : 'white';
+          chkVoiries.checked = Boolean(voirieState.visible);
+          chkLabels.checked = Boolean(voirieState.showLabels);
+          chkIndexOnly.checked = Boolean(voirieState.labelIndexOnly);
+          chkPins.checked = Boolean(v2State.showPins);
+          chkNotes.checked = Boolean(noteState.visible);
+          chkGrid.checked = Boolean(state.gridVisible);
+          chkMeasure.checked = Boolean(state.measurePts && state.measurePts.length >= 2);
+          progWrap.classList.remove('visible');
+          updatePdfModalPreviewInfo();
+          pdfModal.classList.add('open');
+        });
+        closeBtn.addEventListener('click', () => pdfModal.classList.remove('open'));
+        pdfModal.addEventListener('click', (e) => { if (e.target === pdfModal) pdfModal.classList.remove('open'); });
+        [scopeSel, basemapSel, paBgModeSel, paperSel, orientSel, chkVoiries, chkLabels, chkIndexOnly, chkPins, chkNotes, chkGrid, chkMeasure]
+          .filter(Boolean)
+          .forEach(el => el.addEventListener('change', updatePdfModalPreviewInfo));
+
+        // WinAnsi encoding for PDF Type1 Helvetica (supports all French accents, °, ², ·, —)
+        const WINANSI_MAP = {
+          0x20AC: 0x80, 0x201A: 0x82, 0x0192: 0x83, 0x201E: 0x84, 0x2026: 0x85,
+          0x2020: 0x86, 0x2021: 0x87, 0x02C6: 0x88, 0x2030: 0x89, 0x0160: 0x8A,
+          0x2039: 0x8B, 0x0152: 0x8C, 0x017D: 0x8E, 0x2018: 0x91, 0x2019: 0x92,
+          0x201C: 0x93, 0x201D: 0x94, 0x2022: 0x95, 0x2013: 0x96, 0x2014: 0x97,
+          0x02DC: 0x98, 0x2122: 0x99, 0x0161: 0x9A, 0x203A: 0x9B, 0x0153: 0x9C,
+          0x017E: 0x9E, 0x0178: 0x9F
+        };
+        function pdfStr(str) {
+          const s = String(str == null ? '' : str);
+          let out = '(';
+          for (let i = 0; i < s.length; i++) {
+            const cp = s.charCodeAt(i);
+            let b = cp;
+            if (cp > 0xFF) b = WINANSI_MAP[cp] || 0x3F;
+            if (b === 0x28 || b === 0x29 || b === 0x5C) {
+              out += '\\' + String.fromCharCode(b);
+            } else if (b >= 0x20 && b <= 0x7E) {
+              out += String.fromCharCode(b);
+            } else if (b >= 0x80 && b <= 0xFF) {
+              out += '\\' + b.toString(8).padStart(3, '0');
+            } else {
+              out += ' ';
+            }
+          }
+          return out + ')';
+        }
+
+        function hexToRgb01(hex, fallback) {
+          const fb = fallback || [0.1, 0.1, 0.1];
+          if (!hex || typeof hex !== 'string') return fb;
+          const m = hex.trim().match(/^#([0-9a-f]{3}|[0-9a-f]{6})$/i);
+          if (!m) return fb;
+          let h = m[1];
+          if (h.length === 3) h = h[0] + h[0] + h[1] + h[1] + h[2] + h[2];
+          return [
+            parseInt(h.slice(0, 2), 16) / 255,
+            parseInt(h.slice(2, 4), 16) / 255,
+            parseInt(h.slice(4, 6), 16) / 255
+          ];
+        }
+        function fmtPt(v) { return Number.isFinite(v) ? v.toFixed(2) : '0.00'; }
+        function fmtCol(rgb) { return `${rgb[0].toFixed(3)} ${rgb[1].toFixed(3)} ${rgb[2].toFixed(3)}`; }
+
+        function loadImgSafe(src, crossOrigin, timeoutMs) {
+          return new Promise((resolve) => {
+            const img = new Image();
+            let done = false;
+            const finish = (res) => { if (!done) { done = true; resolve(res); } };
+            const t = setTimeout(() => finish(null), timeoutMs || 8000);
+            if (crossOrigin) img.crossOrigin = 'anonymous';
+            img.onload = () => { clearTimeout(t); finish(img); };
+            img.onerror = () => { clearTimeout(t); finish(null); };
+            img.src = src;
+          });
+        }
+
+        function getBasemapTileUrl(bmKey, z, tx, ty) {
+          const sub = (tx + ty) & 3;
+          if (bmKey === 'gsat') return `https://mt${sub}.google.com/vt/lyrs=s&x=${tx}&y=${ty}&z=${z}`;
+          if (bmKey === 'ghyb') return `https://mt${sub}.google.com/vt/lyrs=y&x=${tx}&y=${ty}&z=${z}`;
+          if (bmKey === 'gmap') return `https://mt${sub}.google.com/vt/lyrs=m&x=${tx}&y=${ty}&z=${z}`;
+          if (bmKey === 'esri') return `https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/${z}/${ty}/${tx}`;
+          return null;
+        }
+
+        function buildPdf14Binary(pageW, pageH, jpegBytes, imgW, imgH, contentStreamStr, alphaStates) {
+          const enc = new TextEncoder();
+          const parts = [];
+          let byteLen = 0;
+          function pushStr(s) {
+            const b = enc.encode(s);
+            parts.push(b);
+            byteLen += b.length;
+          }
+          function pushBytes(u8) {
+            parts.push(u8);
+            byteLen += u8.length;
+          }
+
+          const offsets = [0];
+          pushStr('%PDF-1.4\n');
+          pushBytes(new Uint8Array([0x25, 0xE2, 0xE3, 0xCF, 0xD3, 0x0A]));
+
+          offsets.push(byteLen);
+          pushStr('1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n');
+
+          offsets.push(byteLen);
+          pushStr('2 0 obj\n<< /Type /Pages /Kids [3 0 R] /Count 1 >>\nendobj\n');
+
+          const gsEntries = Object.keys(alphaStates).map(k => {
+            const st = alphaStates[k];
+            const ca = typeof st === 'object' ? st.ca : st;
+            const CA = typeof st === 'object' ? st.CA : st;
+            return `/${k} << /Type /ExtGState /ca ${ca.toFixed(3)} /CA ${CA.toFixed(3)} >>`;
+          }).join(' ');
+
+          offsets.push(byteLen);
+          pushStr(
+            `3 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${fmtPt(pageW)} ${fmtPt(pageH)}] ` +
+            `/Resources << /Font << /F1 4 0 R /F2 5 0 R >> /XObject << /Im0 6 0 R >> /ExtGState << ${gsEntries} >> >> ` +
+            `/Contents 7 0 R >>\nendobj\n`
+          );
+
+          offsets.push(byteLen);
+          pushStr('4 0 obj\n<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>\nendobj\n');
+
+          offsets.push(byteLen);
+          pushStr('5 0 obj\n<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>\nendobj\n');
+
+          offsets.push(byteLen);
+          pushStr(
+            `6 0 obj\n<< /Type /XObject /Subtype /Image /Width ${imgW} /Height ${imgH} ` +
+            `/ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${jpegBytes.length} >>\nstream\n`
+          );
+          pushBytes(jpegBytes);
+          pushStr('\nendstream\nendobj\n');
+
+          const streamBytes = enc.encode(contentStreamStr);
+          offsets.push(byteLen);
+          pushStr(`7 0 obj\n<< /Length ${streamBytes.length} >>\nstream\n`);
+          pushBytes(streamBytes);
+          pushStr('\nendstream\nendobj\n');
+
+          const xrefPos = byteLen;
+          pushStr(`xref\n0 ${offsets.length}\n`);
+          pushStr('0000000000 65535 f \n');
+          for (let i = 1; i < offsets.length; i++) {
+            pushStr(String(offsets[i]).padStart(10, '0') + ' 00000 n \n');
+          }
+          pushStr(`trailer\n<< /Size ${offsets.length} /Root 1 0 R >>\nstartxref\n${xrefPos}\n%%EOF`);
+
+          const out = new Uint8Array(byteLen);
+          let pos = 0;
+          for (let i = 0; i < parts.length; i++) {
+            out.set(parts[i], pos);
+            pos += parts[i].length;
+          }
+          return out;
+        }
+
+        async function generateHighDefPdf() {
+          genBtn.disabled = true;
+          printBtn.disabled = true;
+          try {
+            const paper = getPaperDimsMm();
+            const pageW = paper.wMm * MM_TO_PT;
+            const pageH = paper.hMm * MM_TO_PT;
+            const uiScale = Math.max(0.95, Math.min(2.4, Math.sqrt((pageW * pageH) / (841.89 * 595.28))));
+            const margin = 14 * uiScale;
+            const includeCartouche = cartChk.checked;
+            const cartoucheH = includeCartouche ? 56 * uiScale : 0;
+
+            const mapX = margin;
+            const mapY = margin + cartoucheH + (includeCartouche ? 6 * uiScale : 0);
+            const mapW = pageW - 2 * margin;
+            const mapH = pageH - mapY - margin;
+
+            // 1. Determine selected scope, PA layers & strict voirie filter
+            const scope = scopeSel.value;
+            const paFilter = getEffectivePaFilter(scope);
+            let rawBounds;
+            let drawAS = false, drawRN = false;
+            let scopeTitle = '';
+            if (scope === 'as') {
+              rawBounds = PA_CONFIG.as.bounds;
+              drawAS = true;
+              scopeTitle = "Plan d'Aménagement d'Aïn Sebaâ (AUC 02/2026)";
+            } else if (scope === 'rn') {
+              rawBounds = PA_CONFIG.rn.bounds;
+              drawRN = true;
+              scopeTitle = "Plan d'Aménagement de Roches Noires (AUC 03/2026)";
+            } else if (scope === 'view') {
+              const mb = map.getBounds();
+              rawBounds = { west: mb.getWest(), east: mb.getEast(), south: mb.getSouth(), north: mb.getNorth() };
+              drawAS = state.asVisible;
+              drawRN = state.rnVisible;
+              if (drawAS && !drawRN) scopeTitle = "Plan d'Aménagement d'Aïn Sebaâ (AUC 02/2026)";
+              else if (!drawAS && drawRN) scopeTitle = "Plan d'Aménagement de Roches Noires (AUC 03/2026)";
+              else scopeTitle = "Plans d'Aménagement d'Aïn Sebaâ & Roches Noires (AUC 02 & 03/2026)";
+            } else {
+              rawBounds = COMBINED_BOUNDS;
+              drawAS = true;
+              drawRN = true;
+              scopeTitle = "Plans d'Aménagement d'Aïn Sebaâ & Roches Noires (AUC 02 & 03/2026)";
+            }
+
+            let x0 = lonToMercX(rawBounds.west), x1 = lonToMercX(rawBounds.east);
+            let y0 = latToMercY(rawBounds.south), y1 = latToMercY(rawBounds.north);
+            const padFrac = scope === 'view' ? 0.0 : 0.02;
+            const dx0 = (x1 - x0) * padFrac, dy0 = (y1 - y0) * padFrac;
+            x0 -= dx0; x1 += dx0; y0 -= dy0; y1 += dy0;
+
+            const mapAspect = mapW / mapH;
+            const geoAspect = (x1 - x0) / (y1 - y0);
+            if (geoAspect > mapAspect) {
+              const targetH = (x1 - x0) / mapAspect;
+              const midY = (y0 + y1) * 0.5;
+              y0 = midY - targetH * 0.5;
+              y1 = midY + targetH * 0.5;
+            } else {
+              const targetW = (y1 - y0) * mapAspect;
+              const midX = (x0 + x1) * 0.5;
+              x0 = midX - targetW * 0.5;
+              x1 = midX + targetW * 0.5;
+            }
+
+            let cvsW, cvsH;
+            if (mapW >= mapH) {
+              cvsW = paper.maxPx;
+              cvsH = Math.max(400, Math.round(paper.maxPx * (mapH / mapW)));
+            } else {
+              cvsH = paper.maxPx;
+              cvsW = Math.max(400, Math.round(paper.maxPx * (mapW / mapH)));
+            }
+
+            setProgress(8, `Initialisation canevas HD (${cvsW} × ${cvsH} px)...`);
+            const canvas = document.createElement('canvas');
+            canvas.width = cvsW;
+            canvas.height = cvsH;
+            const ctx = canvas.getContext('2d');
+            ctx.fillStyle = '#ffffff';
+            ctx.fillRect(0, 0, cvsW, cvsH);
+
+            const mercToCvsX = (mx) => ((mx - x0) / (x1 - x0)) * cvsW;
+            const mercToCvsY = (my) => ((y1 - my) / (y1 - y0)) * cvsH;
+
+            // 2. Render chosen basemap (with clean Esri fallback if Google blocks CORS)
+            let satTilesLoaded = 0;
+            let chosenBm = basemapSel.value;
+            let fellBackToEsri = false;
+            if (chosenBm && chosenBm !== 'none') {
+              const worldCircum = 2 * Math.PI * MERC_R;
+              let z = Math.ceil(Math.log2((cvsW * worldCircum) / (256 * (x1 - x0))));
+              z = Math.max(13, Math.min(18, z));
+              const calcTileRange = (zoom) => {
+                const n = Math.pow(2, zoom);
+                const lon2tx = (lon) => Math.floor(((lon + 180) / 360) * n);
+                const lat2ty = (lat) => {
+                  const r = lat * Math.PI / 180;
+                  return Math.floor((1 - Math.log(Math.tan(r) + 1 / Math.cos(r)) / Math.PI) / 2 * n);
+                };
+                const txMin = Math.max(0, lon2tx(mercXToLon(x0)));
+                const txMax = Math.min(n - 1, lon2tx(mercXToLon(x1)));
+                const tyMin = Math.max(0, lat2ty(mercYToLat(y1)));
+                const tyMax = Math.min(n - 1, lat2ty(mercYToLat(y0)));
+                return { n, txMin, txMax, tyMin, tyMax, count: (txMax - txMin + 1) * (tyMax - tyMin + 1) };
+              };
+              let tr = calcTileRange(z);
+              while (tr.count > 160 && z > 13) { z--; tr = calcTileRange(z); }
+
+              // Probe 1 tile if Google basemap selected, to detect CORS block immediately without wasting time
+              let effectiveBm = chosenBm;
+              if (chosenBm !== 'esri') {
+                setProgress(12, 'Vérification compatibilité CORS du fond sélectionné...');
+                const probeUrl = getBasemapTileUrl(chosenBm, z, tr.txMin, tr.tyMin);
+                const probeImg = await loadImgSafe(probeUrl, true, 4000);
+                if (!probeImg) {
+                  effectiveBm = 'esri';
+                  fellBackToEsri = true;
+                }
+              }
+
+              const tileJobs = [];
+              for (let tx = tr.txMin; tx <= tr.txMax; tx++) {
+                for (let ty = tr.tyMin; ty <= tr.tyMax; ty++) {
+                  tileJobs.push({ z, tx, ty });
+                }
+              }
+              setProgress(15, `Téléchargement fond ${effectiveBm.toUpperCase()} HD (zoom ${z}, ${tileJobs.length} tuiles)...`);
+              const BATCH = 12;
+              for (let i = 0; i < tileJobs.length; i += BATCH) {
+                const slice = tileJobs.slice(i, i + BATCH);
+                const imgs = await Promise.all(slice.map(t =>
+                  loadImgSafe(getBasemapTileUrl(effectiveBm, t.z, t.tx, t.ty), true, 8000)
+                ));
+                imgs.forEach((img, idx) => {
+                  if (!img) return;
+                  satTilesLoaded++;
+                  const t = slice[idx];
+                  const n = Math.pow(2, t.z);
+                  const wLon = (t.tx / n) * 360 - 180;
+                  const eLon = ((t.tx + 1) / n) * 360 - 180;
+                  const nLat = Math.atan(Math.sinh(Math.PI * (1 - 2 * t.ty / n))) * 180 / Math.PI;
+                  const sLat = Math.atan(Math.sinh(Math.PI * (1 - 2 * (t.ty + 1) / n))) * 180 / Math.PI;
+                  const px0 = mercToCvsX(lonToMercX(wLon));
+                  const px1 = mercToCvsX(lonToMercX(eLon));
+                  const py0 = mercToCvsY(latToMercY(nLat));
+                  const py1 = mercToCvsY(latToMercY(sLat));
+                  ctx.drawImage(img, px0, py0, (px1 - px0) + 0.6, (py1 - py0) + 0.6);
+                });
+                setProgress(15 + (i / Math.max(1, tileJobs.length)) * 35, `Fond carte : ${Math.min(tileJobs.length, i + BATCH)} / ${tileJobs.length} tuiles...`);
+              }
+            }
+
+            // 3. Composite full-resolution embedded PA WebP tiles with EXACT isolated paPane fidelity
+            //    Reproduces CSS .leaflet-paPane-pane 1:1:
+            //    (a) each PA's 4 tiles are stitched at alpha=1.0 on a cropped offscreen buffer (zero tile-seam double-alpha)
+            //    (b) active PAs composite inside an isolated paPane buffer with source-over at their exact opacityAS/opacityRN
+            //    (c) the isolated paPane blends ONCE onto the basemap with multiply (Fond blanc transparent) or source-over (Fond normal)
+            setProgress(55, 'Composition des tuiles PA pleine résolution...');
+            const paList = [];
+            if (drawAS) {
+              const opAS = getLivePaOpacity('as');
+              if (opAS > 0.001) paList.push({ key: 'as', opacity: opAS });
+            }
+            if (drawRN) {
+              const opRN = getLivePaOpacity('rn');
+              if (opRN > 0.001) paList.push({ key: 'rn', opacity: opRN });
+            }
+
+            const wantTransparentPaBg = Boolean(paBgModeSel && paBgModeSel.value === 'transparent');
+            const paBlendOp = (satTilesLoaded > 0 && wantTransparentPaBg) ? 'multiply' : 'source-over';
+            if (paList.length === 1) {
+              const pa = paList[0];
+              const b = PA_CONFIG[pa.key].bounds;
+              const bx0 = Math.max(0, Math.floor(mercToCvsX(lonToMercX(b.west))) - 2);
+              const bx1 = Math.min(cvsW, Math.ceil(mercToCvsX(lonToMercX(b.east))) + 2);
+              const by0 = Math.max(0, Math.floor(mercToCvsY(latToMercY(b.north))) - 2);
+              const by1 = Math.min(cvsH, Math.ceil(mercToCvsY(latToMercY(b.south))) + 2);
+              const bw = bx1 - bx0, bh = by1 - by0;
+              if (bw > 0 && bh > 0) {
+                const singleCvs = document.createElement('canvas');
+                singleCvs.width = bw;
+                singleCvs.height = bh;
+                const sctx = singleCvs.getContext('2d');
+                sctx.imageSmoothingEnabled = true;
+                sctx.imageSmoothingQuality = 'high';
+                const tiles = PA_CONFIG[pa.key].tiles;
+                for (let ti = 0; ti < tiles.length; ti++) {
+                  const t = tiles[ti];
+                  const img = await loadImgSafe(t.src, false, 15000);
+                  if (!img) continue;
+                  const tb = getTileBounds(pa.key, t.r, t.c);
+                  const px0 = mercToCvsX(lonToMercX(tb[0][1])) - bx0;
+                  const px1 = mercToCvsX(lonToMercX(tb[1][1])) - bx0;
+                  const py0 = mercToCvsY(latToMercY(tb[1][0])) - by0;
+                  const py1 = mercToCvsY(latToMercY(tb[0][0])) - by0;
+                  sctx.drawImage(img, px0, py0, (px1 - px0) + 0.5, (py1 - py0) + 0.5);
+                }
+                ctx.save();
+                ctx.globalCompositeOperation = paBlendOp;
+                ctx.globalAlpha = pa.opacity;
+                ctx.drawImage(singleCvs, bx0, by0);
+                ctx.restore();
+                singleCvs.width = 0;
+                singleCvs.height = 0;
+              }
+            } else if (paList.length > 1) {
+              const paPaneCvs = document.createElement('canvas');
+              paPaneCvs.width = cvsW;
+              paPaneCvs.height = cvsH;
+              const pctx = paPaneCvs.getContext('2d');
+              pctx.imageSmoothingEnabled = true;
+              pctx.imageSmoothingQuality = 'high';
+
+              for (let pIdx = 0; pIdx < paList.length; pIdx++) {
+                const pa = paList[pIdx];
+                const b = PA_CONFIG[pa.key].bounds;
+                const bx0 = Math.max(0, Math.floor(mercToCvsX(lonToMercX(b.west))) - 2);
+                const bx1 = Math.min(cvsW, Math.ceil(mercToCvsX(lonToMercX(b.east))) + 2);
+                const by0 = Math.max(0, Math.floor(mercToCvsY(latToMercY(b.north))) - 2);
+                const by1 = Math.min(cvsH, Math.ceil(mercToCvsY(latToMercY(b.south))) + 2);
+                const bw = bx1 - bx0, bh = by1 - by0;
+                if (bw <= 0 || bh <= 0) continue;
+
+                const singleCvs = document.createElement('canvas');
+                singleCvs.width = bw;
+                singleCvs.height = bh;
+                const sctx = singleCvs.getContext('2d');
+                sctx.imageSmoothingEnabled = true;
+                sctx.imageSmoothingQuality = 'high';
+                const tiles = PA_CONFIG[pa.key].tiles;
+                for (let ti = 0; ti < tiles.length; ti++) {
+                  const t = tiles[ti];
+                  const img = await loadImgSafe(t.src, false, 15000);
+                  if (!img) continue;
+                  const tb = getTileBounds(pa.key, t.r, t.c);
+                  const px0 = mercToCvsX(lonToMercX(tb[0][1])) - bx0;
+                  const px1 = mercToCvsX(lonToMercX(tb[1][1])) - bx0;
+                  const py0 = mercToCvsY(latToMercY(tb[1][0])) - by0;
+                  const py1 = mercToCvsY(latToMercY(tb[0][0])) - by0;
+                  sctx.drawImage(img, px0, py0, (px1 - px0) + 0.5, (py1 - py0) + 0.5);
+                }
+                pctx.save();
+                pctx.globalCompositeOperation = 'source-over';
+                pctx.globalAlpha = pa.opacity;
+                pctx.drawImage(singleCvs, bx0, by0);
+                pctx.restore();
+                singleCvs.width = 0;
+                singleCvs.height = 0;
+              }
+
+              ctx.save();
+              ctx.globalCompositeOperation = paBlendOp;
+              ctx.globalAlpha = 1.0;
+              ctx.drawImage(paPaneCvs, 0, 0);
+              ctx.restore();
+              paPaneCvs.width = 0;
+              paPaneCvs.height = 0;
+            }
+
+            setProgress(74, 'Compression image HD (JPEG 93 %)...');
+            const jpegBlob = await new Promise(res => canvas.toBlob(res, 'image/jpeg', 0.93));
+            const jpegBytes = new Uint8Array(await jpegBlob.arrayBuffer());
+
+            // 4. Build 100% VECTOR PDF content stream with EXACT voirie opacity & PA filtering
+            setProgress(84, 'Génération des calques vectoriels (voiries, étiquettes, grille, cartouche)...');
+            const llToPdfX = (lon) => mapX + ((lonToMercX(lon) - x0) / (x1 - x0)) * mapW;
+            const llToPdfY = (lat) => mapY + ((latToMercY(lat) - y0) / (y1 - y0)) * mapH;
+            const lamToPdf = (pt) => {
+              const ll = lambertZ1ToWgs84(pt.X, pt.Y);
+              return [llToPdfX(ll[1]), llToPdfY(ll[0])];
+            };
+
+            const vOp = computePdfVoirieOpacities();
+            const alphaStates = {
+              GS1: { ca: 1.0, CA: 1.0 },
+              GSCorrFill: { ca: vOp.corridorFillOp, CA: vOp.corridorFillOp },
+              GSCorrStroke: { ca: vOp.corridorStrokeOp, CA: vOp.corridorStrokeOp },
+              GSAxis: { ca: vOp.axisStrokeOp, CA: vOp.axisStrokeOp },
+              GSGrid: { ca: 0.72, CA: 0.72 },
+              GSPill: { ca: 0.90, CA: 0.90 }
+            };
+
+            const ops = [];
+            // Draw raster map image
+            ops.push('q');
+            ops.push(`${fmtPt(mapW)} 0 0 ${fmtPt(mapH)} ${fmtPt(mapX)} ${fmtPt(mapY)} cm`);
+            ops.push('/Im0 Do');
+            ops.push('Q');
+
+            // Clip all vector map overlays to map frame
+            ops.push('q');
+            ops.push(`${fmtPt(mapX)} ${fmtPt(mapY)} ${fmtPt(mapW)} ${fmtPt(mapH)} re W n`);
+
+            // 4a. Lambert Zone 1 500 m Grid (vector, controlled by checkbox)
+            if (chkGrid.checked) {
+              ops.push('q /GSGrid gs 0.980 0.800 0.082 RG ' + fmtPt(0.75 * uiScale) + ' w [4 4] 0 d');
+              for (let X = 295000; X <= 304500; X += 500) {
+                for (let Y = 331500; Y <= 339000; Y += 500) {
+                  const p = lamToPdf({ X, Y });
+                  ops.push(`${fmtPt(p[0])} ${fmtPt(p[1])} ${Y === 331500 ? 'm' : 'l'}`);
+                }
+                ops.push('S');
+              }
+              for (let Y = 331500; Y <= 339000; Y += 500) {
+                for (let X = 295000; X <= 304500; X += 500) {
+                  const p = lamToPdf({ X, Y });
+                  ops.push(`${fmtPt(p[0])} ${fmtPt(p[1])} ${X === 295000 ? 'm' : 'l'}`);
+                }
+                ops.push('S');
+              }
+              ops.push('Q');
+              const gFs = 6.2 * uiScale;
+              ops.push('q /GS1 gs');
+              for (let X = 295000; X <= 304500; X += 500) {
+                const topPt = lamToPdf({ X, Y: 339000 });
+                if (topPt[0] > mapX + 18 && topPt[0] < mapX + mapW - 18) {
+                  const ty = Math.min(mapY + mapH - gFs - 3, Math.max(mapY + 6, topPt[1] - gFs));
+                  ops.push(`0.06 0.09 0.16 rg ${fmtPt(topPt[0] - 18 * uiScale)} ${fmtPt(ty - 1.5)} ${fmtPt(36 * uiScale)} ${fmtPt(gFs + 3)} re f`);
+                  ops.push(`BT /F2 ${fmtPt(gFs)} Tf 0.98 0.80 0.08 rg ${fmtPt(topPt[0] - 15 * uiScale)} ${fmtPt(ty + 0.5)} Td ${pdfStr('X=' + X)} Tj ET`);
+                }
+              }
+              for (let Y = 331500; Y <= 339000; Y += 500) {
+                const leftPt = lamToPdf({ X: 295000, Y });
+                if (leftPt[1] > mapY + 12 && leftPt[1] < mapY + mapH - 12) {
+                  const lx = Math.max(mapX + 4, Math.min(mapX + mapW - 42 * uiScale, leftPt[0] + 2));
+                  ops.push(`0.06 0.09 0.16 rg ${fmtPt(lx)} ${fmtPt(leftPt[1] - gFs * 0.5)} ${fmtPt(36 * uiScale)} ${fmtPt(gFs + 3)} re f`);
+                  ops.push(`BT /F2 ${fmtPt(gFs)} Tf 0.98 0.80 0.08 rg ${fmtPt(lx + 2)} ${fmtPt(leftPt[1] - gFs * 0.2)} Td ${pdfStr('Y=' + Y)} Tj ET`);
+                }
+              }
+              ops.push('Q');
+            }
+
+            // 4b. Voiries corridors & axes (STRICTLY FILTERED by paFilter + EXACT screen opacity)
+            const filteredVoiries = getAllVoiries().filter(v => !paFilter || v.pa === paFilter);
+            if (chkVoiries.checked) {
+              filteredVoiries.forEach(v => {
+                const d = getVoirieData(v.indice);
+                if (!d.pts || d.pts.length < 2) return;
+                const rgb = hexToRgb01(getObsColor(d.observation), [0.02, 0.71, 0.83]);
+                const corr = buildCorridorLambert(d.pts, d.empriseNum);
+                if (corr && corr.length >= 3) {
+                  if (vOp.corridorFillOp > 0.001) {
+                    ops.push(`q /GSCorrFill gs ${fmtCol(rgb)} rg`);
+                    corr.forEach((p, idx) => {
+                      const xy = lamToPdf(p);
+                      ops.push(`${fmtPt(xy[0])} ${fmtPt(xy[1])} ${idx === 0 ? 'm' : 'l'}`);
+                    });
+                    ops.push('h f Q');
+                  }
+                  if (vOp.corridorStrokeOp > 0.001) {
+                    ops.push(`q /GSCorrStroke gs ${fmtCol(rgb)} RG ${fmtPt(0.8 * uiScale)} w`);
+                    corr.forEach((p, idx) => {
+                      const xy = lamToPdf(p);
+                      ops.push(`${fmtPt(xy[0])} ${fmtPt(xy[1])} ${idx === 0 ? 'm' : 'l'}`);
+                    });
+                    ops.push('h S Q');
+                  }
+                }
+                if (vOp.axisStrokeOp > 0.001) {
+                  ops.push(`q /GSAxis gs ${fmtCol(rgb)} RG ${fmtPt(1.4 * uiScale)} w [${fmtPt(4 * uiScale)} ${fmtPt(3 * uiScale)}] 0 d 1 J 1 j`);
+                  d.pts.forEach((p, idx) => {
+                    const xy = lamToPdf(p);
+                    ops.push(`${fmtPt(xy[0])} ${fmtPt(xy[1])} ${idx === 0 ? 'm' : 'l'}`);
+                  });
+                  ops.push('S Q');
+                }
+              });
+            }
+
+            // 4c. Voirie Labels (STRICTLY FILTERED by paFilter, independent checkbox)
+            if (chkLabels.checked) {
+              const g = displayPrefs.labelGlobal;
+              const useIdxOnly = chkIndexOnly.checked;
+              filteredVoiries.forEach(v => {
+                const d = getVoirieData(v.indice);
+                if (!d.pts || d.pts.length < 2) return;
+                const ov = displayPrefs.labelOverrides[d.indice] || {};
+                let lblPt;
+                if (Number.isFinite(ov.X) && Number.isFinite(ov.Y)) {
+                  lblPt = lamToPdf({ X: ov.X, Y: ov.Y });
+                } else if (d.pts.length === 2) {
+                  lblPt = lamToPdf({ X: (d.pts[0].X + d.pts[1].X) * 0.5, Y: (d.pts[0].Y + d.pts[1].Y) * 0.5 });
+                } else {
+                  lblPt = lamToPdf(d.pts[Math.floor(d.pts.length / 2)]);
+                }
+                const autoTxt = useIdxOnly ? `${d.indice}` : `${d.indice} · ${d.empriseNum}m · ${d.lengthM.toFixed(0)}ml`;
+                const txt = ov.customText ? ov.customText : autoTxt;
+                const effSizePx = Number.isFinite(ov.fontSize) ? ov.fontSize : (g.fontSize || 11);
+                const fs = Math.max(4.5, Math.min(26, effSizePx * 0.62 * uiScale));
+                const effAngle = Number.isFinite(ov.angleDeg) ? ov.angleDeg : (Number.isFinite(g.angleDeg) ? g.angleDeg : 0);
+                const rad = (-effAngle * Math.PI) / 180;
+                const cA = Math.cos(rad), sA = Math.sin(rad);
+                const textW = txt.length * fs * 0.54;
+                const padX = 3.2 * uiScale, padY = 2.0 * uiScale;
+                const boxW = textW + 2 * padX, boxH = fs + 2 * padY;
+                const effTransp = typeof ov.bgTransparent === 'boolean' ? ov.bgTransparent : Boolean(g.bgTransparent);
+                const borderRgb = hexToRgb01(getObsColor(d.observation), [0.22, 0.74, 0.97]);
+                const bgRgb = hexToRgb01(ov.bgColor || g.bgColor, [0.06, 0.09, 0.16]);
+                const txtRgb = hexToRgb01(ov.textColor || g.textColor, [1, 1, 1]);
+
+                ops.push('q');
+                ops.push(`${cA.toFixed(5)} ${sA.toFixed(5)} ${(-sA).toFixed(5)} ${cA.toFixed(5)} ${fmtPt(lblPt[0])} ${fmtPt(lblPt[1])} cm`);
+                if (!effTransp) {
+                  ops.push(`/GSPill gs ${fmtCol(bgRgb)} rg ${fmtCol(borderRgb)} RG ${fmtPt(0.7 * uiScale)} w`);
+                  ops.push(`${fmtPt(-boxW / 2)} ${fmtPt(-boxH / 2)} ${fmtPt(boxW)} ${fmtPt(boxH)} re B`);
+                }
+                ops.push(`/GS1 gs BT /F2 ${fmtPt(fs)} Tf ${fmtCol(txtRgb)} rg ${fmtPt(-textW / 2)} ${fmtPt(-fs * 0.34)} Td ${pdfStr(txt)} Tj ET`);
+                ops.push('Q');
+              });
+            }
+
+            // 4d. Pins / Repères (STRICTLY FILTERED by paFilter)
+            if (chkPins.checked) {
+              Object.keys(v2State.pins).forEach(ind => {
+                const meta = findVoirieMetaExact(ind);
+                if (!meta) return;
+                if (paFilter && meta.pa !== paFilter) return;
+                const data = getVoirieData(ind);
+                if (chkVoiries.checked && data && data.pts && data.pts.length >= 2) return;
+                const p = v2State.pins[ind];
+                const xy = lamToPdf({ X: p.X, Y: p.Y });
+                const fs = 6.2 * uiScale;
+                const tw = ind.length * fs * 0.58;
+                const bw = tw + 6 * uiScale, bh = fs + 3.5 * uiScale;
+                ops.push(`q /GSPill gs 0.06 0.09 0.16 rg 0.22 0.74 0.97 RG ${fmtPt(0.65 * uiScale)} w`);
+                ops.push(`${fmtPt(xy[0] - bw / 2)} ${fmtPt(xy[1] - bh / 2)} ${fmtPt(bw)} ${fmtPt(bh)} re B`);
+                ops.push(`/GS1 gs BT /F2 ${fmtPt(fs)} Tf 0.95 0.98 1.0 rg ${fmtPt(xy[0] - tw / 2)} ${fmtPt(xy[1] - fs * 0.34)} Td ${pdfStr(ind)} Tj ET Q`);
+              });
+            }
+
+            // 4e. Free Text Notes
+            if (chkNotes.checked && Array.isArray(noteState.notes)) {
+              noteState.notes.forEach(note => {
+                if (!Number.isFinite(note.X) || !Number.isFinite(note.Y)) return;
+                const xy = lamToPdf({ X: note.X, Y: note.Y });
+                const linesArr = String(note.text || '').split(/\r?\n/);
+                const fs = Math.max(5, Math.min(34, (note.fontSize || 13) * 0.62 * uiScale));
+                const lineH = fs * 1.25;
+                const maxChars = Math.max(1, ...linesArr.map(l => l.length));
+                const textW = maxChars * fs * 0.54;
+                const padX = 4 * uiScale, padY = 3 * uiScale;
+                const boxW = textW + 2 * padX;
+                const boxH = linesArr.length * lineH + 2 * padY;
+                const rad = (-(note.angleDeg || 0) * Math.PI) / 180;
+                const cA = Math.cos(rad), sA = Math.sin(rad);
+                const txtRgb = hexToRgb01(note.color, [1, 1, 1]);
+                const bgRgb = hexToRgb01(note.bgColor, [0.06, 0.09, 0.16]);
+                const fontRef = note.bold ? '/F2' : '/F1';
+
+                ops.push('q');
+                ops.push(`${cA.toFixed(5)} ${sA.toFixed(5)} ${(-sA).toFixed(5)} ${cA.toFixed(5)} ${fmtPt(xy[0])} ${fmtPt(xy[1])} cm`);
+                if (!note.bgTransparent) {
+                  ops.push(`/GSPill gs ${fmtCol(bgRgb)} rg 0.58 0.64 0.72 RG ${fmtPt(0.6 * uiScale)} w`);
+                  ops.push(`${fmtPt(-boxW / 2)} ${fmtPt(-boxH / 2)} ${fmtPt(boxW)} ${fmtPt(boxH)} re B`);
+                }
+                ops.push(`/GS1 gs ${fmtCol(txtRgb)} rg`);
+                linesArr.forEach((ln, li) => {
+                  const yLine = (boxH / 2) - padY - fs * 0.85 - li * lineH;
+                  ops.push(`BT ${fontRef} ${fmtPt(fs)} Tf ${fmtPt(-boxW / 2 + padX)} ${fmtPt(yLine)} Td ${pdfStr(ln)} Tj ET`);
+                });
+                ops.push('Q');
+              });
+            }
+
+            // 4f. Active measurement polyline/polygon
+            if (chkMeasure.checked && state.measurePts && state.measurePts.length >= 2) {
+              ops.push(`q /GS1 gs 0.96 0.62 0.04 RG ${fmtPt(1.5 * uiScale)} w`);
+              state.measurePts.forEach((ll, idx) => {
+                const px = llToPdfX(ll.lng), py = llToPdfY(ll.lat);
+                ops.push(`${fmtPt(px)} ${fmtPt(py)} ${idx === 0 ? 'm' : 'l'}`);
+              });
+              ops.push(state.measureClosed ? 'h S Q' : 'S Q');
+            }
+
+            ops.push('Q'); // End map clip
+
+            // 4g. Crisp map border
+            ops.push(`q /GS1 gs 0.06 0.09 0.16 RG ${fmtPt(1.2 * uiScale)} w ${fmtPt(mapX)} ${fmtPt(mapY)} ${fmtPt(mapW)} ${fmtPt(mapH)} re S Q`);
+
+            // 4h. Clean Institutional Cartouche (NO opacity / NO conversion clutter)
+            if (includeCartouche) {
+              const cY = margin;
+              const cH = cartoucheH;
+              ops.push(`q /GS1 gs 0.059 0.090 0.165 rg 0.22 0.74 0.97 RG ${fmtPt(0.9 * uiScale)} w ${fmtPt(mapX)} ${fmtPt(cY)} ${fmtPt(mapW)} ${fmtPt(cH)} re B`);
+
+              // Row 1 (top left): Selected PA Title
+              const tFs = 9.8 * uiScale;
+              ops.push(`BT /F2 ${fmtPt(tFs)} Tf 0.97 0.98 1.0 rg ${fmtPt(mapX + 10 * uiScale)} ${fmtPt(cY + cH - 13.5 * uiScale)} Td ${pdfStr(scopeTitle)} Tj ET`);
+
+              // Row 2 (middle left): Voirie Legend
+              const legItems = [
+                { lbl: 'A CREER', col: [0.937, 0.267, 0.267] },
+                { lbl: 'A PROLONGER', col: [0.961, 0.620, 0.043] },
+                { lbl: 'EXISTANT', col: [0.063, 0.725, 0.506] },
+                { lbl: 'AUTRE', col: [0.024, 0.714, 0.831] }
+              ];
+              let lx = mapX + 10 * uiScale;
+              const ly = cY + 26.5 * uiScale;
+              legItems.forEach(it => {
+                ops.push(`${fmtCol(it.col)} rg ${fmtPt(lx)} ${fmtPt(ly)} ${fmtPt(9 * uiScale)} ${fmtPt(5.5 * uiScale)} re f`);
+                ops.push(`BT /F2 ${fmtPt(5.8 * uiScale)} Tf 0.92 0.95 0.98 rg ${fmtPt(lx + 11.5 * uiScale)} ${fmtPt(ly + 0.8 * uiScale)} Td ${pdfStr(it.lbl)} Tj ET`);
+                lx += (16 + it.lbl.length * 3.8) * uiScale;
+              });
+
+              // Bottom of cartouche: Official Institution & Division/Service lines
+              const instFs1 = 7.1 * uiScale;
+              const instFs2 = 6.3 * uiScale;
+              ops.push(`BT /F2 ${fmtPt(instFs1)} Tf 0.88 0.95 1.0 rg ${fmtPt(mapX + 10 * uiScale)} ${fmtPt(cY + 15.0 * uiScale)} Td ${pdfStr("Préfecture d'Arrondissements Ain Sebaa-Hay Mohammadi")} Tj ET`);
+              ops.push(`BT /F1 ${fmtPt(instFs2)} Tf 0.75 0.82 0.90 rg ${fmtPt(mapX + 10 * uiScale)} ${fmtPt(cY + 6.2 * uiScale)} Td ${pdfStr("Division de l'Urbanisme et des Affaires Techniques/Service des Affaires Techniques")} Tj ET`);
+
+              // Right side: Exact Metric Scale Bar + 1:XXXX + Vector North Arrow
+              const midLat = mercYToLat((y0 + y1) * 0.5);
+              const leftLam = wgs84ToLambertZ1(mercXToLon(x0), midLat);
+              const rightLam = wgs84ToLambertZ1(mercXToLon(x1), midLat);
+              const realWidthM = Math.hypot(rightLam.X - leftLam.X, rightLam.Y - leftLam.Y) / LAMBERT_SCALE_K;
+              const mapWidthMetersOnPaper = (mapW / MM_TO_PT) / 1000.0;
+              const scaleDenom = Math.max(100, Math.round(realWidthM / mapWidthMetersOnPaper));
+              const ptPerMeter = mapW / Math.max(1, realWidthM);
+
+              const niceMeters = [50, 100, 200, 250, 500, 1000, 2000, 2500, 5000];
+              let barM = 500;
+              for (let i = 0; i < niceMeters.length; i++) {
+                if (niceMeters[i] * ptPerMeter >= 55 * uiScale) { barM = niceMeters[i]; break; }
+              }
+              const barPt = barM * ptPerMeter;
+              const northW = 28 * uiScale;
+              const barX = mapX + mapW - northW - barPt - 20 * uiScale;
+              const barY = cY + 17 * uiScale;
+              const barH = 5 * uiScale;
+
+              for (let q = 0; q < 4; q++) {
+                const qx = barX + (barPt / 4) * q;
+                ops.push(`${q % 2 === 0 ? '0.97 0.98 1.0' : '0.22 0.74 0.97'} rg ${fmtPt(qx)} ${fmtPt(barY)} ${fmtPt(barPt / 4)} ${fmtPt(barH)} re f`);
+              }
+              ops.push(`0.97 0.98 1.0 RG ${fmtPt(0.6 * uiScale)} w ${fmtPt(barX)} ${fmtPt(barY)} ${fmtPt(barPt)} ${fmtPt(barH)} re S`);
+              ops.push(`BT /F2 ${fmtPt(6.5 * uiScale)} Tf 0.97 0.98 1.0 rg ${fmtPt(barX)} ${fmtPt(barY + barH + 5 * uiScale)} Td ${pdfStr('Échelle 1 : ' + scaleDenom.toLocaleString('fr-FR'))} Tj ET`);
+              ops.push(`BT /F1 ${fmtPt(5.5 * uiScale)} Tf 0.75 0.82 0.90 rg ${fmtPt(barX)} ${fmtPt(barY - 7 * uiScale)} Td ${pdfStr('0')} Tj ET`);
+              ops.push(`BT /F1 ${fmtPt(5.5 * uiScale)} Tf 0.75 0.82 0.90 rg ${fmtPt(barX + barPt - 14 * uiScale)} ${fmtPt(barY - 7 * uiScale)} Td ${pdfStr(barM >= 1000 ? (barM / 1000) + ' km' : barM + ' m')} Tj ET`);
+
+              const nx = mapX + mapW - 18 * uiScale;
+              const ny = cY + cH * 0.50;
+              const nr = 10 * uiScale;
+              ops.push(`0.22 0.74 0.97 rg ${fmtPt(nx)} ${fmtPt(ny + nr)} m ${fmtPt(nx - nr * 0.45)} ${fmtPt(ny - nr * 0.7)} l ${fmtPt(nx)} ${fmtPt(ny - nr * 0.25)} l h f`);
+              ops.push(`0.97 0.98 1.0 rg ${fmtPt(nx)} ${fmtPt(ny + nr)} m ${fmtPt(nx + nr * 0.45)} ${fmtPt(ny - nr * 0.7)} l ${fmtPt(nx)} ${fmtPt(ny - nr * 0.25)} l h f`);
+              ops.push(`BT /F2 ${fmtPt(7.5 * uiScale)} Tf 0.97 0.98 1.0 rg ${fmtPt(nx - 2.6 * uiScale)} ${fmtPt(ny + nr + 2.5 * uiScale)} Td (N) Tj ET`);
+              ops.push('Q');
+            }
+
+            setProgress(93, 'Assemblage du fichier PDF 1.4 binaire...');
+            const pdfBytes = buildPdf14Binary(pageW, pageH, jpegBytes, cvsW, cvsH, ops.join('\n'), alphaStates);
+            const scopeSlug = scope === 'as' ? 'Ain_Sebaa' : (scope === 'rn' ? 'Roches_Noires' : (scope === 'view' ? 'Vue_Carte' : 'AS_et_RN'));
+            const filename = `Carte_PA_${scopeSlug}_${paper.code}_${orientSel.value === 'portrait' ? 'Portrait' : 'Paysage'}_HD.pdf`;
+            triggerDownload(filename, pdfBytes, 'application/pdf');
+            const fallbackMsg = fellBackToEsri ? ' (fond basculé sur Esri HD suite au blocage CORS Google)' : '';
+            setProgress(100, `PDF généré (${(pdfBytes.length / 1024 / 1024).toFixed(2)} Mo)${fallbackMsg}`);
+            showToast(`PDF HD ${paper.code} téléchargé${fallbackMsg}`);
+          } catch (err) {
+            setProgress(0, `Erreur génération PDF : ${err && err.message ? err.message : err}`);
+            showToast(`Erreur PDF : ${err && err.message ? err.message : 'échec génération'}`);
+          } finally {
+            genBtn.disabled = false;
+            printBtn.disabled = false;
+          }
+        }
+
+        genBtn.addEventListener('click', generateHighDefPdf);
+
+        // Native Browser Print (supports Google Satellite/Hybride/Plan/Esri/None + strict PA & layer filters, restores cleanly after)
+        printBtn.addEventListener('click', () => {
+          const paper = getPaperDimsMm();
+          const scope = scopeSel.value;
+          const chosenBm = basemapSel.value;
+
+          const prev = {
+            asVisible: state.asVisible,
+            rnVisible: state.rnVisible,
+            gridVisible: state.gridVisible,
+            bm: currentBasemap,
+            mapBg: mapEl.style.background,
+            hadBlendMultiply: mapEl.classList.contains('pa-blend-multiply'),
+            voiriesVis: voirieState.visible,
+            showLabels: voirieState.showLabels,
+            labelIndexOnly: voirieState.labelIndexOnly,
+            showPins: v2State.showPins,
+            notesVis: noteState.visible
+          };
+
+          let dynStyle = document.getElementById('dynamicPdfPageStyle');
+          if (!dynStyle) {
+            dynStyle = document.createElement('style');
+            dynStyle.id = 'dynamicPdfPageStyle';
+            document.head.appendChild(dynStyle);
+          }
+          dynStyle.textContent = `@page { size: ${paper.wMm}mm ${paper.hMm}mm; margin: 0; }`;
+          pdfModal.classList.remove('open');
+
+          // Apply temporary print filters
+          printPaFilter = getEffectivePaFilter(scope);
+          voirieState.visible = chkVoiries.checked;
+          voirieState.showLabels = chkLabels.checked;
+          voirieState.labelIndexOnly = chkIndexOnly.checked;
+          v2State.showPins = chkPins.checked;
+          noteState.visible = chkNotes.checked;
+
+          if (chkGrid.checked && !state.gridVisible) {
+            state.gridVisible = true;
+            buildLambertGrid();
+            gridGroup.addTo(map);
+          } else if (!chkGrid.checked && state.gridVisible) {
+            state.gridVisible = false;
+            map.removeLayer(gridGroup);
+          }
+
+          const wantTransparentPaBgPrint = Boolean(paBgModeSel && paBgModeSel.value === 'transparent');
+          if (chosenBm === 'none') {
+            if (basemaps[currentBasemap] && map.hasLayer(basemaps[currentBasemap])) {
+              map.removeLayer(basemaps[currentBasemap]);
+            }
+            mapEl.style.background = '#ffffff';
+            mapEl.classList.remove('pa-blend-multiply');
+          } else if (basemaps[chosenBm]) {
+            switchBasemap(chosenBm);
+            mapEl.classList.toggle('pa-blend-multiply', wantTransparentPaBgPrint);
+          }
+
+          if (scope === 'as') {
+            state.asVisible = true; state.rnVisible = false;
+            updatePAOverlays(); fitToBounds(PA_CONFIG.as.bounds);
+          } else if (scope === 'rn') {
+            state.asVisible = false; state.rnVisible = true;
+            updatePAOverlays(); fitToBounds(PA_CONFIG.rn.bounds);
+          } else if (scope === 'both') {
+            state.asVisible = true; state.rnVisible = true;
+            updatePAOverlays(); fitToBounds(COMBINED_BOUNDS);
+          }
+
+          renderAllVoiries(false);
+          renderVoiriePinsLayer();
+          renderFreeNotesLayer();
+
+          let restored = false;
+          function restoreAfterPrint() {
+            if (restored) return;
+            restored = true;
+            printPaFilter = null;
+            state.asVisible = prev.asVisible;
+            state.rnVisible = prev.rnVisible;
+            voirieState.visible = prev.voiriesVis;
+            voirieState.showLabels = prev.showLabels;
+            voirieState.labelIndexOnly = prev.labelIndexOnly;
+            v2State.showPins = prev.showPins;
+            noteState.visible = prev.notesVis;
+            if (prev.gridVisible !== state.gridVisible) {
+              state.gridVisible = prev.gridVisible;
+              if (state.gridVisible) { buildLambertGrid(); gridGroup.addTo(map); }
+              else { map.removeLayer(gridGroup); }
+            }
+            mapEl.style.background = prev.mapBg;
+            mapEl.classList.toggle('pa-blend-multiply', prev.hadBlendMultiply);
+            if (basemaps[prev.bm] && !map.hasLayer(basemaps[prev.bm])) {
+              basemaps[prev.bm].addTo(map);
+              currentBasemap = prev.bm;
+            } else if (prev.bm !== currentBasemap) {
+              switchBasemap(prev.bm);
+            }
+            updatePAOverlays();
+            renderAllVoiries(false);
+            renderVoiriePinsLayer();
+            renderFreeNotesLayer();
+          }
+
+          window.addEventListener('afterprint', restoreAfterPrint, { once: true });
+          showToast(`Impression navigateur prête (${paper.code} · ${paper.wMm}×${paper.hMm} mm)`);
+          setTimeout(() => { window.print(); }, 700);
+        });
+      })();
 
       fitToBounds(isCompactMobile ? PA_CONFIG.as.bounds : COMBINED_BOUNDS);
     }
